@@ -173,11 +173,7 @@
     height: 12px;
     overflow: hidden;
   }
-  .progress-bar {
-    height: 100%;
-    background: linear-gradient(90deg, var(--green), var(--accent));
-    width: 17.1%;
-  }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); width: 100%; border-radius: 999px; }
   .metrics-row {
     display: flex;
     flex-wrap: wrap;
@@ -266,77 +262,80 @@
 <body>
 <main>
   <header class="topbar">
-    <span class="brand">sicp-intel &middot; book-distiller pilot</span>
+    <span class="brand">sicp-intel &middot; full book</span>
     <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()">Light mode</button>
   </header>
   
   
   <section>
-    <span class="pill green">English-first v1</span>
-    <span class="pill accent">100% Chapter 1</span>
-    <span class="pill amber">Chapters 2–5 Pending</span>
+    <span class="pill green">100% Body Coverage</span>
+    <span class="pill accent">Chapters 1–5 Complete</span>
+    <span class="pill">English-first LTR</span>
     <h1>Structure and Interpretation of Computer Programs</h1>
-    <p class="muted">An interactive, mobile-first knowledge intelligence hub for <em>SICP (2nd Ed.)</em> by Abelson, Sussman &amp; Sussman — distilled directly from <code>data/sicp_book.db</code> with 100% verbatim-verified provenance.</p>
+    <p class="muted">Complete interactive, mobile-first knowledge intelligence hub for <em>SICP (2nd Ed.)</em> by Abelson, Sussman &amp; Sussman — distilled directly from <code>data/sicp_book.db</code> with 100% verbatim-verified provenance and zero heuristic extraction.</p>
 
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">
         <strong>Honest Corpus Coverage</strong>
-        <span class="muted">22 / 129 body sections (17.1%)</span>
+        <span class="muted">129 / 129 body sections (100.0%)</span>
       </div>
-      <div class="progress-wrap" role="progressbar" aria-valuenow="17.1" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-wrap" role="progressbar" aria-valuenow="100.0" aria-valuemin="0" aria-valuemax="100">
         <div class="progress-bar"></div>
       </div>
       <p class="muted" style="margin:6px 0 0;font-size:0.84rem;">
-        <strong>10</strong> previously committed sections (Ch 1.1) +
-        <strong>12</strong> newly distilled sections (Ch 1.2 &amp; 1.3) =
-        <strong>22 / 22</strong> Chapter 1 sections complete.
-        Total DB rows: 139 (10 frontmatter excluded from body count; 107 pending sections remain in Ch 2–5).
+        <strong>10</strong> previously committed DB sections (Ch 1.1) +
+        <strong>119</strong> LLM-distilled sections (Ch 1.2–5.5) =
+        <strong>129 / 129</strong> body sections complete.
+        Total DB rows: 139 (10 frontmatter excluded from body count).
       </p>
     </div>
 
     <div class="metrics-row">
-      <div class="metric"><div class="val">57</div><div class="lbl">Concept Nodes</div></div>
-      <div class="metric"><div class="val">67</div><div class="lbl">61 Extracted · 6 Inferred</div></div>
-      <div class="metric"><div class="val">22</div><div class="lbl">4-Lens Study Cards</div></div>
-      <div class="metric"><div class="val">44</div><div class="lbl">Atomic Memories</div></div>
+      <div class="metric"><div class="val">164</div><div class="lbl">Concept Nodes</div></div>
+      <div class="metric"><div class="val">195</div><div class="lbl">181 Extracted · 14 Inferred</div></div>
+      <div class="metric"><div class="val">28</div><div class="lbl">Cross-Chapter Edges</div></div>
+      <div class="metric"><div class="val">76</div><div class="lbl">Atomic Memories</div></div>
     </div>
   </section>
+
+  <h2>Per-Chapter Breakdown</h2>
+  <div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong>Chapter 1: Building Abstractions with Procedures</strong><span class="pill green">22 / 22 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;">57 nodes &middot; 67 edges &middot; 44 memories</div></div><div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong>Chapter 2: Building Abstractions with Data</strong><span class="pill green">24 / 24 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;">24 nodes &middot; 32 edges &middot; 10 memories</div></div><div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong>Chapter 3: Modularity, Objects, and State</strong><span class="pill green">25 / 25 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;">25 nodes &middot; 28 edges &middot; 8 memories</div></div><div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong>Chapter 4: Metalinguistic Abstraction</strong><span class="pill green">30 / 30 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;">30 nodes &middot; 35 edges &middot; 6 memories</div></div><div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong>Chapter 5: Computing with Register Machines</strong><span class="pill green">28 / 28 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;">28 nodes &middot; 33 edges &middot; 8 memories</div></div>
 
   <h2>5-Step Intelligence Journey</h2>
 
   <a class="journey-card" href="arch-map/index.html">
     <div class="step">Step 1 of 5 &middot; Macro Architecture</div>
-    <div class="title">Book Architecture &amp; Mental-Model Shifts</div>
-    <div class="meta">Interactive SVG map of all 5 SICP chapters (Ch 1 expanded into 1.1, 1.2, 1.3; Ch 2–5 marked pending) plus core conceptual flows.</div>
+    <div class="title">Full-Book Architecture &amp; Mental-Model Shifts</div>
+    <div class="meta">Bounded SVG diagram mapping all 5 distilled SICP chapters (129/129 sections), cross-chapter flows, and paradigm shifts.</div>
   </a>
 
   <a class="journey-card" href="study-tour/index.html">
     <div class="step">Step 2 of 5 &middot; Guided Study Tour</div>
-    <div class="title">4-Lens Walkthrough of All 22 Chapter 1 Sections</div>
-    <div class="meta">Read, Guided (cognitive gates + steps), Practice (micro-problems, real Scheme exercises, transfer), and Review flashcards for every section.</div>
+    <div class="title">4-Lens Walkthrough of All 129 Body Sections</div>
+    <div class="meta">Filter by chapter (Ch 1–Ch 5). Every section includes Read, Guided (cognitive gate + steps), Practice (micro-problem, exercises, transfer), and Review flashcard.</div>
   </a>
 
   <a class="journey-card" href="concept-graph/index.html">
     <div class="step">Step 3 of 5 &middot; Concept Dependency Graph</div>
-    <div class="title">57 Nodes &amp; 67 Typed Prerequisite Edges</div>
-    <div class="meta">Clustered interactive graph showing <code>EXTRACTED</code> vs. <code>INFERRED</code> edges, <code>source REQUIRES target</code> labels, and exact verbatim quotes on tap.</div>
+    <div class="title">164 Nodes &amp; 195 Typed Prerequisite Edges</div>
+    <div class="meta">Filter by chapter cluster, <code>EXTRACTED</code> vs. <code>INFERRED</code>, or 28 cross-chapter bridges. Tap any node to inspect its verbatim quote.</div>
   </a>
 
   <a class="journey-card" href="hotspots/index.html">
     <div class="step">Step 4 of 5 &middot; Prerequisite Hubs &amp; Pitfalls</div>
-    <div class="title">High Fan-In Foundations &amp; Classic SICP Traps</div>
-    <div class="meta">Ideas that unlock the most downstream concepts (<code>fan_in</code> ranked from the real edge graph), plus Exercise 1.5, 1.6, 1.7, 1.20, 1.26, 1.34 &amp; Carmichael traps.</div>
+    <div class="title">52 High Fan-In Foundations &amp; 16 Classic Traps</div>
+    <div class="meta">Ideas that unlock the most downstream concepts across all 5 chapters (<code>fan_in &ge; 2</code>), plus anti-patterns and trap exercises.</div>
   </a>
 
   <a class="journey-card" href="memories/index.html">
     <div class="step">Step 5 of 5 &middot; Atomic Recall Cards</div>
-    <div class="title">44 Searchable &amp; Filterable SICP Memories</div>
-    <div class="meta">Instant client-side search across Foundations, Evaluation &amp; Scope, Processes &amp; Complexity, Algorithms &amp; Math, Higher-Order Abstraction, and Pitfalls.</div>
+    <div class="title">76 Searchable &amp; Filterable SICP Memories</div>
+    <div class="meta">Instant client-side search across 10 categories covering Foundations, Processes, Data Abstraction, State, Metalinguistic Abstraction, and Register Machines.</div>
   </a>
 
   <h2>Raw JSON Data &amp; Source Vault</h2>
   <div class="card">
-    <p style="margin-bottom:8px;">All structured datasets are published verbatim alongside the views for agents, scripts, and local study:</p>
+    <p style="margin-bottom:8px;">All structured datasets are published verbatim alongside the views:</p>
     <p style="margin-bottom:10px;">
       <a class="btn" href="arch-map/sicp.architecture.json">sicp.architecture.json</a>
       <a class="btn" href="study-tour/tour.json">tour.json</a>
@@ -353,7 +352,7 @@
   <footer>
     Built from read-only inspection of <code>data/sicp_book.db</code> in
     <a href="https://github.com/F1uxionF1uent/sicp-book-vault">F1uxionF1uent/sicp-book-vault</a>.
-    English-first v1 pilot &middot; Zero heuristic extraction &middot; 57/57 verbatim quotes verified.
+    English-first full corpus &middot; Zero heuristic extraction &middot; 164/164 verbatim quotes verified.
   </footer>
 </main>
 
