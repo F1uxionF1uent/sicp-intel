@@ -3,118 +3,137 @@
     "book_title": "Structure and Interpretation of Computer Programs (2nd Ed.)",
     "authors": "Harold Abelson, Gerald Jay Sussman, with Julie Sussman",
     "source_repo": "https://github.com/F1uxionF1uent/sicp-book-vault",
+    "intel_repo": "https://github.com/F1uxionF1uent/sicp-intel",
+    "pages_url": "https://f1uxionf1uent.github.io/sicp-intel/",
     "total_db_sections": 139,
     "frontmatter_sections": 10,
     "body_sections": 129,
     "db_committed_sections": 10,
-    "newly_distilled_sections": 12,
-    "total_distilled_sections": 22,
-    "remaining_pending_body_sections": 107,
+    "newly_distilled_sections": 119,
+    "total_distilled_sections": 129,
+    "remaining_pending_body_sections": 0,
     "total_blocks": 3846,
-    "coverage_body_pct": 17.1,
-    "coverage_total_pct": 15.8,
-    "chapter_1_pct": 100.0,
-    "nodes_total": 57,
+    "coverage_body_pct": 100.0,
+    "coverage_total_pct": 92.8,
+    "nodes_total": 164,
     "nodes_db_committed": 27,
-    "nodes_llm_distilled": 30,
-    "edges_total": 67,
-    "edges_extracted": 61,
-    "edges_inferred": 6,
+    "nodes_llm_distilled": 137,
+    "edges_total": 195,
+    "edges_extracted": 181,
+    "edges_inferred": 14,
+    "cross_chapter_edges": 28,
     "edge_types": {
-      "EXEMPLIFIES": 7,
-      "REQUIRES": 43,
-      "DERIVES": 7,
-      "CONTRADICTS_OR_REFINES": 3,
-      "TESTS": 7
+      "EXEMPLIFIES": 21,
+      "REQUIRES": 143,
+      "DERIVES": 12,
+      "CONTRADICTS_OR_REFINES": 11,
+      "TESTS": 8
     },
-    "memories_total": 44,
+    "node_types": {
+      "AuthorInsight": 19,
+      "TermDefinition": 23,
+      "Foundation": 17,
+      "Mechanism": 84,
+      "AntiPattern": 8,
+      "Proposition": 4,
+      "Exercise": 8,
+      "Example": 1
+    },
+    "memories_total": 76,
     "accepted_skills": 3,
-    "verbatim_quotes_verified": 57
+    "verbatim_quotes_verified": 164,
+    "per_chapter": {
+      "ch1": {
+        "sections": 22,
+        "nodes": 57,
+        "edges": 67,
+        "memories": 44
+      },
+      "ch2": {
+        "sections": 24,
+        "nodes": 24,
+        "edges": 32,
+        "memories": 10
+      },
+      "ch3": {
+        "sections": 25,
+        "nodes": 25,
+        "edges": 28,
+        "memories": 8
+      },
+      "ch4": {
+        "sections": 30,
+        "nodes": 30,
+        "edges": 35,
+        "memories": 6
+      },
+      "ch5": {
+        "sections": 28,
+        "nodes": 28,
+        "edges": 33,
+        "memories": 8
+      }
+    }
   },
   "prerequisite_hubs": [
-    {
-      "id": "term:iterative-process",
-      "title": "Linear Iterative Process (Fixed State Variables)",
-      "node_type": "TermDefinition",
-      "section_id": "ch1/sec1.2.1",
-      "anchor_uri": "book://sicp/ch1/sec1.2.1/b14",
-      "summary": "A process whose complete state lives in a fixed set of program variables, so execution can pause and resume with zero hidden stack information.",
-      "verbatim_quote": "In general, an iterative process is one whose state can be summarized by a fixed number of state variables , together with a fixed rule that describes how the state variables should be updated as the process moves from state to state and an (optional) end test that specifies conditions under which the process should terminate.",
-      "fan_in": 5,
-      "fan_out": 1,
-      "dependents": [
-        {
-          "source": "antipattern:recursive-procedure-vs-process",
-          "source_title": "Confusing Recursive Procedure (Syntax) with Recursive Process (Runtime)",
-          "type": "TESTS",
-          "rationale": "Tests whether the learner separates syntactic self-reference from runtime process shape."
-        },
-        {
-          "source": "mechanism:tail-recursion",
-          "source_title": "Tail-Recursive Implementation",
-          "type": "REQUIRES",
-          "rationale": "Tail-call optimization executes iterative processes described by recursive procedures in O(1) space."
-        },
-        {
-          "source": "term:order-of-growth-theta",
-          "source_title": "Order of Growth (Theta Notation)",
-          "type": "REQUIRES",
-          "rationale": "Formalizes the O(n) time and O(1) space cost of linear iteration."
-        },
-        {
-          "source": "insight:invariant-quantity-iteration",
-          "source_title": "State Invariants for Iterative Algorithms",
-          "type": "REQUIRES",
-          "rationale": "State invariants guide the design of iterative state-update rules."
-        },
-        {
-          "source": "mechanism:euclid-gcd",
-          "source_title": "Euclid's Algorithm for GCD",
-          "type": "EXEMPLIFIES",
-          "rationale": "Tail-recursive gcd generates an iterative process with O(1) space."
-        }
-      ]
-    },
     {
       "id": "term:recursive-process",
       "title": "Linear Recursive Process (Deferred Operations)",
       "node_type": "TermDefinition",
       "section_id": "ch1/sec1.2.1",
-      "anchor_uri": "book://sicp/ch1/sec1.2.1/b13",
+      "chapter": "ch1",
+      "fan_in": 6,
       "summary": "A process whose evaluation expands as it accumulates deferred operations and then contracts as those operations execute, requiring O(n) hidden interpreter state.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b13",
       "verbatim_quote": "This type of process, characterized by a chain of deferred operations, is called a recursive process .",
-      "fan_in": 5,
-      "fan_out": 1,
       "dependents": [
         {
           "source": "term:iterative-process",
           "source_title": "Linear Iterative Process (Fixed State Variables)",
+          "source_chapter": "ch1",
           "type": "CONTRADICTS_OR_REFINES",
+          "confidence": "EXTRACTED",
           "rationale": "Fixed state variables replace growing deferred-operation chains."
         },
         {
           "source": "antipattern:recursive-procedure-vs-process",
           "source_title": "Confusing Recursive Procedure (Syntax) with Recursive Process (Runtime)",
+          "source_chapter": "ch1",
           "type": "TESTS",
+          "confidence": "EXTRACTED",
           "rationale": "Prevents conflating a recursive procedure definition with a recursive process."
         },
         {
           "source": "exercise:1.10-ackermann",
           "source_title": "Exercise 1.10: Ackermann's Function Growth",
+          "source_chapter": "ch1",
           "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
           "rationale": "Demonstrates extreme nested deferred operations."
         },
         {
           "source": "mechanism:tree-recursion",
           "source_title": "Tree Recursion",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Tree recursion generalizes single-chain deferred recursion to branching trees."
         },
         {
           "source": "term:order-of-growth-theta",
           "source_title": "Order of Growth (Theta Notation)",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Formalizes the O(n) time/space cost of linear recursion."
+        },
+        {
+          "source": "mechanism:stack-recursion",
+          "source_title": "Implementing Recursion with a LIFO Stack",
+          "source_chapter": "ch5",
+          "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
+          "rationale": "Stack save/restore implements the deferred-operation chain of Ch 1.2.1 recursive processes."
         }
       ]
     },
@@ -123,35 +142,51 @@
       "title": "Substitution Model for Procedure Application",
       "node_type": "Mechanism",
       "section_id": "ch1/sec1.1.5",
-      "anchor_uri": "book://sicp/ch1/sec1.1.5/b2#0:145",
+      "chapter": "ch1",
+      "fan_in": 5,
       "summary": "Mental model for compound application: substitute each formal parameter in the body with its corresponding argument and evaluate.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.5/b2#0:145",
       "verbatim_quote": "To apply a compound procedure to arguments, evaluate the body of the procedure with each formal parameter replaced by the corresponding argument.",
-      "fan_in": 4,
-      "fan_out": 2,
       "dependents": [
         {
           "source": "proposition:applicative-vs-normal",
           "source_title": "Applicative-Order vs. Normal-Order Evaluation",
+          "source_chapter": "ch1",
           "type": "DERIVES",
+          "confidence": "EXTRACTED",
           "rationale": "Two distinct reduction orders within the substitution model."
         },
         {
           "source": "insight:procedure-local-process-global",
           "source_title": "Procedures Describe Local Evolution; Processes Are Global",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "INFERRED",
           "rationale": "The substitution model is the microscope used to inspect local evolution."
         },
         {
           "source": "term:recursive-process",
           "source_title": "Linear Recursive Process (Deferred Operations)",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Deferred operation chains are revealed directly by substitution-model traces."
         },
         {
           "source": "exercise:1.34-self-application",
           "source_title": "Exercise 1.34: Self-Application Trap (f f)",
+          "source_chapter": "ch1",
           "type": "TESTS",
+          "confidence": "INFERRED",
           "rationale": "Tracing (f f) -> (f 2) -> (2 2) catches operator type errors early."
+        },
+        {
+          "source": "antipattern:substitution-breaks-with-state",
+          "source_title": "Costs of Assignment (Loss of Referential Transparency)",
+          "source_chapter": "ch3",
+          "type": "CONTRADICTS_OR_REFINES",
+          "confidence": "EXTRACTED",
+          "rationale": "set! invalidates the substitution model introduced in Ch 1.1.5."
         }
       ]
     },
@@ -160,35 +195,194 @@
       "title": "Higher-Order Procedures",
       "node_type": "TermDefinition",
       "section_id": "ch1/sec1.3",
-      "anchor_uri": "book://sicp/ch1/sec1.3/b5",
+      "chapter": "ch1",
+      "fan_in": 5,
       "summary": "Procedures that accept procedures as arguments or return procedures as values, allowing programmers to name and reuse general computational patterns rather than only numeric operations.",
+      "anchor_uri": "book://sicp/ch1/sec1.3/b5",
       "verbatim_quote": "Procedures that manipulate procedures are called higher-order procedures .",
-      "fan_in": 4,
-      "fan_out": 2,
       "dependents": [
         {
           "source": "mechanism:sum-abstraction",
           "source_title": "Procedural Parameterization (Sigma / sum Pattern)",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Passing term and next as parameters realizes higher-order abstraction."
         },
         {
           "source": "term:lambda-expression",
           "source_title": "Lambda (Anonymous Procedure Special Form)",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Motivates anonymous inline procedures to avoid naming trivial helpers."
         },
         {
           "source": "mechanism:half-interval-method",
           "source_title": "Half-Interval Root Finding (Bisection)",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Expresses root finding independently of the particular continuous function f."
         },
         {
           "source": "mechanism:fixed-point-and-damping",
           "source_title": "Fixed-Point Search & Average Damping",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Takes a function f and iterates f(x) until convergence."
+        },
+        {
+          "source": "mechanism:conventional-interfaces",
+          "source_title": "Sequences as Conventional Interfaces (Signal Flow)",
+          "source_chapter": "ch2",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "map, filter, and accumulate generalize Ch 1.3 higher-order patterns to sequences."
+        }
+      ]
+    },
+    {
+      "id": "term:iterative-process",
+      "title": "Linear Iterative Process (Fixed State Variables)",
+      "node_type": "TermDefinition",
+      "section_id": "ch1/sec1.2.1",
+      "chapter": "ch1",
+      "fan_in": 5,
+      "summary": "A process whose complete state lives in a fixed set of program variables, so execution can pause and resume with zero hidden stack information.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b14",
+      "verbatim_quote": "In general, an iterative process is one whose state can be summarized by a fixed number of state variables , together with a fixed rule that describes how the state variables should be updated as the process moves from state to state and an (optional) end test that specifies conditions under which the process should terminate.",
+      "dependents": [
+        {
+          "source": "antipattern:recursive-procedure-vs-process",
+          "source_title": "Confusing Recursive Procedure (Syntax) with Recursive Process (Runtime)",
+          "source_chapter": "ch1",
+          "type": "TESTS",
+          "confidence": "EXTRACTED",
+          "rationale": "Tests whether the learner separates syntactic self-reference from runtime process shape."
+        },
+        {
+          "source": "mechanism:tail-recursion",
+          "source_title": "Tail-Recursive Implementation",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Tail-call optimization executes iterative processes described by recursive procedures in O(1) space."
+        },
+        {
+          "source": "term:order-of-growth-theta",
+          "source_title": "Order of Growth (Theta Notation)",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Formalizes the O(n) time and O(1) space cost of linear iteration."
+        },
+        {
+          "source": "insight:invariant-quantity-iteration",
+          "source_title": "State Invariants for Iterative Algorithms",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "State invariants guide the design of iterative state-update rules."
+        },
+        {
+          "source": "mechanism:euclid-gcd",
+          "source_title": "Euclid's Algorithm for GCD",
+          "source_chapter": "ch1",
+          "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
+          "rationale": "Tail-recursive gcd generates an iterative process with O(1) space."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:abstraction-barriers",
+      "title": "Abstraction Barriers",
+      "node_type": "Mechanism",
+      "section_id": "ch2/sec2.1.2",
+      "chapter": "ch2",
+      "fan_in": 4,
+      "summary": "Each level communicates only through interface procedures, letting you move work (like gcd reduction) between construction and selection time without breaking callers.",
+      "anchor_uri": "book://sicp/ch2/sec2.1.2/b1",
+      "verbatim_quote": "The horizontal lines represent abstraction barriers that isolate different “levels” of the system.",
+      "dependents": [
+        {
+          "source": "exercise:2.14-interval-arithmetic",
+          "source_title": "Interval Arithmetic & Dependency Pitfall",
+          "source_chapter": "ch2",
+          "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
+          "rationale": "Interval arithmetic wraps tolerant measurements behind constructor/selector barriers."
+        },
+        {
+          "source": "mechanism:symbolic-differentiation",
+          "source_title": "Symbolic Differentiation on Abstract Expressions",
+          "source_chapter": "ch2",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "deriv works independent of expression representation via abstract selectors."
+        },
+        {
+          "source": "mechanism:set-representations",
+          "source_title": "Representing Sets (Unordered, Ordered, Binary Trees)",
+          "source_chapter": "ch2",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Sets are defined by interface operations so representations can swap for speed."
+        },
+        {
+          "source": "foundation:generic-procedures",
+          "source_title": "Multiple Representations & Generic Procedures",
+          "source_chapter": "ch2",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Generic procedures extend single-representation abstraction barriers to multiple representations."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:tree-recursion",
+      "title": "Tree Recursion",
+      "node_type": "Mechanism",
+      "section_id": "ch1/sec1.2.2",
+      "chapter": "ch1",
+      "fan_in": 4,
+      "summary": "When a procedure invokes itself multiple times per step, its trace branches into a tree: steps scale with total nodes (often exponential), while space scales only with maximum depth (often linear).",
+      "anchor_uri": "book://sicp/ch1/sec1.2.2/b9",
+      "verbatim_quote": "In general, the number of steps required by a tree-recursive process will be proportional to the number of nodes in the tree, while the space required will be proportional to the maximum depth of the tree.",
+      "dependents": [
+        {
+          "source": "proposition:fibonacci-golden-ratio",
+          "source_title": "Golden Ratio Bound on Fibonacci Tree Recursion",
+          "source_chapter": "ch1",
+          "type": "DERIVES",
+          "confidence": "EXTRACTED",
+          "rationale": "Quantifies the exponential step count of naive tree-recursive Fibonacci."
+        },
+        {
+          "source": "insight:count-change-clarity-vs-efficiency",
+          "source_title": "Tree Recursion: Clear Specification vs. Redundant Work",
+          "source_chapter": "ch1",
+          "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
+          "rationale": "Illustrates how tree recursion mirrors problem structure cleanly even when inefficient."
+        },
+        {
+          "source": "antipattern:louis-expmod-tree-trap",
+          "source_title": "Exercise 1.26 Trap: Explicit Multiplication Breaks O(log n) expmod",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Duplicating the call turns a Theta(log n) chain into a Theta(n) binary tree."
+        },
+        {
+          "source": "mechanism:tree-structures",
+          "source_title": "Hierarchical Structures & Tree Recursion on Data",
+          "source_chapter": "ch2",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Tree-structured data makes tree recursion natural and concise."
         }
       ]
     },
@@ -197,34 +391,42 @@
       "title": "Applicative-Order vs. Normal-Order Evaluation",
       "node_type": "Proposition",
       "section_id": "ch1/sec1.1.5",
-      "anchor_uri": "book://sicp/ch1/sec1.1.5/b29#0:252",
-      "summary": "Scheme uses applicative order (evaluate arguments first) to avoid redundant re-evaluations; normal order (expand fully then reduce) yields the same value for pure terminating expressions but differs on efficiency and non-termination.",
-      "verbatim_quote": "This alternative \u201cfully expand and then reduce\u201d evaluation method is known as normal-order evaluation , in contrast to the \u201cevaluate the arguments and then apply\u201d method that the interpreter actually uses, which is called applicative-order evaluation .",
+      "chapter": "ch1",
       "fan_in": 4,
-      "fan_out": 1,
+      "summary": "Scheme uses applicative order (evaluate arguments first) to avoid redundant re-evaluations; normal order (expand fully then reduce) yields the same value for pure terminating expressions but differs on efficiency and non-termination.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.5/b29#0:252",
+      "verbatim_quote": "This alternative “fully expand and then reduce” evaluation method is known as normal-order evaluation , in contrast to the “evaluate the arguments and then apply” method that the interpreter actually uses, which is called applicative-order evaluation .",
       "dependents": [
         {
           "source": "exercise:1.5-ben-bitdiddle",
           "source_title": "Exercise 1.5: Applicative vs. Normal Order Divergence Test",
+          "source_chapter": "ch1",
           "type": "TESTS",
+          "confidence": "EXTRACTED",
           "rationale": "Tests whether the learner truly grasps applicative vs. normal order."
         },
         {
           "source": "antipattern:new-if-recursion-trap",
           "source_title": "Exercise 1.6 Trap: Defining `new-if` as an Ordinary Procedure",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Failure occurs specifically because of applicative-order argument evaluation."
         },
         {
           "source": "exercise:1.20-normal-order-gcd",
           "source_title": "Exercise 1.20: Normal-Order Blowup in (gcd 206 40)",
+          "source_chapter": "ch1",
           "type": "TESTS",
+          "confidence": "EXTRACTED",
           "rationale": "Shows normal order causes 18 remainder evaluations vs 4 in applicative order."
         },
         {
           "source": "antipattern:louis-expmod-tree-trap",
           "source_title": "Exercise 1.26 Trap: Explicit Multiplication Breaks O(log n) expmod",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "INFERRED",
           "rationale": "Applicative-order evaluation computes both duplicated recursive arguments."
         }
       ]
@@ -234,34 +436,42 @@
       "title": "Compound Procedure",
       "node_type": "TermDefinition",
       "section_id": "ch1/sec1.1.4",
-      "anchor_uri": "book://sicp/ch1/sec1.1.4/b4#24:172",
-      "summary": "A named abstraction over a compound operation defined via `(define (<name> <params>) <body>)` and usable identically to primitives.",
-      "verbatim_quote": "procedure definitions , a much more powerful abstraction technique by which a compound operation can be given a name and then referred to as a unit.",
+      "chapter": "ch1",
       "fan_in": 4,
-      "fan_out": 1,
+      "summary": "A named abstraction over a compound operation defined via `(define (<name> <params>) <body>)` and usable identically to primitives.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.4/b4#24:172",
+      "verbatim_quote": "procedure definitions , a much more powerful abstraction technique by which a compound operation can be given a name and then referred to as a unit.",
       "dependents": [
         {
           "source": "insight:uniform-procedure-use",
           "source_title": "Uniformity Between Primitive and Compound Procedures",
+          "source_chapter": "ch1",
           "type": "DERIVES",
+          "confidence": "EXTRACTED",
           "rationale": "Compound procedures compose identically to primitives."
         },
         {
           "source": "mechanism:substitution-model",
           "source_title": "Substitution Model for Procedure Application",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Explains how compound procedures are applied."
         },
         {
           "source": "term:bound-vs-free-variables",
           "source_title": "Bound Variables, Free Variables, and Scope",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Procedure definitions establish parameter binding scope."
         },
         {
           "source": "term:higher-order-procedure",
           "source_title": "Higher-Order Procedures",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Higher-order procedures elevate abstraction from numbers to procedures themselves."
         }
       ]
@@ -271,29 +481,117 @@
       "title": "Order of Growth (Theta Notation)",
       "node_type": "TermDefinition",
       "section_id": "ch1/sec1.2.3",
-      "anchor_uri": "book://sicp/ch1/sec1.2.3/b2",
+      "chapter": "ch1",
+      "fan_in": 4,
       "summary": "A coarse asymptotic bound (k1*f(n) <= R(n) <= k2*f(n)) capturing how time or space scales with problem size n, ignoring constant factors.",
-      "verbatim_quote": "We say that R ( n ) has order of growth \u03b8( f ( n )), written R ( n ) = \u03b8( f ( n )) (pronounced \u201ctheta of f ( n )\u201d), if there are positive constants k 1 and k 2 independent of n such that",
-      "fan_in": 3,
-      "fan_out": 3,
+      "anchor_uri": "book://sicp/ch1/sec1.2.3/b2",
+      "verbatim_quote": "We say that R ( n ) has order of growth θ( f ( n )), written R ( n ) = θ( f ( n )) (pronounced “theta of f ( n )”), if there are positive constants k 1 and k 2 independent of n such that",
       "dependents": [
         {
           "source": "exercise:1.15-sine-growth",
           "source_title": "Exercise 1.15: Logarithmic Growth via Angle Tripling",
+          "source_chapter": "ch1",
           "type": "TESTS",
+          "confidence": "EXTRACTED",
           "rationale": "Checks ability to identify logarithmic order of growth from input division by 3."
         },
         {
           "source": "mechanism:successive-squaring",
           "source_title": "Successive Squaring (Logarithmic Exponentiation)",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Successive squaring achieves Theta(log n) improvement over Theta(n) expt."
         },
         {
           "source": "mechanism:smallest-divisor-sqrt",
           "source_title": "Deterministic Primality Test via sqrt(n) Divisor Search",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Bound at sqrt(n) produces Theta(sqrt(n)) growth."
+        },
+        {
+          "source": "mechanism:set-representations",
+          "source_title": "Representing Sets (Unordered, Ordered, Binary Trees)",
+          "source_chapter": "ch2",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Comparing unordered O(n) vs tree O(log n) uses asymptotic analysis."
+        }
+      ]
+    },
+    {
+      "id": "foundation:explicit-control-evaluator",
+      "title": "The Explicit-Control Evaluator (7 Registers + Stack)",
+      "node_type": "Foundation",
+      "section_id": "ch5/sec5.4",
+      "chapter": "ch5",
+      "fan_in": 3,
+      "summary": "Translates Ch 4's metacircular evaluator into a concrete register machine with explicit stack discipline.",
+      "anchor_uri": "book://sicp/ch5/sec5.4/b2",
+      "verbatim_quote": "Our Scheme evaluator register machine includes a stack and seven registers: exp , env , val , continue , proc , argl , and unev .",
+      "dependents": [
+        {
+          "source": "mechanism:ec-eval-dispatch",
+          "source_title": "eval-dispatch & Operand Accumulation",
+          "source_chapter": "ch5",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Implements core eval dispatch in controller instructions."
+        },
+        {
+          "source": "foundation:compilation",
+          "source_title": "Compilation vs. Interpretation",
+          "source_chapter": "ch5",
+          "type": "CONTRADICTS_OR_REFINES",
+          "confidence": "EXTRACTED",
+          "rationale": "Replaces runtime interpretation with ahead-of-time native codegen."
+        },
+        {
+          "source": "mechanism:interfacing-compiled-eval",
+          "source_title": "Interfacing Compiled Code with the Evaluator",
+          "source_chapter": "ch5",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Lets compiled and interpreted procedures invoke each other."
+        }
+      ]
+    },
+    {
+      "id": "foundation:state-and-objects",
+      "title": "Modeling Systems as Objects with State",
+      "node_type": "Foundation",
+      "section_id": "ch3/sec3",
+      "chapter": "ch3",
+      "fan_in": 3,
+      "summary": "Mirrors physical-system structure in software by decomposing models into computational objects with local time-varying state.",
+      "anchor_uri": "book://sicp/ch3/sec3/b7",
+      "verbatim_quote": "For each object in the system, we construct a corresponding computational",
+      "dependents": [
+        {
+          "source": "term:local-state",
+          "source_title": "Objects with Local State",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Objects modularize systems via encapsulated local state."
+        },
+        {
+          "source": "mechanism:constraint-propagation",
+          "source_title": "Propagation of Constraints (Bidirectional Networks)",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Connectors and constraints communicate as stateful cooperating objects."
+        },
+        {
+          "source": "mechanism:machine-model-objects",
+          "source_title": "Machine Model (Message-Passing Registers & Stack)",
+          "source_chapter": "ch5",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Simulator builds registers and stack as Ch 3 message-passing stateful objects."
         }
       ]
     },
@@ -302,60 +600,220 @@
       "title": "Three Mechanisms of Any Powerful Language",
       "node_type": "Foundation",
       "section_id": "ch1/sec1.1",
-      "anchor_uri": "book://sicp/ch1/sec1.1/b3#0:88",
-      "summary": "Every expressive language provides primitive expressions, means of combination, and means of abstraction.",
-      "verbatim_quote": "means of abstraction , by which compound elements can be named and manipulated as units.",
+      "chapter": "ch1",
       "fan_in": 3,
-      "fan_out": 1,
+      "summary": "Every expressive language provides primitive expressions, means of combination, and means of abstraction.",
+      "anchor_uri": "book://sicp/ch1/sec1.1/b3#0:88",
+      "verbatim_quote": "means of abstraction , by which compound elements can be named and manipulated as units.",
       "dependents": [
         {
           "source": "insight:language-as-framework",
           "source_title": "Programming Language as Thought Framework",
+          "source_chapter": "ch1",
           "type": "DERIVES",
+          "confidence": "EXTRACTED",
           "rationale": "The three mechanisms operationalize the language framework."
         },
         {
           "source": "term:combination",
           "source_title": "Combination",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Combinations realize means of combination."
         },
         {
           "source": "foundation:first-class-status",
           "source_title": "First-Class Status in Programming Languages",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "INFERRED",
           "rationale": "Defines which elements of a language can participate fully in naming, combining, and abstracting."
         }
       ]
     },
     {
-      "id": "mechanism:tree-recursion",
-      "title": "Tree Recursion",
+      "id": "mechanism:data-directed-programming",
+      "title": "Data-Directed Programming & Additivity",
       "node_type": "Mechanism",
-      "section_id": "ch1/sec1.2.2",
-      "anchor_uri": "book://sicp/ch1/sec1.2.2/b9",
-      "summary": "When a procedure invokes itself multiple times per step, its trace branches into a tree: steps scale with total nodes (often exponential), while space scales only with maximum depth (often linear).",
-      "verbatim_quote": "In general, the number of steps required by a tree-recursive process will be proportional to the number of nodes in the tree, while the space required will be proportional to the maximum depth of the tree.",
+      "section_id": "ch2/sec2.4.3",
+      "chapter": "ch2",
       "fan_in": 3,
-      "fan_out": 1,
+      "summary": "Replacing explicit cond dispatch with an operation-and-type table (put/get) makes adding new representations additive without modifying existing generic selectors.",
+      "anchor_uri": "book://sicp/ch2/sec2.4.3/b2",
+      "verbatim_quote": "The issue underlying both of these weaknesses is that the technique for implementing generic interfaces is not additive .",
       "dependents": [
         {
-          "source": "proposition:fibonacci-golden-ratio",
-          "source_title": "Golden Ratio Bound on Fibonacci Tree Recursion",
-          "type": "DERIVES",
-          "rationale": "Quantifies the exponential step count of naive tree-recursive Fibonacci."
-        },
-        {
-          "source": "insight:count-change-clarity-vs-efficiency",
-          "source_title": "Tree Recursion: Clear Specification vs. Redundant Work",
-          "type": "EXEMPLIFIES",
-          "rationale": "Illustrates how tree recursion mirrors problem structure cleanly even when inefficient."
-        },
-        {
-          "source": "antipattern:louis-expmod-tree-trap",
-          "source_title": "Exercise 1.26 Trap: Explicit Multiplication Breaks O(log n) expmod",
+          "source": "mechanism:generic-arithmetic",
+          "source_title": "Generic Arithmetic Architecture (Two-Level Tags)",
+          "source_chapter": "ch2",
           "type": "REQUIRES",
-          "rationale": "Duplicating the call turns a Theta(log n) chain into a Theta(n) binary tree."
+          "confidence": "EXTRACTED",
+          "rationale": "Generic arithmetic scales data-directed dispatch across multiple numeric domains."
+        },
+        {
+          "source": "mechanism:mutable-tables",
+          "source_title": "1D and 2D Mutable Tables",
+          "source_chapter": "ch3",
+          "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
+          "rationale": "Implements the put/get dispatch table required by Ch 2.4.3."
+        },
+        {
+          "source": "mechanism:qeval-dispatch",
+          "source_title": "qeval Data-Directed Query Dispatch",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Uses Ch 2.4.3 put/get dispatch tables inside the query evaluator."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:euclid-gcd",
+      "title": "Euclid's Algorithm for GCD",
+      "node_type": "Mechanism",
+      "section_id": "ch1/sec1.2.5",
+      "chapter": "ch1",
+      "fan_in": 3,
+      "summary": "Repeatedly applying GCD(a, b) = GCD(b, remainder(a, b)) yields an iterative process that converges in Theta(log n) steps.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.5/b1",
+      "verbatim_quote": "The idea of the algorithm is based on the observation that, if r is the remainder when a is divided by b , then the common divisors of a and b are precisely the same as the common divisors of b and r .",
+      "dependents": [
+        {
+          "source": "proposition:lames-theorem",
+          "source_title": "Lamé's Theorem (GCD–Fibonacci Link)",
+          "source_chapter": "ch1",
+          "type": "DERIVES",
+          "confidence": "EXTRACTED",
+          "rationale": "Provides the formal proof that Euclid's Algorithm runs in Theta(log n) steps."
+        },
+        {
+          "source": "exercise:1.20-normal-order-gcd",
+          "source_title": "Exercise 1.20: Normal-Order Blowup in (gcd 206 40)",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Uses gcd as the concrete trace vehicle."
+        },
+        {
+          "source": "mechanism:abstraction-barriers",
+          "source_title": "Abstraction Barriers",
+          "source_chapter": "ch2",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Rational reduction leverages Euclid's gcd at construction or selection time."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:eval-apply-cycle",
+      "title": "The eval / apply Mutual Recursion",
+      "node_type": "Mechanism",
+      "section_id": "ch4/sec4.1.1",
+      "chapter": "ch4",
+      "fan_in": 3,
+      "summary": "eval classifies expressions in environments and reduces combinations; apply invokes primitive or compound procedures in extended environments.",
+      "anchor_uri": "book://sicp/ch4/sec4.1.1/b0",
+      "verbatim_quote": "The evaluation process can be described as the interplay between two procedures: eval and apply .",
+      "dependents": [
+        {
+          "source": "mechanism:abstract-syntax",
+          "source_title": "Representing Expressions (Abstract Syntax)",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Decouples eval from concrete expression representation."
+        },
+        {
+          "source": "mechanism:evaluator-data-structures",
+          "source_title": "Evaluator Data Structures (Truth, Procedures, Environments)",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Supplies internal procedure/environment representations to eval/apply."
+        },
+        {
+          "source": "mechanism:analyze-separation",
+          "source_title": "Separating Syntactic Analysis from Execution",
+          "source_chapter": "ch4",
+          "type": "CONTRADICTS_OR_REFINES",
+          "confidence": "EXTRACTED",
+          "rationale": "Eliminates repeated syntactic parsing on every loop iteration."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:frame-streams-matching",
+      "title": "Pattern Matcher Extending Frames",
+      "node_type": "Mechanism",
+      "section_id": "ch4/sec4.4.4.3",
+      "chapter": "ch4",
+      "fan_in": 3,
+      "summary": "Matches patterns recursively element-by-element against assertions, rejecting inconsistent variable bindings.",
+      "anchor_uri": "book://sicp/ch4/sec4.4.4.3/b4",
+      "verbatim_quote": "The basic pattern matcher returns either the symbol failed or an extension of the given frame.",
+      "dependents": [
+        {
+          "source": "mechanism:symmetric-unification",
+          "source_title": "Symmetrical Unification & Variable Renaming",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Unification generalizes matching symmetrically for rules."
+        },
+        {
+          "source": "mechanism:indexed-database",
+          "source_title": "Indexing Assertions & Rules in Streams",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Indexes reduce scanned assertions/rules during matching."
+        },
+        {
+          "source": "mechanism:frame-bindings-list",
+          "source_title": "Representing Query Frames & Bindings",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Stores variable-value bindings produced by matching and unification."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:metacircular-evaluator",
+      "title": "The Metacircular Evaluator",
+      "node_type": "Mechanism",
+      "section_id": "ch4/sec4.1",
+      "chapter": "ch4",
+      "fan_in": 3,
+      "summary": "An evaluator for Scheme written in Scheme itself, closing the loop between language specification and executable code.",
+      "anchor_uri": "book://sicp/ch4/sec4.1/b1",
+      "verbatim_quote": "The metacircular evaluator is essentially a Scheme formulation of the environment model of evaluation described in section 3.2 .",
+      "dependents": [
+        {
+          "source": "mechanism:eval-apply-cycle",
+          "source_title": "The eval / apply Mutual Recursion",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Mutual recursion between eval and apply forms the evaluator core."
+        },
+        {
+          "source": "foundation:lazy-evaluation",
+          "source_title": "Modifying the Evaluator for Lazy Evaluation",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Modifies the metacircular evaluator to explore alternative semantics."
+        },
+        {
+          "source": "foundation:explicit-control-evaluator",
+          "source_title": "The Explicit-Control Evaluator (7 Registers + Stack)",
+          "source_chapter": "ch5",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Lowers Ch 4's metacircular evaluator into register-machine instructions."
         }
       ]
     },
@@ -364,28 +822,34 @@
       "title": "Combination",
       "node_type": "TermDefinition",
       "section_id": "ch1/sec1.1.1",
-      "anchor_uri": "book://sicp/ch1/sec1.1.1/b7#27:156",
-      "summary": "A parenthesized list of expressions denoting application of the leftmost operator to its operands.",
-      "verbatim_quote": "formed by delimiting a list of expressions within parentheses in order to denote procedure application, are called combinations .",
+      "chapter": "ch1",
       "fan_in": 3,
-      "fan_out": 1,
+      "summary": "A parenthesized list of expressions denoting application of the leftmost operator to its operands.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.1/b7#27:156",
+      "verbatim_quote": "formed by delimiting a list of expressions within parentheses in order to denote procedure application, are called combinations .",
       "dependents": [
         {
           "source": "term:prefix-notation",
           "source_title": "Prefix Notation",
+          "source_chapter": "ch1",
           "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
           "rationale": "Prefix notation gives combinations unambiguous syntax."
         },
         {
           "source": "term:define-abstraction",
           "source_title": "Define (Simplest Means of Abstraction)",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Define names the results of combinations."
         },
         {
           "source": "mechanism:eval-combination",
           "source_title": "Recursive Evaluation Rule for Combinations",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Defines how combinations are evaluated."
         }
       ]
@@ -395,179 +859,72 @@
       "title": "Computational Process",
       "node_type": "TermDefinition",
       "section_id": "ch1/sec1",
-      "anchor_uri": "book://sicp/ch1/sec1/b3#60:127",
-      "summary": "An abstract entity inside a computer that evolves over time to manipulate data according to a program.",
-      "verbatim_quote": "Computational processes are abstract beings that inhabit computers.",
+      "chapter": "ch1",
       "fan_in": 3,
-      "fan_out": 0,
+      "summary": "An abstract entity inside a computer that evolves over time to manipulate data according to a program.",
+      "anchor_uri": "book://sicp/ch1/sec1/b3#60:127",
+      "verbatim_quote": "Computational processes are abstract beings that inhabit computers.",
       "dependents": [
         {
           "source": "insight:sorcerer-spirit-metaphor",
           "source_title": "Program as Spell for Computational Spirits",
+          "source_chapter": "ch1",
           "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
           "rationale": "Uses the spirit metaphor to characterize computational processes."
         },
         {
           "source": "foundation:three-mechanisms",
           "source_title": "Three Mechanisms of Any Powerful Language",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Language mechanisms exist to describe computational processes."
         },
         {
           "source": "insight:procedure-local-process-global",
           "source_title": "Procedures Describe Local Evolution; Processes Are Global",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Visualizing global process shape depends on understanding what a computational process is."
         }
       ]
     },
     {
-      "id": "mechanism:eval-combination",
-      "title": "Recursive Evaluation Rule for Combinations",
-      "node_type": "Mechanism",
-      "section_id": "ch1/sec1.1.3",
-      "anchor_uri": "book://sicp/ch1/sec1.1.3/b2#0:217",
-      "summary": "Tree-accumulation rule: recursively evaluate all subexpressions (percolating values upward), then apply the operator procedure to operand values.",
-      "verbatim_quote": "1. Evaluate the subexpressions of the combination. 2. Apply the procedure that is the value of the leftmost subexpression (the operator) to the arguments that are the values of the other subexpressions (the operands).",
-      "fan_in": 2,
-      "fan_out": 2,
-      "dependents": [
-        {
-          "source": "term:special-form",
-          "source_title": "Special Form",
-          "type": "CONTRADICTS_OR_REFINES",
-          "rationale": "Special forms are explicit exceptions to the general evaluation rule."
-        },
-        {
-          "source": "mechanism:substitution-model",
-          "source_title": "Substitution Model for Procedure Application",
-          "type": "REQUIRES",
-          "rationale": "Extends combination evaluation to compound operators."
-        }
-      ]
-    },
-    {
-      "id": "term:lambda-expression",
-      "title": "Lambda (Anonymous Procedure Special Form)",
+      "id": "term:list-sequence",
+      "title": "Sequences as Nested Lists",
       "node_type": "TermDefinition",
-      "section_id": "ch1/sec1.3.2",
-      "anchor_uri": "book://sicp/ch1/sec1.3.2/b8",
-      "summary": "Creates a procedure value directly without binding it to a name in the environment; (define (plus4 x) (+ x 4)) is strictly equivalent to (define plus4 (lambda (x) (+ x 4))).",
-      "verbatim_quote": "In general, lambda is used to create procedures in the same way as define , except that no name is specified for the procedure:",
-      "fan_in": 2,
-      "fan_out": 2,
+      "section_id": "ch2/sec2.2.1",
+      "chapter": "ch2",
+      "fan_in": 3,
+      "summary": "Standard nil-terminated chains of pairs unlock uniform sequential traversal via car, cdr, and recursive mapping.",
+      "anchor_uri": "book://sicp/ch2/sec2.2.1/b2",
+      "verbatim_quote": "Such a sequence of pairs, formed by nested cons es, is called a list , and Scheme provides a primitive called list to help in constructing lists.",
       "dependents": [
         {
-          "source": "mechanism:let-syntactic-sugar",
-          "source_title": "let as Syntactic Sugar for Lambda Application",
+          "source": "mechanism:tree-structures",
+          "source_title": "Hierarchical Structures & Tree Recursion on Data",
+          "source_chapter": "ch2",
           "type": "REQUIRES",
-          "rationale": "let desugars directly into an immediate lambda call."
+          "confidence": "EXTRACTED",
+          "rationale": "Trees generalize lists by letting elements themselves be lists."
         },
         {
-          "source": "mechanism:procedure-transformers",
-          "source_title": "Procedure Transformers (average-damp, deriv, newton-transform)",
+          "source": "mechanism:conventional-interfaces",
+          "source_title": "Sequences as Conventional Interfaces (Signal Flow)",
+          "source_chapter": "ch2",
           "type": "REQUIRES",
-          "rationale": "average-damp, deriv, and newton-transform all construct and return lambdas."
-        }
-      ]
-    },
-    {
-      "id": "mechanism:euclid-gcd",
-      "title": "Euclid's Algorithm for GCD",
-      "node_type": "Mechanism",
-      "section_id": "ch1/sec1.2.5",
-      "anchor_uri": "book://sicp/ch1/sec1.2.5/b1",
-      "summary": "Repeatedly applying GCD(a, b) = GCD(b, remainder(a, b)) yields an iterative process that converges in Theta(log n) steps.",
-      "verbatim_quote": "The idea of the algorithm is based on the observation that, if r is the remainder when a is divided by b , then the common divisors of a and b are precisely the same as the common divisors of b and r .",
-      "fan_in": 2,
-      "fan_out": 1,
-      "dependents": [
-        {
-          "source": "proposition:lames-theorem",
-          "source_title": "Lam\u00e9's Theorem (GCD\u2013Fibonacci Link)",
-          "type": "DERIVES",
-          "rationale": "Provides the formal proof that Euclid's Algorithm runs in Theta(log n) steps."
+          "confidence": "EXTRACTED",
+          "rationale": "Sequences serve as the standard wire connecting pipeline stages."
         },
         {
-          "source": "exercise:1.20-normal-order-gcd",
-          "source_title": "Exercise 1.20: Normal-Order Blowup in (gcd 206 40)",
+          "source": "term:symbolic-data",
+          "source_title": "Symbolic Data",
+          "source_chapter": "ch2",
           "type": "REQUIRES",
-          "rationale": "Uses gcd as the concrete trace vehicle."
-        }
-      ]
-    },
-    {
-      "id": "mechanism:successive-squaring",
-      "title": "Successive Squaring (Logarithmic Exponentiation)",
-      "node_type": "Mechanism",
-      "section_id": "ch1/sec1.2.4",
-      "anchor_uri": "book://sicp/ch1/sec1.2.4/b15",
-      "summary": "Using b^n = (b^(n/2))^2 for even n doubles the reachable exponent with each extra multiplication, cutting n=1000 from 1000 steps down to just 14 multiplications \u2014 Theta(log n).",
-      "verbatim_quote": "The process evolved by fast-expt grows logarithmically with n in both space and number of steps.",
-      "fan_in": 2,
-      "fan_out": 1,
-      "dependents": [
-        {
-          "source": "insight:invariant-quantity-iteration",
-          "source_title": "State Invariants for Iterative Algorithms",
-          "type": "REQUIRES",
-          "rationale": "Turns recursive fast-expt into an O(1)-space iterative algorithm."
-        },
-        {
-          "source": "proposition:fermats-little-theorem",
-          "source_title": "Fermat's Little Theorem & Probabilistic Testing",
-          "type": "REQUIRES",
-          "rationale": "expmod mirrors fast-expt to keep modular exponentiation Theta(log n)."
-        }
-      ]
-    },
-    {
-      "id": "proposition:fibonacci-golden-ratio",
-      "title": "Golden Ratio Bound on Fibonacci Tree Recursion",
-      "node_type": "Proposition",
-      "section_id": "ch1/sec1.2.2",
-      "anchor_uri": "book://sicp/ch1/sec1.2.2/b7",
-      "summary": "Naive tree-recursive (fib n) performs Fib(n+1) leaf calls, growing exponentially like phi^n where phi = (1 + sqrt(5))/2 \u2248 1.6180, whereas iterative fib-iter runs in linear steps.",
-      "verbatim_quote": "is the golden ratio , which satisfies the equation",
-      "fan_in": 2,
-      "fan_out": 1,
-      "dependents": [
-        {
-          "source": "term:order-of-growth-theta",
-          "source_title": "Order of Growth (Theta Notation)",
-          "type": "REQUIRES",
-          "rationale": "Classifies naive Fibonacci as Theta(phi^n) steps and Theta(n) space."
-        },
-        {
-          "source": "proposition:lames-theorem",
-          "source_title": "Lam\u00e9's Theorem (GCD\u2013Fibonacci Link)",
-          "type": "REQUIRES",
-          "rationale": "Connects GCD step count k directly to Fib(k) \u2248 phi^k / sqrt(5)."
-        }
-      ]
-    },
-    {
-      "id": "term:bound-vs-free-variables",
-      "title": "Bound Variables, Free Variables, and Scope",
-      "node_type": "TermDefinition",
-      "section_id": "ch1/sec1.1.8",
-      "anchor_uri": "book://sicp/ch1/sec1.1.8/b12#149:259",
-      "summary": "Formal parameters are bound within the procedure body (their scope) and can be renamed freely; unbound names are free variables whose meaning depends on the enclosing scope.",
-      "verbatim_quote": "Such a name is called a bound variable , and we say that the procedure definition binds its formal parameters.",
-      "fan_in": 2,
-      "fan_out": 1,
-      "dependents": [
-        {
-          "source": "mechanism:block-structure-lexical-scoping",
-          "source_title": "Block Structure and Lexical Scoping",
-          "type": "REQUIRES",
-          "rationale": "Lexical scoping relies on free variables resolving to enclosing bound parameters."
-        },
-        {
-          "source": "mechanism:let-syntactic-sugar",
-          "source_title": "let as Syntactic Sugar for Lambda Application",
-          "type": "REQUIRES",
-          "rationale": "Variable scope of let bindings is strictly the let body; initializers see outer scope."
+          "confidence": "EXTRACTED",
+          "rationale": "Symbolic expressions are built as lists containing symbols."
         }
       ]
     },
@@ -576,23 +933,876 @@
       "title": "Special Form",
       "node_type": "TermDefinition",
       "section_id": "ch1/sec1.1.3",
-      "anchor_uri": "book://sicp/ch1/sec1.1.3/b13#0:73",
+      "chapter": "ch1",
+      "fan_in": 3,
       "summary": "An expression (such as `define`) with its own custom evaluation rule that bypasses standard combination evaluation.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.3/b13#0:73",
       "verbatim_quote": "Such exceptions to the general evaluation rule are called special forms .",
-      "fan_in": 2,
-      "fan_out": 1,
       "dependents": [
         {
           "source": "term:cond-and-if",
           "source_title": "Conditional Special Forms (`cond` and `if`)",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Conditionals must delay evaluation of untaken branches."
         },
         {
           "source": "term:lambda-expression",
           "source_title": "Lambda (Anonymous Procedure Special Form)",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "lambda is a special form because its parameters and body are not evaluated immediately."
+        },
+        {
+          "source": "term:quotation",
+          "source_title": "Quotation & Symbol Equality (eq?)",
+          "source_chapter": "ch2",
+          "type": "REQUIRES",
+          "confidence": "INFERRED",
+          "rationale": "quote must be a special form so its argument is not evaluated."
+        }
+      ]
+    },
+    {
+      "id": "antipattern:substitution-breaks-with-state",
+      "title": "Costs of Assignment (Loss of Referential Transparency)",
+      "node_type": "AntiPattern",
+      "section_id": "ch3/sec3.1.3",
+      "chapter": "ch3",
+      "fan_in": 2,
+      "summary": "With set!, variables are no longer mere names for values; identity vs. equality diverges and the substitution model breaks down.",
+      "anchor_uri": "book://sicp/ch3/sec3.1.3/b0",
+      "verbatim_quote": "Our programming language can no longer be interpreted in terms of the substitution model of procedure application that we introduced in section 1.1.5 .",
+      "dependents": [
+        {
+          "source": "foundation:environment-model",
+          "source_title": "The Environment Model of Evaluation",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Breakdown of substitution motivates explicit environment frames."
+        },
+        {
+          "source": "foundation:time-and-concurrency",
+          "source_title": "Concurrency: Time Is of the Essence",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Time enters computation via mutable assignment."
+        }
+      ]
+    },
+    {
+      "id": "foundation:closure-property",
+      "title": "The Closure Property of cons",
+      "node_type": "Foundation",
+      "section_id": "ch2/sec2.2",
+      "chapter": "ch2",
+      "fan_in": 2,
+      "summary": "An operation satisfies closure when the result of combining objects can itself be combined using the same operation — unlocking lists, trees, and arbitrary hierarchical structures.",
+      "anchor_uri": "book://sicp/ch2/sec2.2/b2",
+      "verbatim_quote": "The ability to create pairs whose elements are pairs is the essence of list structure's importance as a representational tool. We refer to this ability as the closure property of cons .",
+      "dependents": [
+        {
+          "source": "term:list-sequence",
+          "source_title": "Sequences as Nested Lists",
+          "source_chapter": "ch2",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Lists are nested cons chains enabled by closure."
+        },
+        {
+          "source": "mechanism:picture-language",
+          "source_title": "Stratified Design via the Picture Language",
+          "source_chapter": "ch2",
+          "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
+          "rationale": "Combining painters yields new painters — closure in visual domain."
+        }
+      ]
+    },
+    {
+      "id": "foundation:data-abstraction",
+      "title": "Building Abstractions with Compound Data",
+      "node_type": "Foundation",
+      "section_id": "ch2/sec2",
+      "chapter": "ch2",
+      "fan_in": 2,
+      "summary": "Compound data mirrors compound procedures: grouping primitive pieces into conceptual objects raises design altitude and isolates representation details.",
+      "anchor_uri": "book://sicp/ch2/sec2/b5",
+      "verbatim_quote": "to elevate the conceptual level at which we can design our programs, to increase the modularity of our designs, and to enhance the expressive power of our language.",
+      "dependents": [
+        {
+          "source": "term:abstract-data",
+          "source_title": "Abstract Data Discipline",
+          "source_chapter": "ch2",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Abstract data enforces the discipline of compound data modularity."
+        },
+        {
+          "source": "term:mutable-data",
+          "source_title": "Mutable Data Objects",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Adds mutators alongside Ch 2 constructors and selectors."
+        }
+      ]
+    },
+    {
+      "id": "foundation:environment-model",
+      "title": "The Environment Model of Evaluation",
+      "node_type": "Foundation",
+      "section_id": "ch3/sec3.2",
+      "chapter": "ch3",
+      "fan_in": 2,
+      "summary": "Replaces the substitution model with linked frames of mutable variable bindings so expressions acquire meaning strictly relative to an environment.",
+      "anchor_uri": "book://sicp/ch3/sec3.2/b3",
+      "verbatim_quote": "An environment is a sequence of frames . Each frame is a table (possibly empty) of bindings , which associate variable names with their corresponding values.",
+      "dependents": [
+        {
+          "source": "mechanism:closure-pair",
+          "source_title": "Procedure Object as (Code + Environment Pointer)",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Closures capture pointers to frames in the environment model."
+        },
+        {
+          "source": "mechanism:metacircular-evaluator",
+          "source_title": "The Metacircular Evaluator",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Metacircular evaluator directly encodes the Ch 3.2 environment model in Scheme."
+        }
+      ]
+    },
+    {
+      "id": "foundation:register-machine",
+      "title": "Computing with Register Machines",
+      "node_type": "Foundation",
+      "section_id": "ch5/sec5",
+      "chapter": "ch5",
+      "fan_in": 2,
+      "summary": "Grounds high-level Scheme evaluation in concrete sequential hardware steps manipulating a fixed set of named registers.",
+      "anchor_uri": "book://sicp/ch5/sec5/b4",
+      "verbatim_quote": "Such a computer, or register machine , sequentially executes instructions that manipulate the contents of a fixed set of storage elements called registers .",
+      "dependents": [
+        {
+          "source": "mechanism:datapaths-and-controller",
+          "source_title": "Data Paths & Controller Design",
+          "source_chapter": "ch5",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Separates registers/operations from controller sequencing."
+        },
+        {
+          "source": "foundation:storage-and-gc",
+          "source_title": "Storage Allocation & Garbage Collection",
+          "source_chapter": "ch5",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Supports Lisp pairs on flat indexed machine memory."
+        }
+      ]
+    },
+    {
+      "id": "foundation:streams-model-time",
+      "title": "Streams: Modeling Change Without Mutation",
+      "node_type": "Foundation",
+      "section_id": "ch3/sec3.5",
+      "chapter": "ch3",
+      "fan_in": 2,
+      "summary": "Represents a changing quantity as a timeless sequence of successive values, decoupling model time from computer execution time.",
+      "anchor_uri": "book://sicp/ch3/sec3.5/b4",
+      "verbatim_quote": "Stream processing lets us model systems that have state without ever using assignment or mutable data.",
+      "dependents": [
+        {
+          "source": "mechanism:delayed-lists",
+          "source_title": "Streams as Delayed Lists (delay & force)",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Lazy evaluation makes stream modeling practical in time and space."
+        },
+        {
+          "source": "insight:functional-vs-object-modularity",
+          "source_title": "Modularity Trade-off: Functional Streams vs. Stateful Objects",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Synthesizes the trade-off between stream and object modularity."
+        }
+      ]
+    },
+    {
+      "id": "foundation:time-and-concurrency",
+      "title": "Concurrency: Time Is of the Essence",
+      "node_type": "Foundation",
+      "section_id": "ch3/sec3.4",
+      "chapter": "ch3",
+      "fan_in": 2,
+      "summary": "Before set!, programs were timeless. Mutable state introduces moments in time; concurrent execution introduces indeterminate event ordering.",
+      "anchor_uri": "book://sicp/ch3/sec3.4/b1",
+      "verbatim_quote": "The central issue lurking beneath the complexity of state, sameness, and change is that by introducing assignment we are forced to admit time into our computational models.",
+      "dependents": [
+        {
+          "source": "antipattern:interleaving-race-condition",
+          "source_title": "Race Conditions & Read-Compute-Write Interleaving",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Indeterminate interleaving causes lost updates on shared state."
+        },
+        {
+          "source": "foundation:streams-model-time",
+          "source_title": "Streams: Modeling Change Without Mutation",
+          "source_chapter": "ch3",
+          "type": "CONTRADICTS_OR_REFINES",
+          "confidence": "EXTRACTED",
+          "rationale": "Replaces mutable time evolution with timeless sequences."
+        }
+      ]
+    },
+    {
+      "id": "insight:declarative-vs-imperative",
+      "title": "Declarative Knowledge (What Is) vs. Imperative Knowledge (How To)",
+      "node_type": "AuthorInsight",
+      "section_id": "ch1/sec1.1.7",
+      "chapter": "ch1",
+      "fan_in": 2,
+      "summary": "Mathematics typically states declarative properties (what a square root satisfies); computer science requires effective imperative procedures (how to compute it, e.g., Newton's successive approximation).",
+      "anchor_uri": "book://sicp/ch1/sec1.1.7/b5#63:267",
+      "verbatim_quote": "the general distinction between describing properties of things and describing how to do things, or, as it is sometimes referred to, the distinction between declarative knowledge and imperative knowledge.",
+      "dependents": [
+        {
+          "source": "mechanism:fixed-point-and-damping",
+          "source_title": "Fixed-Point Search & Average Damping",
+          "source_chapter": "ch1",
+          "type": "EXEMPLIFIES",
+          "confidence": "INFERRED",
+          "rationale": "Re-derives sqrt from declarative y^2 = x -> y = x/y plus average damping."
+        },
+        {
+          "source": "foundation:logic-programming",
+          "source_title": "Logic Programming (Relations Over Functions)",
+          "source_chapter": "ch4",
+          "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
+          "rationale": "Turns Ch 1.1.7 declarative knowledge directly into executable queries."
+        }
+      ]
+    },
+    {
+      "id": "insight:procedural-abstraction-black-box",
+      "title": "Procedural Abstraction Suppresses Implementation Detail",
+      "node_type": "AuthorInsight",
+      "section_id": "ch1/sec1.1.8",
+      "chapter": "ch1",
+      "fan_in": 2,
+      "summary": "A well-decomposed subprocedure is a black box: callers rely only on what it computes, never on how it computes it or what local parameter names it chose.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.8/b5#0:60",
+      "verbatim_quote": "So a procedure definition should be able to suppress detail.",
+      "dependents": [
+        {
+          "source": "mechanism:block-structure-lexical-scoping",
+          "source_title": "Block Structure and Lexical Scoping",
+          "source_chapter": "ch1",
+          "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
+          "rationale": "Internal definitions package helper details inside the black box."
+        },
+        {
+          "source": "foundation:data-abstraction",
+          "source_title": "Building Abstractions with Compound Data",
+          "source_chapter": "ch2",
+          "type": "REQUIRES",
+          "confidence": "INFERRED",
+          "rationale": "Data abstraction extends black-box procedural abstraction from operations to compound objects."
+        }
+      ]
+    },
+    {
+      "id": "insight:procedures-data-duality",
+      "title": "Procedures and Data Are Not Truly Distinct",
+      "node_type": "AuthorInsight",
+      "section_id": "ch1/sec1.1",
+      "chapter": "ch1",
+      "fan_in": 2,
+      "summary": "Early foreshadowing (open mystery): procedures and data seem separate now but will unify in later chapters.",
+      "anchor_uri": "book://sicp/ch1/sec1.1/b4#73:135",
+      "verbatim_quote": "(Later we will discover that they are really not so distinct.)",
+      "dependents": [
+        {
+          "source": "term:higher-order-procedure",
+          "source_title": "Higher-Order Procedures",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "INFERRED",
+          "rationale": "Treating procedures as manipulable objects builds directly on the Ch 1.1 duality."
+        },
+        {
+          "source": "insight:procedural-pairs",
+          "source_title": "What Is Data? (Procedural Representation of Pairs)",
+          "source_chapter": "ch2",
+          "type": "EXEMPLIFIES",
+          "confidence": "INFERRED",
+          "rationale": "Implementing cons/car/cdr purely with closures proves procedures and data are interchangeable."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:amb-and-require",
+      "title": "amb Choices & require Constraints",
+      "node_type": "Mechanism",
+      "section_id": "ch4/sec4.3.1",
+      "chapter": "ch4",
+      "fan_in": 2,
+      "summary": "(amb) triggers failure and backtracking; require prunes invalid search branches.",
+      "anchor_uri": "book://sicp/ch4/sec4.3.1/b3",
+      "verbatim_quote": "Amb with no choices – the expression (amb) – is an expression with no acceptable values.",
+      "dependents": [
+        {
+          "source": "insight:declarative-search-puzzles",
+          "source_title": "Suppressing Search Control in Logic Puzzles",
+          "source_chapter": "ch4",
+          "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
+          "rationale": "Logic puzzles and parsing showcase automatic backtracking."
+        },
+        {
+          "source": "mechanism:success-failure-continuations",
+          "source_title": "Success & Failure Continuations (CPS Backtracking)",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Two-continuation execution implements amb search and undo."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:analyze-separation",
+      "title": "Separating Syntactic Analysis from Execution",
+      "node_type": "Mechanism",
+      "section_id": "ch4/sec4.1.7",
+      "chapter": "ch4",
+      "fan_in": 2,
+      "summary": "Analyzes expression syntax once into a reusable execution procedure (lambda (env) ...), eliminating repeated parsing inside loops.",
+      "anchor_uri": "book://sicp/ch4/sec4.1.7/b3",
+      "verbatim_quote": "We split eval , which takes an expression and an environment, into two parts. The procedure analyze takes only the expression.",
+      "dependents": [
+        {
+          "source": "foundation:nondeterministic-computing",
+          "source_title": "Nondeterministic Computing (amb Evaluator)",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "The amb evaluator builds directly on the analyzing evaluator."
+        },
+        {
+          "source": "mechanism:assembler-two-pass",
+          "source_title": "The Assembler (Label Extraction & Execution Procedures)",
+          "source_chapter": "ch5",
+          "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
+          "rationale": "Mirrors Ch 4.1.7 by separating assembly/analysis from execution."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:block-structure-lexical-scoping",
+      "title": "Block Structure and Lexical Scoping",
+      "node_type": "Mechanism",
+      "section_id": "ch1/sec1.1.8",
+      "chapter": "ch1",
+      "fan_in": 2,
+      "summary": "Nesting helper definitions inside `sqrt` hides internal helpers from the global namespace and lets them inherit `x` directly as a lexically scoped free variable.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.8/b18#0:125",
+      "verbatim_quote": "Such nesting of definitions, called block structure , is basically the right solution to the simplest name-packaging problem.",
+      "dependents": [
+        {
+          "source": "mechanism:env-internal-definitions",
+          "source_title": "Internal Definitions in the Environment Model",
+          "source_chapter": "ch3",
+          "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
+          "rationale": "Environment frames explain mechanically how Ch 1.1.8 lexical scoping works."
+        },
+        {
+          "source": "mechanism:lexical-addressing",
+          "source_title": "Lexical Addressing (Frame & Displacement)",
+          "source_chapter": "ch5",
+          "type": "DERIVES",
+          "confidence": "INFERRED",
+          "rationale": "Turns Ch 1.1.8 lexical scoping into static compile-time (frame, offset) addresses."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:compile-expressions",
+      "title": "Compiling Expressions & Linkage Preservation",
+      "node_type": "Mechanism",
+      "section_id": "ch5/sec5.5.2",
+      "chapter": "ch5",
+      "fan_in": 2,
+      "summary": "Emits compact native instructions for constants, variables, assignments, and conditionals while saving continue only when actually clobbered.",
+      "anchor_uri": "book://sicp/ch5/sec5.5.2/b3",
+      "verbatim_quote": "The linkage code is appended to an instruction sequence by preserving the continue register, since a return linkage will require the continue register",
+      "dependents": [
+        {
+          "source": "mechanism:compile-combinations",
+          "source_title": "Compiling Combinations & Argument Lists",
+          "source_chapter": "ch5",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Compiles procedure applications and argument lists."
+        },
+        {
+          "source": "mechanism:lexical-addressing",
+          "source_title": "Lexical Addressing (Frame & Displacement)",
+          "source_chapter": "ch5",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Eliminates linear symbol lookup via static frame/displacement pairs."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:delayed-lists",
+      "title": "Streams as Delayed Lists (delay & force)",
+      "node_type": "Mechanism",
+      "section_id": "ch3/sec3.5.1",
+      "chapter": "ch3",
+      "fan_in": 2,
+      "summary": "cons-stream delays computing the tail until demanded by stream-cdr, recovering pipeline elegance without building giant intermediate lists.",
+      "anchor_uri": "book://sicp/ch3/sec3.5.1/b10",
+      "verbatim_quote": "Streams are a clever idea that allows one to use sequence manipulations without incurring the costs of manipulating sequences as lists.",
+      "dependents": [
+        {
+          "source": "mechanism:infinite-streams",
+          "source_title": "Infinite Streams & Sieve of Eratosthenes",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Delayed cdr allows defining infinite sequences cleanly."
+        },
+        {
+          "source": "mechanism:lazy-lists",
+          "source_title": "Streams as Truly Lazy Lists",
+          "source_chapter": "ch4",
+          "type": "DERIVES",
+          "confidence": "EXTRACTED",
+          "rationale": "Unifies Ch 3.5.1 streams with ordinary lists under lazy evaluation."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:ec-eval-dispatch",
+      "title": "eval-dispatch & Operand Accumulation",
+      "node_type": "Mechanism",
+      "section_id": "ch5/sec5.4.1",
+      "chapter": "ch5",
+      "fan_in": 2,
+      "summary": "Dispatches expressions directly via register tests and saves only the minimal live registers across subexpression evaluations.",
+      "anchor_uri": "book://sicp/ch5/sec5.4.1/b0",
+      "verbatim_quote": "The central element in the evaluator is the sequence of instructions beginning at eval-dispatch .",
+      "dependents": [
+        {
+          "source": "mechanism:ec-tail-recursion",
+          "source_title": "Tail Recursion Realized in Hardware (ev-sequence-last-exp)",
+          "source_chapter": "ch5",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Executes final expressions in sequence without saving frames."
+        },
+        {
+          "source": "mechanism:ec-special-forms",
+          "source_title": "EC-Eval Conditionals, Assignments & Definitions",
+          "source_chapter": "ch5",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Handles if, set!, and define with minimal register saves."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:eval-combination",
+      "title": "Recursive Evaluation Rule for Combinations",
+      "node_type": "Mechanism",
+      "section_id": "ch1/sec1.1.3",
+      "chapter": "ch1",
+      "fan_in": 2,
+      "summary": "Tree-accumulation rule: recursively evaluate all subexpressions (percolating values upward), then apply the operator procedure to operand values.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.3/b2#0:217",
+      "verbatim_quote": "1. Evaluate the subexpressions of the combination. 2. Apply the procedure that is the value of the leftmost subexpression (the operator) to the arguments that are the values of the other subexpressions (the operands).",
+      "dependents": [
+        {
+          "source": "term:special-form",
+          "source_title": "Special Form",
+          "source_chapter": "ch1",
+          "type": "CONTRADICTS_OR_REFINES",
+          "confidence": "EXTRACTED",
+          "rationale": "Special forms are explicit exceptions to the general evaluation rule."
+        },
+        {
+          "source": "mechanism:substitution-model",
+          "source_title": "Substitution Model for Procedure Application",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Extends combination evaluation to compound operators."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:frame-per-call",
+      "title": "Applying Procedures Creates Fresh Frames",
+      "node_type": "Mechanism",
+      "section_id": "ch3/sec3.2.2",
+      "chapter": "ch3",
+      "fan_in": 2,
+      "summary": "Each procedure application extends the procedure's captured environment with a fresh frame isolating local parameters from colliding names.",
+      "anchor_uri": "book://sicp/ch3/sec3.2.2/b7",
+      "verbatim_quote": "The important point to observe is that each call to square creates a new environment containing a binding for x .",
+      "dependents": [
+        {
+          "source": "mechanism:frames-as-local-state",
+          "source_title": "Frames as the Repository of Local State",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Retained call frames hold private mutable state across invocations."
+        },
+        {
+          "source": "mechanism:env-internal-definitions",
+          "source_title": "Internal Definitions in the Environment Model",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Internal defines reside in the enclosing call's frame."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:generic-arithmetic",
+      "title": "Generic Arithmetic Architecture (Two-Level Tags)",
+      "node_type": "Mechanism",
+      "section_id": "ch2/sec2.5",
+      "chapter": "ch2",
+      "fan_in": 2,
+      "summary": "Unifies ordinary numbers, rationals, and complex numbers behind single generic procedures (add, sub, mul, div) using layered packages.",
+      "anchor_uri": "book://sicp/ch2/sec2.5/b1",
+      "verbatim_quote": "Add is part of a generic interface that allows the separate",
+      "dependents": [
+        {
+          "source": "mechanism:two-level-tagging",
+          "source_title": "Layered Tagging Across Number Packages",
+          "source_chapter": "ch2",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Nested tags route from generic arithmetic to package-specific representations."
+        },
+        {
+          "source": "mechanism:symbolic-algebra",
+          "source_title": "Symbolic Algebra & Recursive Polynomials",
+          "source_chapter": "ch2",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Polynomial arithmetic operates generically over arbitrary coefficient types."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:machine-model-objects",
+      "title": "Machine Model (Message-Passing Registers & Stack)",
+      "node_type": "Mechanism",
+      "section_id": "ch5/sec5.2.1",
+      "chapter": "ch5",
+      "fan_in": 2,
+      "summary": "Models pc, flag, stack, and registers as Ch 3 stateful closures coordinated by an execute loop.",
+      "anchor_uri": "book://sicp/ch5/sec5.2.1/b0",
+      "verbatim_quote": "The machine model generated by make-machine is represented as a procedure with local state using the message-passing techniques developed in chapter 3.",
+      "dependents": [
+        {
+          "source": "mechanism:assembler-two-pass",
+          "source_title": "The Assembler (Label Extraction & Execution Procedures)",
+          "source_chapter": "ch5",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Assembles controller text into machine instructions."
+        },
+        {
+          "source": "mechanism:machine-monitoring",
+          "source_title": "Performance Monitoring & Breakpoints",
+          "source_chapter": "ch5",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Meters stack pushes, depth, and breakpoints."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:pattern-matching-and-unification",
+      "title": "Pattern Matching, Unification & Frame Streams",
+      "node_type": "Mechanism",
+      "section_id": "ch4/sec4.4.2",
+      "chapter": "ch4",
+      "fan_in": 2,
+      "summary": "Queries transform a stream of variable-binding frames by matching patterns against assertions and unifying conclusions with rules.",
+      "anchor_uri": "book://sicp/ch4/sec4.4.2/b2",
+      "verbatim_quote": "The query system is organized around two central operations called pattern matching and unification .",
+      "dependents": [
+        {
+          "source": "antipattern:logic-vs-procedural-loops",
+          "source_title": "Logic Programming ≠ Pure Mathematical Logic",
+          "source_chapter": "ch4",
+          "type": "TESTS",
+          "confidence": "EXTRACTED",
+          "rationale": "Highlights operational traps of procedural logic search."
+        },
+        {
+          "source": "mechanism:query-impl-overview",
+          "source_title": "Query System Implementation Architecture",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Full implementation of the query interpreter design."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:qeval-dispatch",
+      "title": "qeval Data-Directed Query Dispatch",
+      "node_type": "Mechanism",
+      "section_id": "ch4/sec4.4.4.2",
+      "chapter": "ch4",
+      "fan_in": 2,
+      "summary": "Reuses Ch 2.4.3 data-directed put/get tables to dispatch and, or, not, and lisp-value special forms in the query evaluator.",
+      "anchor_uri": "book://sicp/ch4/sec4.4.4.2/b0",
+      "verbatim_quote": "It identifies special forms by a data-directed dispatch using get and put ,",
+      "dependents": [
+        {
+          "source": "mechanism:frame-streams-matching",
+          "source_title": "Pattern Matcher Extending Frames",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "find-assertions extends frames via one-sided pattern matching."
+        },
+        {
+          "source": "mechanism:query-syntax-frames",
+          "source_title": "Query Syntax Preprocessing & Frame Bindings",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Abstract query syntax supports qeval and indexing."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:register-machine-language",
+      "title": "Textual Register-Machine Language",
+      "node_type": "Mechanism",
+      "section_id": "ch5/sec5.1.1",
+      "chapter": "ch5",
+      "fan_in": 2,
+      "summary": "Describes complex machines textually using assign, test, branch, goto, and symbolic labels instead of unwieldy diagrams.",
+      "anchor_uri": "book://sicp/ch5/sec5.1.1/b2",
+      "verbatim_quote": "We define the controller of a machine as a sequence of instructions together with labels that identify entry points in the sequence.",
+      "dependents": [
+        {
+          "source": "insight:machine-design-abstraction",
+          "source_title": "Abstraction in Machine Design",
+          "source_chapter": "ch5",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Keeps controllers clean by abstracting multi-step ops."
+        },
+        {
+          "source": "mechanism:subroutines-continue",
+          "source_title": "Subroutines & Return-Label Registers (continue)",
+          "source_chapter": "ch5",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Stores return labels in continue for shared code."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:set-bang-assignment",
+      "title": "Assignment Special Form (set!)",
+      "node_type": "Mechanism",
+      "section_id": "ch3/sec3.1.1",
+      "chapter": "ch3",
+      "fan_in": 2,
+      "summary": "(set! name new-value) mutates an existing binding in place so successive calls to withdraw return different values.",
+      "anchor_uri": "book://sicp/ch3/sec3.1.1/b7",
+      "verbatim_quote": "This uses the set! special form, whose syntax is",
+      "dependents": [
+        {
+          "source": "insight:assignment-modularity-benefit",
+          "source_title": "Benefits of Assignment (Encapsulated Randomness & Monte Carlo)",
+          "source_chapter": "ch3",
+          "type": "EXEMPLIFIES",
+          "confidence": "EXTRACTED",
+          "rationale": "rand encapsulates state updates via set! for clean Monte Carlo modularity."
+        },
+        {
+          "source": "antipattern:substitution-breaks-with-state",
+          "source_title": "Costs of Assignment (Loss of Referential Transparency)",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Assignment destroys referential transparency."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:set-car-set-cdr",
+      "title": "Mutable List Structure (set-car!, set-cdr!)",
+      "node_type": "Mechanism",
+      "section_id": "ch3/sec3.3.1",
+      "chapter": "ch3",
+      "fan_in": 2,
+      "summary": "Mutating pair pointers in place enables sharing, aliasing, cyclic lists, and destructive splicing (append!) — plus subtle aliasing bugs.",
+      "anchor_uri": "book://sicp/ch3/sec3.3.1/b1",
+      "verbatim_quote": "The primitive mutators for pairs are set-car! and set-cdr! .",
+      "dependents": [
+        {
+          "source": "mechanism:queues",
+          "source_title": "FIFO Queues with Front & Rear Pointers",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Queues update front/rear pointers via pair mutation for O(1) ops."
+        },
+        {
+          "source": "mechanism:mutable-tables",
+          "source_title": "1D and 2D Mutable Tables",
+          "source_chapter": "ch3",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Tables insert new records by mutating cdr links."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:successive-squaring",
+      "title": "Successive Squaring (Logarithmic Exponentiation)",
+      "node_type": "Mechanism",
+      "section_id": "ch1/sec1.2.4",
+      "chapter": "ch1",
+      "fan_in": 2,
+      "summary": "Using b^n = (b^(n/2))^2 for even n doubles the reachable exponent with each extra multiplication, cutting n=1000 from 1000 steps down to just 14 multiplications — Theta(log n).",
+      "anchor_uri": "book://sicp/ch1/sec1.2.4/b15",
+      "verbatim_quote": "The process evolved by fast-expt grows logarithmically with n in both space and number of steps.",
+      "dependents": [
+        {
+          "source": "insight:invariant-quantity-iteration",
+          "source_title": "State Invariants for Iterative Algorithms",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Turns recursive fast-expt into an O(1)-space iterative algorithm."
+        },
+        {
+          "source": "proposition:fermats-little-theorem",
+          "source_title": "Fermat's Little Theorem & Probabilistic Testing",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "expmod mirrors fast-expt to keep modular exponentiation Theta(log n)."
+        }
+      ]
+    },
+    {
+      "id": "mechanism:tagged-data",
+      "title": "Type Tags & Principle of Least Commitment",
+      "node_type": "Mechanism",
+      "section_id": "ch2/sec2.4.2",
+      "chapter": "ch2",
+      "fan_in": 2,
+      "summary": "Attaching explicit type-tag symbols lets generic selectors inspect contents at runtime so rectangular and polar values coexist in the same program.",
+      "anchor_uri": "book://sicp/ch2/sec2.4.2/b0",
+      "verbatim_quote": "One way to view data abstraction is as an application of the “principle of least commitment.”",
+      "dependents": [
+        {
+          "source": "mechanism:data-directed-programming",
+          "source_title": "Data-Directed Programming & Additivity",
+          "source_chapter": "ch2",
+          "type": "CONTRADICTS_OR_REFINES",
+          "confidence": "EXTRACTED",
+          "rationale": "Replaces non-additive explicit dispatch with table-driven put/get additivity."
+        },
+        {
+          "source": "mechanism:abstract-syntax",
+          "source_title": "Representing Expressions (Abstract Syntax)",
+          "source_chapter": "ch4",
+          "type": "REQUIRES",
+          "confidence": "INFERRED",
+          "rationale": "tagged-list? reuses Ch 2.4.2 tagged-data discipline for AST syntax."
+        }
+      ]
+    },
+    {
+      "id": "proposition:fibonacci-golden-ratio",
+      "title": "Golden Ratio Bound on Fibonacci Tree Recursion",
+      "node_type": "Proposition",
+      "section_id": "ch1/sec1.2.2",
+      "chapter": "ch1",
+      "fan_in": 2,
+      "summary": "Naive tree-recursive (fib n) performs Fib(n+1) leaf calls, growing exponentially like phi^n where phi = (1 + sqrt(5))/2 ≈ 1.6180, whereas iterative fib-iter runs in linear steps.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.2/b7",
+      "verbatim_quote": "is the golden ratio , which satisfies the equation",
+      "dependents": [
+        {
+          "source": "term:order-of-growth-theta",
+          "source_title": "Order of Growth (Theta Notation)",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Classifies naive Fibonacci as Theta(phi^n) steps and Theta(n) space."
+        },
+        {
+          "source": "proposition:lames-theorem",
+          "source_title": "Lamé's Theorem (GCD–Fibonacci Link)",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Connects GCD step count k directly to Fib(k) ≈ phi^k / sqrt(5)."
+        }
+      ]
+    },
+    {
+      "id": "term:bound-vs-free-variables",
+      "title": "Bound Variables, Free Variables, and Scope",
+      "node_type": "TermDefinition",
+      "section_id": "ch1/sec1.1.8",
+      "chapter": "ch1",
+      "fan_in": 2,
+      "summary": "Formal parameters are bound within the procedure body (their scope) and can be renamed freely; unbound names are free variables whose meaning depends on the enclosing scope.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.8/b12#149:259",
+      "verbatim_quote": "Such a name is called a bound variable , and we say that the procedure definition binds its formal parameters.",
+      "dependents": [
+        {
+          "source": "mechanism:block-structure-lexical-scoping",
+          "source_title": "Block Structure and Lexical Scoping",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Lexical scoping relies on free variables resolving to enclosing bound parameters."
+        },
+        {
+          "source": "mechanism:let-syntactic-sugar",
+          "source_title": "let as Syntactic Sugar for Lambda Application",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "Variable scope of let bindings is strictly the let body; initializers see outer scope."
         }
       ]
     },
@@ -601,23 +1811,56 @@
       "title": "Global Environment",
       "node_type": "TermDefinition",
       "section_id": "ch1/sec1.1.2",
-      "anchor_uri": "book://sicp/ch1/sec1.1.2/b8#112:204",
-      "summary": "The interpreter's memory table storing name-object bindings; later generalized into frame chains in Chapter 3.",
-      "verbatim_quote": "the interpreter must maintain some sort of memory that keeps track of the name-object pairs.",
+      "chapter": "ch1",
       "fan_in": 2,
-      "fan_out": 0,
+      "summary": "The interpreter's memory table storing name-object bindings; later generalized into frame chains in Chapter 3.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.2/b8#112:204",
+      "verbatim_quote": "the interpreter must maintain some sort of memory that keeps track of the name-object pairs.",
       "dependents": [
         {
           "source": "term:define-abstraction",
           "source_title": "Define (Simplest Means of Abstraction)",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Naming requires an environment to persist bindings."
         },
         {
           "source": "mechanism:eval-combination",
           "source_title": "Recursive Evaluation Rule for Combinations",
+          "source_chapter": "ch1",
           "type": "REQUIRES",
+          "confidence": "EXTRACTED",
           "rationale": "Primitive symbol lookup terminates in the environment."
+        }
+      ]
+    },
+    {
+      "id": "term:lambda-expression",
+      "title": "Lambda (Anonymous Procedure Special Form)",
+      "node_type": "TermDefinition",
+      "section_id": "ch1/sec1.3.2",
+      "chapter": "ch1",
+      "fan_in": 2,
+      "summary": "Creates a procedure value directly without binding it to a name in the environment; (define (plus4 x) (+ x 4)) is strictly equivalent to (define plus4 (lambda (x) (+ x 4))).",
+      "anchor_uri": "book://sicp/ch1/sec1.3.2/b8",
+      "verbatim_quote": "In general, lambda is used to create procedures in the same way as define , except that no name is specified for the procedure:",
+      "dependents": [
+        {
+          "source": "mechanism:let-syntactic-sugar",
+          "source_title": "let as Syntactic Sugar for Lambda Application",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "let desugars directly into an immediate lambda call."
+        },
+        {
+          "source": "mechanism:procedure-transformers",
+          "source_title": "Procedure Transformers (average-damp, deriv, newton-transform)",
+          "source_chapter": "ch1",
+          "type": "REQUIRES",
+          "confidence": "EXTRACTED",
+          "rationale": "average-damp, deriv, and newton-transform all construct and return lambdas."
         }
       ]
     }
@@ -628,8 +1871,9 @@
       "title": "Mistaking the Substitution Model for Actual Implementation",
       "node_type": "AntiPattern",
       "section_id": "ch1/sec1.1.5",
-      "anchor_uri": "book://sicp/ch1/sec1.1.5/b18#0:146",
+      "chapter": "ch1",
       "summary": "Pitfall: assuming interpreters literally rewrite text; the substitution model is a pedagogical approximation that breaks down with mutable state in Chapter 3.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.5/b18#0:146",
       "verbatim_quote": "The purpose of the substitution is to help us think about procedure application, not to provide a description of how the interpreter really works."
     },
     {
@@ -637,8 +1881,9 @@
       "title": "Exercise 1.5: Applicative vs. Normal Order Divergence Test",
       "node_type": "Exercise",
       "section_id": "ch1/sec1.1.6",
-      "anchor_uri": "book://sicp/ch1/sec1.1.6/b33#0:167",
+      "chapter": "ch1",
       "summary": "Classic diagnostic: `(test 0 (p))` diverges infinitely in applicative order (evaluating `(p)` upfront) but returns `0` in normal order.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.6/b33#0:167",
       "verbatim_quote": "Exercise 1.5. Ben Bitdiddle has invented a test to determine whether the interpreter he is faced with is using applicative-order evaluation or normal-order evaluation."
     },
     {
@@ -646,8 +1891,9 @@
       "title": "Exercise 1.6 Trap: Defining `new-if` as an Ordinary Procedure",
       "node_type": "AntiPattern",
       "section_id": "ch1/sec1.1.7",
-      "anchor_uri": "book://sicp/ch1/sec1.1.7/b21#0:89",
+      "chapter": "ch1",
       "summary": "Under applicative-order evaluation, calling ordinary procedure `new-if` inside recursive `sqrt-iter` evaluates the recursive branch unconditionally, causing infinite recursion.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.7/b21#0:89",
       "verbatim_quote": "Exercise 1.6. Alyssa P. Hacker doesn't see why if needs to be provided as a special form."
     },
     {
@@ -655,8 +1901,9 @@
       "title": "Exercise 1.7: Fixed Tolerance Failure on Very Small/Large Numbers",
       "node_type": "Exercise",
       "section_id": "ch1/sec1.1.7",
-      "anchor_uri": "book://sicp/ch1/sec1.1.7/b28#0:145",
+      "chapter": "ch1",
       "summary": "Absolute tolerance `0.001` fails for tiny numbers (stops too early) and huge numbers (precision cannot resolve 0.001, looping forever); relative change fixes it.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.7/b28#0:145",
       "verbatim_quote": "Exercise 1.7. The good-enough? test used in computing square roots will not be very effective for finding the square roots of very small numbers."
     },
     {
@@ -664,8 +1911,9 @@
       "title": "Confusing Recursive Procedure (Syntax) with Recursive Process (Runtime)",
       "node_type": "AntiPattern",
       "section_id": "ch1/sec1.2.1",
-      "anchor_uri": "book://sicp/ch1/sec1.2.1/b16",
+      "chapter": "ch1",
       "summary": "A procedure that calls itself syntactically (like fact-iter) is a recursive procedure, yet it can generate an iterative process if all state is passed forward without deferred operations.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b16",
       "verbatim_quote": "In contrasting iteration and recursion, we must be careful not to confuse the notion of a recursive process with the notion of a recursive procedure ."
     },
     {
@@ -673,8 +1921,9 @@
       "title": "Exercise 1.10: Ackermann's Function Growth",
       "node_type": "Exercise",
       "section_id": "ch1/sec1.2.1",
-      "anchor_uri": "book://sicp/ch1/sec1.2.1/b21",
+      "chapter": "ch1",
       "summary": "Tiny doubly-recursive Scheme definitions can express explosive hyper-operations: (A 0 n)=2n, (A 1 n)=2^n, and (A 2 n)=tetration (power tower of 2s).",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b21",
       "verbatim_quote": "The following procedure computes a mathematical function called Ackermann's function."
     },
     {
@@ -682,8 +1931,9 @@
       "title": "Exercise 1.15: Logarithmic Growth via Angle Tripling",
       "node_type": "Exercise",
       "section_id": "ch1/sec1.2.3",
-      "anchor_uri": "book://sicp/ch1/sec1.2.3/b11",
+      "chapter": "ch1",
       "summary": "Because each recursive call divides the angle by 3 until |angle| <= 0.1, (sine 12.15) applies p 5 times and both space and steps grow as Theta(log a).",
+      "anchor_uri": "book://sicp/ch1/sec1.2.3/b11",
       "verbatim_quote": "What is the order of growth in space and number of steps (as a function of a ) used by the process generated by the sine procedure when (sine a) is evaluated?"
     },
     {
@@ -691,8 +1941,9 @@
       "title": "Exercise 1.20: Normal-Order Blowup in (gcd 206 40)",
       "node_type": "Exercise",
       "section_id": "ch1/sec1.2.5",
-      "anchor_uri": "book://sicp/ch1/sec1.2.5/b11",
+      "chapter": "ch1",
       "summary": "The process a procedure generates depends on the interpreter's evaluation order: applicative order executes remainder 4 times on (gcd 206 40), whereas normal order defers and duplicates expressions, performing 18 remainder operations.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.5/b11",
       "verbatim_quote": "Using the substitution method (for normal order), illustrate the process generated in evaluating (gcd 206 40) and indicate the remainder operations that are actually performed."
     },
     {
@@ -700,8 +1951,9 @@
       "title": "Carmichael Numbers Fooling the Fermat Test",
       "node_type": "AntiPattern",
       "section_id": "ch1/sec1.2.6",
-      "anchor_uri": "book://sicp/ch1/sec1.2.6/b18",
+      "chapter": "ch1",
       "summary": "Composite numbers like 561, 1105, 1729, 2465, 2821, and 6601 pass the Fermat test for every coprime base; stronger variants such as Miller-Rabin (Exercise 1.28) close this loophole.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.6/b18",
       "verbatim_quote": "There do exist numbers that fool the Fermat test: numbers n that are not prime and yet have the property that a n is congruent to a modulo n for all integers a < n ."
     },
     {
@@ -709,17 +1961,19 @@
       "title": "Exercise 1.26 Trap: Explicit Multiplication Breaks O(log n) expmod",
       "node_type": "AntiPattern",
       "section_id": "ch1/sec1.2.6",
-      "anchor_uri": "book://sicp/ch1/sec1.2.6/b31",
+      "chapter": "ch1",
       "summary": "Under applicative-order evaluation, replacing (square (expmod ...)) with (* (expmod ...) (expmod ...)) evaluates the recursive call twice at every even step, turning linear-depth recursion into a full binary tree of Theta(n) calls.",
-      "verbatim_quote": "By writing the procedure like that, you have transformed the \u03b8( log n ) process into a \u03b8( n ) process."
+      "anchor_uri": "book://sicp/ch1/sec1.2.6/b31",
+      "verbatim_quote": "By writing the procedure like that, you have transformed the θ( log n ) process into a θ( n ) process."
     },
     {
       "id": "exercise:1.32-accumulate",
-      "title": "Exercises 1.31\u20131.33: Accumulate & Filtered-Accumulate",
+      "title": "Exercises 1.31–1.33: Accumulate & Filtered-Accumulate",
       "node_type": "Exercise",
       "section_id": "ch1/sec1.3.1",
-      "anchor_uri": "book://sicp/ch1/sec1.3.1/b35",
+      "chapter": "ch1",
       "summary": "Abstracting the combiner and null-value unifies sum and product into accumulate (fold/reduce); adding a predicate yields filtered-accumulate for primes or totient products.",
+      "anchor_uri": "book://sicp/ch1/sec1.3.1/b35",
       "verbatim_quote": "Show that sum and product (exercise 1.31 ) are both special cases of a still more general notion called accumulate that combines a collection of terms, using some general accumulation function:"
     },
     {
@@ -727,9 +1981,50 @@
       "title": "Exercise 1.34: Self-Application Trap (f f)",
       "node_type": "Exercise",
       "section_id": "ch1/sec1.3.2",
+      "chapter": "ch1",
+      "summary": "With (define (f g) (g 2)), (f f) reduces to (f 2), which reduces to (2 2) — crashing because 2 is a number, not an applicable procedure.",
       "anchor_uri": "book://sicp/ch1/sec1.3.2/b45",
-      "summary": "With (define (f g) (g 2)), (f f) reduces to (f 2), which reduces to (2 2) \u2014 crashing because 2 is a number, not an applicable procedure.",
       "verbatim_quote": "What happens if we (perversely) ask the interpreter to evaluate the combination (f f) ? Explain."
+    },
+    {
+      "id": "exercise:2.14-interval-arithmetic",
+      "title": "Interval Arithmetic & Dependency Pitfall",
+      "node_type": "Exercise",
+      "section_id": "ch2/sec2.1.4",
+      "chapter": "ch2",
+      "summary": "Models physical tolerance bounds via make-interval, exposing why algebraically equivalent formulas yield different interval widths when uncertain variables appear multiple times.",
+      "anchor_uri": "book://sicp/ch2/sec2.1.4/b3",
+      "verbatim_quote": "Alyssa's idea is to implement “interval arithmetic” as a set of arithmetic operations for combining “intervals”"
+    },
+    {
+      "id": "antipattern:substitution-breaks-with-state",
+      "title": "Costs of Assignment (Loss of Referential Transparency)",
+      "node_type": "AntiPattern",
+      "section_id": "ch3/sec3.1.3",
+      "chapter": "ch3",
+      "summary": "With set!, variables are no longer mere names for values; identity vs. equality diverges and the substitution model breaks down.",
+      "anchor_uri": "book://sicp/ch3/sec3.1.3/b0",
+      "verbatim_quote": "Our programming language can no longer be interpreted in terms of the substitution model of procedure application that we introduced in section 1.1.5 ."
+    },
+    {
+      "id": "antipattern:interleaving-race-condition",
+      "title": "Race Conditions & Read-Compute-Write Interleaving",
+      "node_type": "AntiPattern",
+      "section_id": "ch3/sec3.4.1",
+      "chapter": "ch3",
+      "summary": "Concurrent withdrawals read the same balance before either writes back, silently losing updates (e.g. $100 - $10 - $25 leaving $75).",
+      "anchor_uri": "book://sicp/ch3/sec3.4.1/b2",
+      "verbatim_quote": "This indeterminacy in the order of events can pose serious problems in the design of concurrent systems."
+    },
+    {
+      "id": "antipattern:logic-vs-procedural-loops",
+      "title": "Logic Programming ≠ Pure Mathematical Logic",
+      "node_type": "AntiPattern",
+      "section_id": "ch4/sec4.4.3",
+      "chapter": "ch4",
+      "summary": "Clause order affects performance dramatically, symmetric rules can cause infinite loops, and query-language not means 'cannot be deduced' (closed-world assumption).",
+      "anchor_uri": "book://sicp/ch4/sec4.4.3/b7",
+      "verbatim_quote": "A consequence of the procedural interpretation of logic programs is that it is possible to construct hopelessly inefficient programs for solving certain problems."
     }
   ]
 }
