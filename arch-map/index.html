@@ -360,12 +360,76 @@
     text-align: start;
   }
 
+
+  /* Home button + Floating Back-to-Top (logical CSS properties) */
+  .home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    min-width: 44px;
+    padding-block: 6px;
+    padding-inline: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border, rgba(148,163,184,0.28));
+    background: var(--surface, rgba(23,31,49,0.75));
+    color: var(--text, #edf1f7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+  .home-btn:hover, .home-btn:focus-visible {
+    border-color: var(--accent, #74b0ff);
+    color: var(--accent, #74b0ff);
+    outline: none;
+  }
+  .home-btn svg { flex-shrink: 0; }
+  .back-to-top {
+    position: fixed;
+    inset-block-end: 20px;
+    inset-inline-end: 20px;
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--border, rgba(148,163,184,0.32));
+    background: var(--surface, #171f31);
+    color: var(--text, #edf1f7);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .back-to-top:hover, .back-to-top:focus-visible {
+    border-color: var(--accent, #74b0ff);
+    color: var(--accent, #74b0ff);
+    outline: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top, .home-btn { transition: none; }
+  }
 </style>
 </head>
 <body>
 <main>
     <header class="topbar">
-    <span class="brand" data-i18n="brand">sicp-intel &middot; full book</span>
+    <a href="../" class="home-btn" id="home-btn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"/></svg><span id="home-btn-lbl">Home</span></a>
     <div class="topbar-actions">
       <div class="lang-switch" role="group" aria-label="Language switcher">
         <button class="lang-btn active" type="button" data-lang="en" onclick="setLang('en')">EN</button>
@@ -608,6 +672,42 @@
   window.addEventListener('DOMContentLoaded', function() {
     syncArchSvg(window.getLang ? window.getLang() : 'en');
     if (window.onLangChange) window.onLangChange(syncArchSvg);
+  });
+})();
+</script>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+<script>
+(function() {
+  function syncNavButtons(lang) {
+    var fa = (lang === 'fa');
+    var homeLbl = fa ? 'خانه' : 'Home';
+    var topLbl = fa ? 'بازگشت به بالا' : 'Back to top';
+    var hb = document.getElementById('home-btn');
+    var hl = document.getElementById('home-btn-lbl');
+    var bt = document.getElementById('back-to-top');
+    if (hb) { hb.setAttribute('aria-label', homeLbl); hb.setAttribute('title', homeLbl); }
+    if (hl) { hl.textContent = homeLbl; }
+    if (bt) { bt.setAttribute('aria-label', topLbl); bt.setAttribute('title', topLbl); }
+  }
+  function onScroll() {
+    var bt = document.getElementById('back-to-top');
+    if (!bt) return;
+    if ((window.scrollY || window.pageYOffset || 0) > 240) bt.classList.add('visible');
+    else bt.classList.remove('visible');
+  }
+  window.addEventListener('DOMContentLoaded', function() {
+    var lang = window.getLang ? window.getLang() : (localStorage.getItem('sicp_intel_lang') || 'en');
+    syncNavButtons(lang);
+    if (window.onLangChange) window.onLangChange(syncNavButtons);
+    var bt = document.getElementById('back-to-top');
+    if (bt) {
+      bt.addEventListener('click', function() {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   });
 })();
 </script>
