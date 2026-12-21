@@ -429,7 +429,7 @@
 <body>
 <main>
     <header class="topbar">
-    <a href="../" class="home-btn" id="home-btn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"/></svg><span id="home-btn-lbl">Home</span></a>
+    <a href="../index.html" class="home-btn" id="home-btn" aria-label="Back to home" title="Back to home"><span id="home-btn-lbl">&larr; Back to home</span></a>
     <div class="topbar-actions">
       <div class="lang-switch" role="group" aria-label="Language switcher">
         <button class="lang-btn active" type="button" data-lang="en" onclick="setLang('en')">EN</button>
@@ -438,7 +438,7 @@
       <button id="theme-toggle" class="theme-btn icon-btn" type="button" onclick="toggleTheme()" aria-label="Switch to light mode" title="Switch to light mode"><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
     </div>
   </header>
-  <nav class="subnav" aria-label="Study step navigation"><a href="../index.html" data-i18n="back_hub">&larr; Back to Hub</a><span class="muted" data-i18n="step_lbl">Step 1 of 5</span><a href="../study-tour/index.html" data-i18n="next_lbl">Study Tour &rarr;</a></nav>
+  <nav class="subnav" aria-label="Study step navigation"><span class="subnav-spacer" aria-hidden="true"></span><span class="muted" data-i18n="step_lbl">Step 1 of 5</span><a href="../study-tour/index.html" data-i18n="next_lbl">Study Tour →</a></nav>
   
   <h1 data-i18n="h1">SICP Macro Architecture Map</h1>
   <p class="muted" data-i18n-html="subtitle">All <strong>5 chapters (129/129 body sections · 100%)</strong> of <em>Structure and Interpretation of Computer Programs</em> are distilled, cross-linked with 28 cross-chapter edges, and verified against read-only <code>data/sicp_book.db</code>.</p>
@@ -680,13 +680,16 @@
 (function() {
   function syncNavButtons(lang) {
     var fa = (lang === 'fa');
-    var homeLbl = fa ? 'خانه' : 'Home';
+    var homeLbl = fa ? 'بازگشت به صفحه اصلی' : 'Back to home';
+    var homeTxt = fa ? 'بازگشت به صفحه اصلی →' : '← Back to home';
     var topLbl = fa ? 'بازگشت به بالا' : 'Back to top';
     var hb = document.getElementById('home-btn');
     var hl = document.getElementById('home-btn-lbl');
+    var ps = document.getElementById('prev-step-link');
     var bt = document.getElementById('back-to-top');
     if (hb) { hb.setAttribute('aria-label', homeLbl); hb.setAttribute('title', homeLbl); }
-    if (hl) { hl.textContent = homeLbl; }
+    if (hl) { hl.textContent = homeTxt; }
+    if (ps) { ps.textContent = fa ? "" : ""; }
     if (bt) { bt.setAttribute('aria-label', topLbl); bt.setAttribute('title', topLbl); }
   }
   function onScroll() {
