@@ -1,344 +1,610 @@
-{
-  "stats": {
-    "book_title": "Structure and Interpretation of Computer Programs (2nd Ed.)",
-    "authors": "Harold Abelson, Gerald Jay Sussman, with Julie Sussman",
-    "source_repo": "https://github.com/F1uxionF1uent/sicp-book-vault",
-    "total_db_sections": 139,
-    "frontmatter_sections": 10,
-    "body_sections": 129,
-    "db_committed_sections": 10,
-    "newly_distilled_sections": 12,
-    "total_distilled_sections": 22,
-    "remaining_pending_body_sections": 107,
-    "total_blocks": 3846,
-    "coverage_body_pct": 17.1,
-    "coverage_total_pct": 15.8,
-    "chapter_1_pct": 100.0,
-    "nodes_total": 57,
-    "nodes_db_committed": 27,
-    "nodes_llm_distilled": 30,
-    "edges_total": 67,
-    "edges_extracted": 61,
-    "edges_inferred": 6,
-    "edge_types": {
-      "EXEMPLIFIES": 7,
-      "REQUIRES": 43,
-      "DERIVES": 7,
-      "CONTRADICTS_OR_REFINES": 3,
-      "TESTS": 7
-    },
-    "memories_total": 44,
-    "accepted_skills": 3,
-    "verbatim_quotes_verified": 57
+[
+  {
+    "id": "mem-01",
+    "category": "Foundations",
+    "title": "Three Mechanisms of Powerful Languages",
+    "body": "Primitive expressions, means of combination, and means of abstraction — every expressive language provides all three.",
+    "source_uri": "book://sicp/ch1/sec1.1/b3#0:88",
+    "chapter": "ch1"
   },
-  "memories": [
-    {
-      "id": "mem-01",
-      "category": "Foundations",
-      "title": "Three Mechanisms of Powerful Languages",
-      "body": "Primitive expressions, means of combination, and means of abstraction \u2014 every expressive language provides all three.",
-      "source_uri": "book://sicp/ch1/sec1.1/b3#0:88"
-    },
-    {
-      "id": "mem-02",
-      "category": "Foundations",
-      "title": "Computational Process as Spirit",
-      "body": "Programs direct digital 'spirits' (computational processes) using spells written in a symbolic language; bugs act like sorcerer's apprentice errors.",
-      "source_uri": "book://sicp/ch1/sec1/b4#0:74"
-    },
-    {
-      "id": "mem-03",
-      "category": "Foundations",
-      "title": "Declarative vs Imperative Knowledge",
-      "body": "Mathematics states what IS (declarative); computer science describes HOW TO compute it (imperative).",
-      "source_uri": "book://sicp/ch1/sec1.1.7/b5#63:267"
-    },
-    {
-      "id": "mem-04",
-      "category": "Foundations",
-      "title": "Procedures as Black-Box Abstractions",
-      "body": "A procedural abstraction suppresses implementation detail so callers care only about what it computes, not how.",
-      "source_uri": "book://sicp/ch1/sec1.1.8/b5#0:60"
-    },
-    {
-      "id": "mem-05",
-      "category": "Foundations",
-      "title": "Four First-Class Privileges",
-      "body": "Named by variables, passed as arguments, returned as results, and stored inside data structures. Scheme grants procedures full first-class status.",
-      "source_uri": "book://sicp/ch1/sec1.3.4/b32"
-    },
-    {
-      "id": "mem-06",
-      "category": "Foundations",
-      "title": "Procedures & Data Duality",
-      "body": "In Lisp, procedures and data are not fundamentally distinct \u2014 a foundational idea explored across Chapters 1, 2, and 4.",
-      "source_uri": "book://sicp/ch1/sec1.1/b4#73:135"
-    },
-    {
-      "id": "mem-07",
-      "category": "Foundations",
-      "title": "Language as Framework for Thought",
-      "body": "A programming language is not just a tool to instruct a machine; it shapes how we organize our ideas about processes.",
-      "source_uri": "book://sicp/ch1/sec1.1/b0#103:177"
-    },
-    {
-      "id": "mem-08",
-      "category": "Evaluation & Scope",
-      "title": "Recursive Evaluation Rule for Combinations",
-      "body": "Evaluate all subexpressions (operator + operands), then apply the operator procedure to the operand values.",
-      "source_uri": "book://sicp/ch1/sec1.1.3/b2#0:217"
-    },
-    {
-      "id": "mem-09",
-      "category": "Evaluation & Scope",
-      "title": "Special Forms Break the Standard Rule",
-      "body": "define, if, cond, and, or, lambda, and let each have custom evaluation rules and cannot be replaced by ordinary procedures.",
-      "source_uri": "book://sicp/ch1/sec1.1.3/b13#0:73"
-    },
-    {
-      "id": "mem-10",
-      "category": "Evaluation & Scope",
-      "title": "Applicative Order vs Normal Order",
-      "body": "Applicative order evaluates arguments first (Scheme's choice); normal order substitutes unevaluated expressions and reduces only when needed.",
-      "source_uri": "book://sicp/ch1/sec1.1.5/b29#0:252"
-    },
-    {
-      "id": "mem-11",
-      "category": "Evaluation & Scope",
-      "title": "and/or vs not",
-      "body": "and and or are special forms because they short-circuit; not is an ordinary procedure because it always evaluates its single argument.",
-      "source_uri": "book://sicp/ch1/sec1.1.6/b20#0:149"
-    },
-    {
-      "id": "mem-12",
-      "category": "Evaluation & Scope",
-      "title": "Block Structure & Lexical Scoping",
-      "body": "Free variables inside nested helper definitions resolve in the enclosing procedure's lexical scope, keeping helper names private and parameter lists clean.",
-      "source_uri": "book://sicp/ch1/sec1.1.8/b18#0:125"
-    },
-    {
-      "id": "mem-13",
-      "category": "Evaluation & Scope",
-      "title": "let Is Syntactic Sugar for Lambda",
-      "body": "(let ((x e1) (y e2)) body) is identical to ((lambda (x y) body) e1 e2) \u2014 zero new interpreter machinery required.",
-      "source_uri": "book://sicp/ch1/sec1.3.2/b34"
-    },
-    {
-      "id": "mem-14",
-      "category": "Evaluation & Scope",
-      "title": "let Initializers See the Outer Scope",
-      "body": "In (let ((x 3) (y (+ x 2))) (* x y)) with outer x=2, y becomes 4 (outer x + 2), NOT 5 \u2014 result is 12.",
-      "source_uri": "book://sicp/ch1/sec1.3.2/b37"
-    },
-    {
-      "id": "mem-15",
-      "category": "Evaluation & Scope",
-      "title": "define Procedure Shorthand",
-      "body": "(define (plus4 x) (+ x 4)) is strictly equivalent to (define plus4 (lambda (x) (+ x 4))).",
-      "source_uri": "book://sicp/ch1/sec1.3.2/b13"
-    },
-    {
-      "id": "mem-16",
-      "category": "Processes & Complexity",
-      "title": "Local Procedure vs Global Process",
-      "body": "A procedure is a local evolution rule; a process is the global pattern of states, time, and space it generates.",
-      "source_uri": "book://sicp/ch1/sec1.2/b2"
-    },
-    {
-      "id": "mem-17",
-      "category": "Processes & Complexity",
-      "title": "Recursive Process Shape",
-      "body": "Expands with a chain of deferred operations, then contracts as they execute \u2014 requiring hidden interpreter state proportional to chain length.",
-      "source_uri": "book://sicp/ch1/sec1.2.1/b13"
-    },
-    {
-      "id": "mem-18",
-      "category": "Processes & Complexity",
-      "title": "Iterative Process Shape",
-      "body": "Complete state is captured by a fixed number of state variables plus an update rule and end test \u2014 pause/resume requires zero hidden stack.",
-      "source_uri": "book://sicp/ch1/sec1.2.1/b14"
-    },
-    {
-      "id": "mem-19",
-      "category": "Processes & Complexity",
-      "title": "Tail-Recursive Guarantee in Scheme",
-      "body": "Scheme runs iterative processes described by tail-recursive procedures in O(1) space; for/while loops are mere syntactic sugar.",
-      "source_uri": "book://sicp/ch1/sec1.2.1/b17"
-    },
-    {
-      "id": "mem-20",
-      "category": "Processes & Complexity",
-      "title": "Tree Recursion Time vs Space",
-      "body": "Steps scale with total nodes in the call tree; space scales only with the maximum depth of the tree.",
-      "source_uri": "book://sicp/ch1/sec1.2.2/b9"
-    },
-    {
-      "id": "mem-21",
-      "category": "Processes & Complexity",
-      "title": "Order of Growth Theta(f(n))",
-      "body": "k1\u00b7f(n) \u2264 R(n) \u2264 k2\u00b7f(n) ignores constants and classifies how time or space scales as problem size n grows.",
-      "source_uri": "book://sicp/ch1/sec1.2.3/b2"
-    },
-    {
-      "id": "mem-22",
-      "category": "Processes & Complexity",
-      "title": "Successive Squaring Logarithmic Jump",
-      "body": "fast-expt halves even exponents via (b^(n/2))^2, reducing b^1000 from 1000 steps to just 14 multiplications \u2014 \u0398(log n).",
-      "source_uri": "book://sicp/ch1/sec1.2.4/b15"
-    },
-    {
-      "id": "mem-23",
-      "category": "Processes & Complexity",
-      "title": "State Invariants Derive Iteration",
-      "body": "Choose an invariant quantity (e.g. a\u00b7b^n) preserved across every update step to derive bug-free O(1)-space iterative algorithms.",
-      "source_uri": "book://sicp/ch1/sec1.2.4/b17"
-    },
-    {
-      "id": "mem-24",
-      "category": "Processes & Complexity",
-      "title": "Normal Order Blowup in gcd",
-      "body": "(gcd 206 40) performs 4 remainder calls in applicative order vs 18 in normal order \u2014 evaluation strategy directly changes process cost.",
-      "source_uri": "book://sicp/ch1/sec1.2.5/b11"
-    },
-    {
-      "id": "mem-25",
-      "category": "Algorithms & Math",
-      "title": "Golden Ratio Fibonacci Bound",
-      "body": "Naive (fib n) evaluates Fib(n+1) leaves, growing as \u0398(\u03c6^n) where \u03c6 = (1 + \u221a5)/2 \u2248 1.6180.",
-      "source_uri": "book://sicp/ch1/sec1.2.2/b7"
-    },
-    {
-      "id": "mem-26",
-      "category": "Algorithms & Math",
-      "title": "count-change $1.00 = 292 Ways",
-      "body": "Splitting into 'without first coin' + 'with first coin' yields a crisp tree-recursive spec whose redundant calls motivate smart compilers/memoization.",
-      "source_uri": "book://sicp/ch1/sec1.2.2/b29"
-    },
-    {
-      "id": "mem-27",
-      "category": "Algorithms & Math",
-      "title": "Euclid's Algorithm GCD(a,b) = GCD(b, a mod b)",
-      "body": "Preserves common divisors at each step and produces an iterative \u0398(log n) process.",
-      "source_uri": "book://sicp/ch1/sec1.2.5/b1"
-    },
-    {
-      "id": "mem-28",
-      "category": "Algorithms & Math",
-      "title": "Lam\u00e9's Theorem",
-      "body": "If Euclid's Algorithm takes k steps, the smaller input is \u2265 Fib(k), proving logarithmic worst-case complexity.",
-      "source_uri": "book://sicp/ch1/sec1.2.5/b9"
-    },
-    {
-      "id": "mem-29",
-      "category": "Algorithms & Math",
-      "title": "sqrt(n) Deterministic Primality",
-      "body": "Any composite n has a factor \u2264 \u221an, so trial division up to \u221an guarantees correctness in \u0398(\u221an) steps.",
-      "source_uri": "book://sicp/ch1/sec1.2.6/b5"
-    },
-    {
-      "id": "mem-30",
-      "category": "Algorithms & Math",
-      "title": "Fermat's Little Theorem",
-      "body": "For prime n and 0 < a < n, a^n \u2261 a (mod n). Failing guarantees composite; passing gives fast \u0398(log n) probabilistic confidence.",
-      "source_uri": "book://sicp/ch1/sec1.2.6/b7"
-    },
-    {
-      "id": "mem-31",
-      "category": "Algorithms & Math",
-      "title": "Half-Interval Root Finding",
-      "body": "Given opposite-sign endpoints f(a) and f(b) for continuous f, bisection halves the bracket every step to locate roots like \u03c0 \u2248 3.1411.",
-      "source_uri": "book://sicp/ch1/sec1.3.3/b1"
-    },
-    {
-      "id": "mem-32",
-      "category": "Algorithms & Math",
-      "title": "Average Damping Stabilizes Fixed Points",
-      "body": "Averaging y and f(y) converts oscillating fixed-point maps like y \u2192 x/y into convergent processes.",
-      "source_uri": "book://sicp/ch1/sec1.3.3/b26"
-    },
-    {
-      "id": "mem-33",
-      "category": "Higher-Order Abstraction",
-      "title": "sum as Computational Sigma Notation",
-      "body": "(sum term a next b) extracts the common pattern of sum-integers, sum-cubes, pi-sum, and numerical integration.",
-      "source_uri": "book://sicp/ch1/sec1.3.1/b11"
-    },
-    {
-      "id": "mem-34",
-      "category": "Higher-Order Abstraction",
-      "title": "accumulate Generalizes sum & product",
-      "body": "Parameterizing combiner and null-value unifies summation, product, and general fold/reduce abstractions.",
-      "source_uri": "book://sicp/ch1/sec1.3.1/b35"
-    },
-    {
-      "id": "mem-35",
-      "category": "Higher-Order Abstraction",
-      "title": "Numerical Derivative Transformer",
-      "body": "(define (deriv g) (lambda (x) (/ (- (g (+ x dx)) (g x)) dx))) maps a function to a function, enabling Newton's method.",
-      "source_uri": "book://sicp/ch1/sec1.3.4/b14"
-    },
-    {
-      "id": "mem-36",
-      "category": "Higher-Order Abstraction",
-      "title": "fixed-point-of-transform Unification",
-      "body": "Both average-damped sqrt and Newton's-method sqrt are single-line calls to (fixed-point-of-transform g transform guess).",
-      "source_uri": "book://sicp/ch1/sec1.3.4/b24"
-    },
-    {
-      "id": "mem-37",
-      "category": "Pitfalls & Anti-Patterns",
-      "title": "Exercise 1.5: Ben Bitdiddle Divergence Test",
-      "body": "(test 0 (p)) diverges under applicative order (evaluating infinite (p)) but returns 0 under normal order.",
-      "source_uri": "book://sicp/ch1/sec1.1.6/b33#0:167"
-    },
-    {
-      "id": "mem-38",
-      "category": "Pitfalls & Anti-Patterns",
-      "title": "Exercise 1.6: new-if Infinite Recursion Trap",
-      "body": "Defining new-if as an ordinary procedure forces both branches to evaluate in applicative order, causing infinite recursion in sqrt-iter.",
-      "source_uri": "book://sicp/ch1/sec1.1.7/b21#0:89"
-    },
-    {
-      "id": "mem-39",
-      "category": "Pitfalls & Anti-Patterns",
-      "title": "Exercise 1.7: Fixed Tolerance Failure",
-      "body": "Fixed tolerance 0.001 breaks on tiny numbers (stops far too early) and huge numbers (floating-point precision never narrows below 0.001).",
-      "source_uri": "book://sicp/ch1/sec1.1.7/b28#0:145"
-    },
-    {
-      "id": "mem-40",
-      "category": "Pitfalls & Anti-Patterns",
-      "title": "Recursive Procedure \u2260 Recursive Process",
-      "body": "Self-reference is syntax; deferred operations are runtime behavior. Always trace the process shape, not just the keyword.",
-      "source_uri": "book://sicp/ch1/sec1.2.1/b16"
-    },
-    {
-      "id": "mem-41",
-      "category": "Pitfalls & Anti-Patterns",
-      "title": "Carmichael Numbers Beat Fermat",
-      "body": "Composites like 561, 1105, 1729, 2465, 2821, 6601 fool Fermat for every coprime base; use Miller-Rabin for provably small error.",
-      "source_uri": "book://sicp/ch1/sec1.2.6/b18"
-    },
-    {
-      "id": "mem-42",
-      "category": "Pitfalls & Anti-Patterns",
-      "title": "Exercise 1.26: Explicit Multiply Ruins expmod",
-      "body": "(* (expmod ...) (expmod ...)) evaluates twice in applicative order, degrading \u0398(log n) to \u0398(n).",
-      "source_uri": "book://sicp/ch1/sec1.2.6/b31"
-    },
-    {
-      "id": "mem-43",
-      "category": "Pitfalls & Anti-Patterns",
-      "title": "Exercise 1.34: (f f) Self-Application Crash",
-      "body": "With (define (f g) (g 2)), evaluating (f f) reduces to (f 2) -> (2 2), failing because 2 is not a procedure.",
-      "source_uri": "book://sicp/ch1/sec1.3.2/b45"
-    },
-    {
-      "id": "mem-44",
-      "category": "Pitfalls & Anti-Patterns",
-      "title": "Substitution Model Is Not Reality",
-      "body": "It is a pedagogical model that breaks down once mutable state enters in Chapter 3 \u2014 motivating the Environment Model.",
-      "source_uri": "book://sicp/ch1/sec1.1.5/b18#0:146"
-    }
-  ]
-}
+  {
+    "id": "mem-02",
+    "category": "Foundations",
+    "title": "Computational Process as Spirit",
+    "body": "Programs direct digital 'spirits' (computational processes) using spells written in a symbolic language; bugs act like sorcerer's apprentice errors.",
+    "source_uri": "book://sicp/ch1/sec1/b4#0:74",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-03",
+    "category": "Foundations",
+    "title": "Declarative vs Imperative Knowledge",
+    "body": "Mathematics states what IS (declarative); computer science describes HOW TO compute it (imperative).",
+    "source_uri": "book://sicp/ch1/sec1.1.7/b5#63:267",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-04",
+    "category": "Foundations",
+    "title": "Procedures as Black-Box Abstractions",
+    "body": "A procedural abstraction suppresses implementation detail so callers care only about what it computes, not how.",
+    "source_uri": "book://sicp/ch1/sec1.1.8/b5#0:60",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-05",
+    "category": "Foundations",
+    "title": "Four First-Class Privileges",
+    "body": "Named by variables, passed as arguments, returned as results, and stored inside data structures. Scheme grants procedures full first-class status.",
+    "source_uri": "book://sicp/ch1/sec1.3.4/b32",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-06",
+    "category": "Foundations",
+    "title": "Procedures & Data Duality",
+    "body": "In Lisp, procedures and data are not fundamentally distinct — a foundational idea explored across Chapters 1, 2, and 4.",
+    "source_uri": "book://sicp/ch1/sec1.1/b4#73:135",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-07",
+    "category": "Foundations",
+    "title": "Language as Framework for Thought",
+    "body": "A programming language is not just a tool to instruct a machine; it shapes how we organize our ideas about processes.",
+    "source_uri": "book://sicp/ch1/sec1.1/b0#103:177",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-08",
+    "category": "Evaluation & Scope",
+    "title": "Recursive Evaluation Rule for Combinations",
+    "body": "Evaluate all subexpressions (operator + operands), then apply the operator procedure to the operand values.",
+    "source_uri": "book://sicp/ch1/sec1.1.3/b2#0:217",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-09",
+    "category": "Evaluation & Scope",
+    "title": "Special Forms Break the Standard Rule",
+    "body": "define, if, cond, and, or, lambda, and let each have custom evaluation rules and cannot be replaced by ordinary procedures.",
+    "source_uri": "book://sicp/ch1/sec1.1.3/b13#0:73",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-10",
+    "category": "Evaluation & Scope",
+    "title": "Applicative Order vs Normal Order",
+    "body": "Applicative order evaluates arguments first (Scheme's choice); normal order substitutes unevaluated expressions and reduces only when needed.",
+    "source_uri": "book://sicp/ch1/sec1.1.5/b29#0:252",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-11",
+    "category": "Evaluation & Scope",
+    "title": "and/or vs not",
+    "body": "and and or are special forms because they short-circuit; not is an ordinary procedure because it always evaluates its single argument.",
+    "source_uri": "book://sicp/ch1/sec1.1.6/b20#0:149",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-12",
+    "category": "Evaluation & Scope",
+    "title": "Block Structure & Lexical Scoping",
+    "body": "Free variables inside nested helper definitions resolve in the enclosing procedure's lexical scope, keeping helper names private and parameter lists clean.",
+    "source_uri": "book://sicp/ch1/sec1.1.8/b18#0:125",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-13",
+    "category": "Evaluation & Scope",
+    "title": "let Is Syntactic Sugar for Lambda",
+    "body": "(let ((x e1) (y e2)) body) is identical to ((lambda (x y) body) e1 e2) — zero new interpreter machinery required.",
+    "source_uri": "book://sicp/ch1/sec1.3.2/b34",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-14",
+    "category": "Evaluation & Scope",
+    "title": "let Initializers See the Outer Scope",
+    "body": "In (let ((x 3) (y (+ x 2))) (* x y)) with outer x=2, y becomes 4 (outer x + 2), NOT 5 — result is 12.",
+    "source_uri": "book://sicp/ch1/sec1.3.2/b37",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-15",
+    "category": "Evaluation & Scope",
+    "title": "define Procedure Shorthand",
+    "body": "(define (plus4 x) (+ x 4)) is strictly equivalent to (define plus4 (lambda (x) (+ x 4))).",
+    "source_uri": "book://sicp/ch1/sec1.3.2/b13",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-16",
+    "category": "Processes & Complexity",
+    "title": "Local Procedure vs Global Process",
+    "body": "A procedure is a local evolution rule; a process is the global pattern of states, time, and space it generates.",
+    "source_uri": "book://sicp/ch1/sec1.2/b2",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-17",
+    "category": "Processes & Complexity",
+    "title": "Recursive Process Shape",
+    "body": "Expands with a chain of deferred operations, then contracts as they execute — requiring hidden interpreter state proportional to chain length.",
+    "source_uri": "book://sicp/ch1/sec1.2.1/b13",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-18",
+    "category": "Processes & Complexity",
+    "title": "Iterative Process Shape",
+    "body": "Complete state is captured by a fixed number of state variables plus an update rule and end test — pause/resume requires zero hidden stack.",
+    "source_uri": "book://sicp/ch1/sec1.2.1/b14",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-19",
+    "category": "Processes & Complexity",
+    "title": "Tail-Recursive Guarantee in Scheme",
+    "body": "Scheme runs iterative processes described by tail-recursive procedures in O(1) space; for/while loops are mere syntactic sugar.",
+    "source_uri": "book://sicp/ch1/sec1.2.1/b17",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-20",
+    "category": "Processes & Complexity",
+    "title": "Tree Recursion Time vs Space",
+    "body": "Steps scale with total nodes in the call tree; space scales only with the maximum depth of the tree.",
+    "source_uri": "book://sicp/ch1/sec1.2.2/b9",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-21",
+    "category": "Processes & Complexity",
+    "title": "Order of Growth Theta(f(n))",
+    "body": "k1·f(n) ≤ R(n) ≤ k2·f(n) ignores constants and classifies how time or space scales as problem size n grows.",
+    "source_uri": "book://sicp/ch1/sec1.2.3/b2",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-22",
+    "category": "Processes & Complexity",
+    "title": "Successive Squaring Logarithmic Jump",
+    "body": "fast-expt halves even exponents via (b^(n/2))^2, reducing b^1000 from 1000 steps to just 14 multiplications — Θ(log n).",
+    "source_uri": "book://sicp/ch1/sec1.2.4/b15",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-23",
+    "category": "Processes & Complexity",
+    "title": "State Invariants Derive Iteration",
+    "body": "Choose an invariant quantity (e.g. a·b^n) preserved across every update step to derive bug-free O(1)-space iterative algorithms.",
+    "source_uri": "book://sicp/ch1/sec1.2.4/b17",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-24",
+    "category": "Processes & Complexity",
+    "title": "Normal Order Blowup in gcd",
+    "body": "(gcd 206 40) performs 4 remainder calls in applicative order vs 18 in normal order — evaluation strategy directly changes process cost.",
+    "source_uri": "book://sicp/ch1/sec1.2.5/b11",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-25",
+    "category": "Algorithms & Math",
+    "title": "Golden Ratio Fibonacci Bound",
+    "body": "Naive (fib n) evaluates Fib(n+1) leaves, growing as Θ(φ^n) where φ = (1 + √5)/2 ≈ 1.6180.",
+    "source_uri": "book://sicp/ch1/sec1.2.2/b7",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-26",
+    "category": "Algorithms & Math",
+    "title": "count-change $1.00 = 292 Ways",
+    "body": "Splitting into 'without first coin' + 'with first coin' yields a crisp tree-recursive spec whose redundant calls motivate smart compilers/memoization.",
+    "source_uri": "book://sicp/ch1/sec1.2.2/b29",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-27",
+    "category": "Algorithms & Math",
+    "title": "Euclid's Algorithm GCD(a,b) = GCD(b, a mod b)",
+    "body": "Preserves common divisors at each step and produces an iterative Θ(log n) process.",
+    "source_uri": "book://sicp/ch1/sec1.2.5/b1",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-28",
+    "category": "Algorithms & Math",
+    "title": "Lamé's Theorem",
+    "body": "If Euclid's Algorithm takes k steps, the smaller input is ≥ Fib(k), proving logarithmic worst-case complexity.",
+    "source_uri": "book://sicp/ch1/sec1.2.5/b9",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-29",
+    "category": "Algorithms & Math",
+    "title": "sqrt(n) Deterministic Primality",
+    "body": "Any composite n has a factor ≤ √n, so trial division up to √n guarantees correctness in Θ(√n) steps.",
+    "source_uri": "book://sicp/ch1/sec1.2.6/b5",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-30",
+    "category": "Algorithms & Math",
+    "title": "Fermat's Little Theorem",
+    "body": "For prime n and 0 < a < n, a^n ≡ a (mod n). Failing guarantees composite; passing gives fast Θ(log n) probabilistic confidence.",
+    "source_uri": "book://sicp/ch1/sec1.2.6/b7",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-31",
+    "category": "Algorithms & Math",
+    "title": "Half-Interval Root Finding",
+    "body": "Given opposite-sign endpoints f(a) and f(b) for continuous f, bisection halves the bracket every step to locate roots like π ≈ 3.1411.",
+    "source_uri": "book://sicp/ch1/sec1.3.3/b1",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-32",
+    "category": "Algorithms & Math",
+    "title": "Average Damping Stabilizes Fixed Points",
+    "body": "Averaging y and f(y) converts oscillating fixed-point maps like y → x/y into convergent processes.",
+    "source_uri": "book://sicp/ch1/sec1.3.3/b26",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-33",
+    "category": "Higher-Order Abstraction",
+    "title": "sum as Computational Sigma Notation",
+    "body": "(sum term a next b) extracts the common pattern of sum-integers, sum-cubes, pi-sum, and numerical integration.",
+    "source_uri": "book://sicp/ch1/sec1.3.1/b11",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-34",
+    "category": "Higher-Order Abstraction",
+    "title": "accumulate Generalizes sum & product",
+    "body": "Parameterizing combiner and null-value unifies summation, product, and general fold/reduce abstractions.",
+    "source_uri": "book://sicp/ch1/sec1.3.1/b35",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-35",
+    "category": "Higher-Order Abstraction",
+    "title": "Numerical Derivative Transformer",
+    "body": "(define (deriv g) (lambda (x) (/ (- (g (+ x dx)) (g x)) dx))) maps a function to a function, enabling Newton's method.",
+    "source_uri": "book://sicp/ch1/sec1.3.4/b14",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-36",
+    "category": "Higher-Order Abstraction",
+    "title": "fixed-point-of-transform Unification",
+    "body": "Both average-damped sqrt and Newton's-method sqrt are single-line calls to (fixed-point-of-transform g transform guess).",
+    "source_uri": "book://sicp/ch1/sec1.3.4/b24",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-37",
+    "category": "Pitfalls & Anti-Patterns",
+    "title": "Exercise 1.5: Ben Bitdiddle Divergence Test",
+    "body": "(test 0 (p)) diverges under applicative order (evaluating infinite (p)) but returns 0 under normal order.",
+    "source_uri": "book://sicp/ch1/sec1.1.6/b33#0:167",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-38",
+    "category": "Pitfalls & Anti-Patterns",
+    "title": "Exercise 1.6: new-if Infinite Recursion Trap",
+    "body": "Defining new-if as an ordinary procedure forces both branches to evaluate in applicative order, causing infinite recursion in sqrt-iter.",
+    "source_uri": "book://sicp/ch1/sec1.1.7/b21#0:89",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-39",
+    "category": "Pitfalls & Anti-Patterns",
+    "title": "Exercise 1.7: Fixed Tolerance Failure",
+    "body": "Fixed tolerance 0.001 breaks on tiny numbers (stops far too early) and huge numbers (floating-point precision never narrows below 0.001).",
+    "source_uri": "book://sicp/ch1/sec1.1.7/b28#0:145",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-40",
+    "category": "Pitfalls & Anti-Patterns",
+    "title": "Recursive Procedure ≠ Recursive Process",
+    "body": "Self-reference is syntax; deferred operations are runtime behavior. Always trace the process shape, not just the keyword.",
+    "source_uri": "book://sicp/ch1/sec1.2.1/b16",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-41",
+    "category": "Pitfalls & Anti-Patterns",
+    "title": "Carmichael Numbers Beat Fermat",
+    "body": "Composites like 561, 1105, 1729, 2465, 2821, 6601 fool Fermat for every coprime base; use Miller-Rabin for provably small error.",
+    "source_uri": "book://sicp/ch1/sec1.2.6/b18",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-42",
+    "category": "Pitfalls & Anti-Patterns",
+    "title": "Exercise 1.26: Explicit Multiply Ruins expmod",
+    "body": "(* (expmod ...) (expmod ...)) evaluates twice in applicative order, degrading Θ(log n) to Θ(n).",
+    "source_uri": "book://sicp/ch1/sec1.2.6/b31",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-43",
+    "category": "Pitfalls & Anti-Patterns",
+    "title": "Exercise 1.34: (f f) Self-Application Crash",
+    "body": "With (define (f g) (g 2)), evaluating (f f) reduces to (f 2) -> (2 2), failing because 2 is not a procedure.",
+    "source_uri": "book://sicp/ch1/sec1.3.2/b45",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-44",
+    "category": "Pitfalls & Anti-Patterns",
+    "title": "Substitution Model Is Not Reality",
+    "body": "It is a pedagogical model that breaks down once mutable state enters in Chapter 3 — motivating the Environment Model.",
+    "source_uri": "book://sicp/ch1/sec1.1.5/b18#0:146",
+    "chapter": "ch1"
+  },
+  {
+    "id": "mem-ch2-01",
+    "category": "Data Abstraction",
+    "title": "Wishful Thinking",
+    "body": "Build high-level operations against constructors and selectors before choosing the concrete data representation.",
+    "source_uri": "book://sicp/ch2/sec2.1.1/b5",
+    "chapter": "ch2"
+  },
+  {
+    "id": "mem-ch2-02",
+    "category": "Data Abstraction",
+    "title": "Abstraction Barriers",
+    "body": "Isolate layers with interface procedures so representation changes (like lazy vs eager gcd) stay localized.",
+    "source_uri": "book://sicp/ch2/sec2.1.2/b1",
+    "chapter": "ch2"
+  },
+  {
+    "id": "mem-ch2-03",
+    "category": "Data Abstraction",
+    "title": "Data Defined by Axioms, Not Storage",
+    "body": "Pairs can be implemented purely as closures responding to dispatch messages 0 and 1.",
+    "source_uri": "book://sicp/ch2/sec2.1.3/b2",
+    "chapter": "ch2"
+  },
+  {
+    "id": "mem-ch2-04",
+    "category": "Data Abstraction",
+    "title": "Closure Property of cons",
+    "body": "Combining objects yields objects that can themselves be combined — enabling lists, trees, and painter languages.",
+    "source_uri": "book://sicp/ch2/sec2.2/b2",
+    "chapter": "ch2"
+  },
+  {
+    "id": "mem-ch2-05",
+    "category": "Data Abstraction",
+    "title": "Conventional Interface Pipeline",
+    "body": "Enumerate → Filter → Map → Accumulate decouples control flow from transformation logic.",
+    "source_uri": "book://sicp/ch2/sec2.2.3/b6",
+    "chapter": "ch2"
+  },
+  {
+    "id": "mem-ch2-06",
+    "category": "Data Abstraction",
+    "title": "Quotation Prevents Evaluation",
+    "body": "quote lets programs treat symbols and code-like lists as literal data objects; eq? checks symbol identity.",
+    "source_uri": "book://sicp/ch2/sec2.3.1/b4",
+    "chapter": "ch2"
+  },
+  {
+    "id": "mem-ch2-07",
+    "category": "Data Abstraction",
+    "title": "Huffman Prefix-Free Compression",
+    "body": "Variable-length binary tree codes eliminate separators and shrink frequent-symbol messages by >20%.",
+    "source_uri": "book://sicp/ch2/sec2.3.4/b4",
+    "chapter": "ch2"
+  },
+  {
+    "id": "mem-ch2-08",
+    "category": "Data Abstraction",
+    "title": "Data-Directed Additivity",
+    "body": "Operation-and-type tables (put/get) allow adding new types without modifying existing generic selectors.",
+    "source_uri": "book://sicp/ch2/sec2.4.3/b2",
+    "chapter": "ch2"
+  },
+  {
+    "id": "mem-ch2-09",
+    "category": "Data Abstraction",
+    "title": "Two-Level Tagging & Coercion",
+    "body": "Nested type tags route generic ops across packages; coercion tables avoid O(N^2) cross-type procedures.",
+    "source_uri": "book://sicp/ch2/sec2.5.1/b13",
+    "chapter": "ch2"
+  },
+  {
+    "id": "mem-ch2-10",
+    "category": "Data Abstraction",
+    "title": "Recursive Symbolic Algebra",
+    "body": "Generic arithmetic turns polynomials with generic coefficients into composable algebraic towers.",
+    "source_uri": "book://sicp/ch2/sec2.5.3/b0",
+    "chapter": "ch2"
+  },
+  {
+    "id": "mem-ch3-01",
+    "category": "State & Environment",
+    "title": "Assignment Breaks Substitution",
+    "body": "Once set! exists, variables denote mutable locations rather than values, forcing the Environment Model.",
+    "source_uri": "book://sicp/ch3/sec3.1.3/b0",
+    "chapter": "ch3"
+  },
+  {
+    "id": "mem-ch3-02",
+    "category": "State & Environment",
+    "title": "Closure = Code + Environment Pointer",
+    "body": "Evaluating lambda packages its parameters/body with the current environment frame pointer.",
+    "source_uri": "book://sicp/ch3/sec3.2.1/b4",
+    "chapter": "ch3"
+  },
+  {
+    "id": "mem-ch3-03",
+    "category": "State & Environment",
+    "title": "Frames Hold Private Local State",
+    "body": "Retained call frames let returned closures share and mutate private variables with zero global leakage.",
+    "source_uri": "book://sicp/ch3/sec3.2.3/b0",
+    "chapter": "ch3"
+  },
+  {
+    "id": "mem-ch3-04",
+    "category": "State & Environment",
+    "title": "Pair Mutation & Aliasing",
+    "body": "set-car! and set-cdr! enable O(1) queues and tables but introduce pointer sharing and cyclic structures.",
+    "source_uri": "book://sicp/ch3/sec3.3.1/b1",
+    "chapter": "ch3"
+  },
+  {
+    "id": "mem-ch3-05",
+    "category": "State & Environment",
+    "title": "Concurrency Race Conditions",
+    "body": "Indeterminate interleaving of read-compute-write operations silently loses updates unless serialized.",
+    "source_uri": "book://sicp/ch3/sec3.4.1/b2",
+    "chapter": "ch3"
+  },
+  {
+    "id": "mem-ch3-06",
+    "category": "State & Environment",
+    "title": "Serializers Enforce Mutual Exclusion",
+    "body": "Only one procedure in a serializer's protected set can run at a time (watch for multi-lock deadlock).",
+    "source_uri": "book://sicp/ch3/sec3.4.2/b4",
+    "chapter": "ch3"
+  },
+  {
+    "id": "mem-ch3-07",
+    "category": "State & Environment",
+    "title": "Streams Model Time Without Mutation",
+    "body": "cons-stream delays the tail so infinite sequences and feedback loops work functionally without set!.",
+    "source_uri": "book://sicp/ch3/sec3.5/b4",
+    "chapter": "ch3"
+  },
+  {
+    "id": "mem-ch3-08",
+    "category": "State & Environment",
+    "title": "Explicit Delay for ODE Feedback",
+    "body": "Applicative-order Scheme needs explicit delayed integrand arguments to solve circular stream equations.",
+    "source_uri": "book://sicp/ch3/sec3.5.4/b3",
+    "chapter": "ch3"
+  },
+  {
+    "id": "mem-ch4-01",
+    "category": "Metalinguistic Abstraction",
+    "title": "Evaluator Is Just a Program",
+    "body": "The meaning of a programming language is defined by an executable program — a universal machine.",
+    "source_uri": "book://sicp/ch4/sec4/b7",
+    "chapter": "ch4"
+  },
+  {
+    "id": "mem-ch4-02",
+    "category": "Metalinguistic Abstraction",
+    "title": "eval / apply Yin-Yang",
+    "body": "eval reduces expressions in environments; apply invokes procedures in extended environments.",
+    "source_uri": "book://sicp/ch4/sec4.1.1/b0",
+    "chapter": "ch4"
+  },
+  {
+    "id": "mem-ch4-03",
+    "category": "Metalinguistic Abstraction",
+    "title": "Analyze Once, Execute Many",
+    "body": "Splitting syntactic analysis from execution turns repeated parsing into direct closure calls.",
+    "source_uri": "book://sicp/ch4/sec4.1.7/b3",
+    "chapter": "ch4"
+  },
+  {
+    "id": "mem-ch4-04",
+    "category": "Metalinguistic Abstraction",
+    "title": "Thunks Implement Lazy Evaluation",
+    "body": "Packaging delayed operands + environments into thunks makes ordinary lists behave as infinite streams.",
+    "source_uri": "book://sicp/ch4/sec4.2.2/b1",
+    "chapter": "ch4"
+  },
+  {
+    "id": "mem-ch4-05",
+    "category": "Metalinguistic Abstraction",
+    "title": "amb Uses Two Continuations",
+    "body": "Success and failure continuations implement automatic backtracking and undo mutable side effects.",
+    "source_uri": "book://sicp/ch4/sec4.3.3/b2",
+    "chapter": "ch4"
+  },
+  {
+    "id": "mem-ch4-06",
+    "category": "Metalinguistic Abstraction",
+    "title": "Unification & Frame Streams",
+    "body": "Symmetrical unification extends streams of variable bindings, enabling bidirectional logic queries.",
+    "source_uri": "book://sicp/ch4/sec4.4.4.4/b8",
+    "chapter": "ch4"
+  },
+  {
+    "id": "mem-ch5-01",
+    "category": "Register Machines",
+    "title": "Data Paths + Controller",
+    "body": "Every machine separates registers/operations (data paths) from sequencing logic (controller).",
+    "source_uri": "book://sicp/ch5/sec5.1/b0",
+    "chapter": "ch5"
+  },
+  {
+    "id": "mem-ch5-02",
+    "category": "Register Machines",
+    "title": "Subroutines & continue",
+    "body": "Storing a return label in continue lets one shared controller sequence serve many call sites.",
+    "source_uri": "book://sicp/ch5/sec5.1.3/b6",
+    "chapter": "ch5"
+  },
+  {
+    "id": "mem-ch5-03",
+    "category": "Register Machines",
+    "title": "LIFO Stack Enables Recursion",
+    "body": "Unbounded nesting saves/restores suspended registers; tail calls skip saves to run in O(1) space.",
+    "source_uri": "book://sicp/ch5/sec5.1.4/b9",
+    "chapter": "ch5"
+  },
+  {
+    "id": "mem-ch5-04",
+    "category": "Register Machines",
+    "title": "Pairs in Parallel Vectors",
+    "body": "the-cars and the-cdrs model Lisp box-and-pointer memory with O(1) typed integer indexing.",
+    "source_uri": "book://sicp/ch5/sec5.3.1/b5",
+    "chapter": "ch5"
+  },
+  {
+    "id": "mem-ch5-05",
+    "category": "Register Machines",
+    "title": "Stop-and-Copy GC",
+    "body": "root, free, and scan pointers copy live reachable pairs into fresh half-space memory, discarding garbage.",
+    "source_uri": "book://sicp/ch5/sec5.3.2/b4",
+    "chapter": "ch5"
+  },
+  {
+    "id": "mem-ch5-06",
+    "category": "Register Machines",
+    "title": "Seven Registers of EC-Eval",
+    "body": "exp, env, val, continue, proc, argl, and unev run the entire Scheme evaluator on a register machine.",
+    "source_uri": "book://sicp/ch5/sec5.4/b2",
+    "chapter": "ch5"
+  },
+  {
+    "id": "mem-ch5-07",
+    "category": "Register Machines",
+    "title": "Compiler preserving Combiner",
+    "body": "Tracks register needs/modifies sets to emit save/restore only when a later sequence actually needs a clobbered register.",
+    "source_uri": "book://sicp/ch5/sec5.5.4/b10",
+    "chapter": "ch5"
+  },
+  {
+    "id": "mem-ch5-08",
+    "category": "Register Machines",
+    "title": "Lexical Addressing O(1) Lookup",
+    "body": "Compile-time environments turn variable lookups into direct (frame, displacement) offsets.",
+    "source_uri": "book://sicp/ch5/sec5.5.6/b5",
+    "chapter": "ch5"
+  }
+]
