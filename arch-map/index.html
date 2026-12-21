@@ -173,11 +173,7 @@
     height: 12px;
     overflow: hidden;
   }
-  .progress-bar {
-    height: 100%;
-    background: linear-gradient(90deg, var(--green), var(--accent));
-    width: 17.1%;
-  }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); width: 100%; border-radius: 999px; }
   .metrics-row {
     display: flex;
     flex-wrap: wrap;
@@ -266,13 +262,13 @@
 <body>
 <main>
   <header class="topbar">
-    <span class="brand">sicp-intel &middot; book-distiller pilot</span>
+    <span class="brand">sicp-intel &middot; full book</span>
     <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()">Light mode</button>
   </header>
   <nav class="subnav" aria-label="Study step navigation"><a href="../index.html">&larr; Back to Hub</a><span class="muted">Step 1 of 5</span><a href="../study-tour/index.html">Study Tour &rarr;</a></nav>
   
   <h1>SICP Macro Architecture Map</h1>
-  <p class="muted">Five-chapter progression of <em>Structure and Interpretation of Computer Programs</em>. Chapter 1 (22/22 sections) is deeply distilled; Chapters 2–5 are mapped at chapter level and transparently marked pending.</p>
+  <p class="muted">All <strong>5 chapters (129/129 body sections · 100%)</strong> of <em>Structure and Interpretation of Computer Programs</em> are distilled, cross-linked with 28 cross-chapter edges, and verified against read-only <code>data/sicp_book.db</code>.</p>
 
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
@@ -284,86 +280,78 @@
       </div>
     </div>
     <div class="scroll-box" id="svg-wrap" style="padding:10px;">
-      <svg id="arch-svg" viewBox="0 0 720 420" width="100%" style="max-width:720px;display:block;transform-origin:top left;">
+      <svg id="arch-svg" viewBox="0 0 720 400" width="100%" style="max-width:720px;display:block;transform-origin:top left;">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#74b0ff"/>
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#38d39f"/>
           </marker>
         </defs>
-        <!-- Chapter 1 expanded box -->
-        <rect x="16" y="16" width="688" height="148" rx="12" fill="rgba(56,211,159,0.08)" stroke="#38d39f" stroke-width="1.5"/>
-        <text x="32" y="40" fill="#38d39f" font-size="13" font-weight="700">CHAPTER 1 — Building Abstractions with Procedures (22 / 22 sections · 100% Distilled)</text>
+        <rect x="16" y="16" width="688" height="132" rx="12" fill="rgba(56,211,159,0.08)" stroke="#38d39f" stroke-width="1.5"/>
+        <text x="32" y="40" fill="#38d39f" font-size="13" font-weight="700">CHAPTER 1 — Building Abstractions with Procedures (22 / 22 · 57 nodes)</text>
+        <rect x="32" y="54" width="204" height="78" rx="8" fill="#171f31" stroke="#38d39f"/>
+        <text x="44" y="76" fill="#edf1f7" font-size="12" font-weight="700">1.1 Elements</text>
+        <text x="44" y="94" fill="#98a4bc" font-size="10.5">10 committed · eval &amp; substitution</text>
+        <text x="44" y="112" fill="#98a4bc" font-size="10.5">special forms · lexical scope</text>
+        <line x1="236" y1="93" x2="256" y2="93" stroke="#38d39f" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="258" y="54" width="204" height="78" rx="8" fill="#171f31" stroke="#38d39f"/>
+        <text x="270" y="76" fill="#edf1f7" font-size="12" font-weight="700">1.2 Processes</text>
+        <text x="270" y="94" fill="#98a4bc" font-size="10.5">7 distilled · recursion vs iteration</text>
+        <text x="270" y="112" fill="#98a4bc" font-size="10.5">Theta growth · Euclid · Fermat</text>
+        <line x1="462" y1="93" x2="482" y2="93" stroke="#38d39f" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="484" y="54" width="204" height="78" rx="8" fill="#171f31" stroke="#38d39f"/>
+        <text x="496" y="76" fill="#edf1f7" font-size="12" font-weight="700">1.3 Higher-Order</text>
+        <text x="496" y="94" fill="#98a4bc" font-size="10.5">5 distilled · lambda, fixed-point</text>
+        <text x="496" y="112" fill="#98a4bc" font-size="10.5">Newton · first-class status</text>
 
-        <rect x="32" y="56" width="204" height="90" rx="8" fill="#171f31" stroke="#38d39f"/>
-        <text x="44" y="78" fill="#edf1f7" font-size="12" font-weight="700">1.1 Elements of Programming</text>
-        <text x="44" y="96" fill="#98a4bc" font-size="11">10 committed sections · 27 nodes</text>
-        <text x="44" y="114" fill="#98a4bc" font-size="10.5">eval/apply · substitution model</text>
-        <text x="44" y="130" fill="#98a4bc" font-size="10.5">special forms · black-box scope</text>
+        <line x1="360" y1="148" x2="360" y2="180" stroke="#38d39f" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="372" y="169" fill="#98a4bc" font-size="10.5">28 cross-chapter edges connect Ch 1 foundations through Ch 5 hardware</text>
 
-        <line x1="236" y1="101" x2="256" y2="101" stroke="#74b0ff" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="16" y="184" width="160" height="114" rx="10" fill="rgba(56,211,159,0.08)" stroke="#38d39f" stroke-width="1.5"/>
+        <text x="28" y="208" fill="#38d39f" font-size="11" font-weight="700">CH 2 · 100% (24/24)</text>
+        <text x="28" y="228" fill="#edf1f7" font-size="12" font-weight="700">Data Abstraction</text>
+        <text x="28" y="248" fill="#98a4bc" font-size="10.5">24 nodes · 32 edges</text>
+        <text x="28" y="266" fill="#98a4bc" font-size="10">pairs, closure, trees</text>
+        <text x="28" y="282" fill="#98a4bc" font-size="10">Huffman, generic ops</text>
 
-        <rect x="258" y="56" width="204" height="90" rx="8" fill="#171f31" stroke="#74b0ff"/>
-        <text x="270" y="78" fill="#edf1f7" font-size="12" font-weight="700">1.2 Procedures &amp; Processes</text>
-        <text x="270" y="96" fill="#98a4bc" font-size="11">7 newly distilled · 20 nodes</text>
-        <text x="270" y="114" fill="#98a4bc" font-size="10.5">recursion vs iteration · tail calls</text>
-        <text x="270" y="130" fill="#98a4bc" font-size="10.5">Theta growth · Euclid · Fermat</text>
+        <line x1="176" y1="241" x2="190" y2="241" stroke="#38d39f" stroke-width="2" marker-end="url(#arr)"/>
 
-        <line x1="462" y1="101" x2="482" y2="101" stroke="#74b0ff" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="192" y="184" width="160" height="114" rx="10" fill="rgba(56,211,159,0.08)" stroke="#38d39f" stroke-width="1.5"/>
+        <text x="204" y="208" fill="#38d39f" font-size="11" font-weight="700">CH 3 · 100% (25/25)</text>
+        <text x="204" y="228" fill="#edf1f7" font-size="12" font-weight="700">Objects &amp; State</text>
+        <text x="204" y="248" fill="#98a4bc" font-size="10.5">25 nodes · 28 edges</text>
+        <text x="204" y="266" fill="#98a4bc" font-size="10">env model, mutation</text>
+        <text x="204" y="282" fill="#98a4bc" font-size="10">concurrency, streams</text>
 
-        <rect x="484" y="56" width="204" height="90" rx="8" fill="#171f31" stroke="#74b0ff"/>
-        <text x="496" y="78" fill="#edf1f7" font-size="12" font-weight="700">1.3 Higher-Order Procedures</text>
-        <text x="496" y="96" fill="#98a4bc" font-size="11">5 newly distilled · 10 nodes</text>
-        <text x="496" y="114" fill="#98a4bc" font-size="10.5">sum · lambda/let · fixed-point</text>
-        <text x="496" y="130" fill="#98a4bc" font-size="10.5">Newton · first-class status</text>
+        <line x1="352" y1="241" x2="366" y2="241" stroke="#38d39f" stroke-width="2" marker-end="url(#arr)"/>
 
-        <!-- Downward flow into Ch 2-5 -->
-        <line x1="360" y1="164" x2="360" y2="196" stroke="#74b0ff" stroke-width="2" marker-end="url(#arr)"/>
-        <text x="370" y="185" fill="#98a4bc" font-size="10.5">First-class procedures unlock data, state, evaluators &amp; machines</text>
+        <rect x="368" y="184" width="160" height="114" rx="10" fill="rgba(56,211,159,0.08)" stroke="#38d39f" stroke-width="1.5"/>
+        <text x="380" y="208" fill="#38d39f" font-size="11" font-weight="700">CH 4 · 100% (30/30)</text>
+        <text x="380" y="228" fill="#edf1f7" font-size="12" font-weight="700">Metalinguistic</text>
+        <text x="380" y="248" fill="#98a4bc" font-size="10.5">30 nodes · 35 edges</text>
+        <text x="380" y="266" fill="#98a4bc" font-size="10">eval/apply, analyzing</text>
+        <text x="380" y="282" fill="#98a4bc" font-size="10">lazy, amb, logic query</text>
 
-        <!-- Chapters 2-5 -->
-        <rect x="16" y="200" width="160" height="100" rx="10" fill="#171f31" stroke="#f5b951" stroke-dasharray="5 3"/>
-        <text x="28" y="224" fill="#f5b951" font-size="11" font-weight="700">CH 2 · PENDING</text>
-        <text x="28" y="244" fill="#edf1f7" font-size="12" font-weight="700">Data Abstraction</text>
-        <text x="28" y="264" fill="#98a4bc" font-size="10.5">0 / 24 sections</text>
-        <text x="28" y="282" fill="#98a4bc" font-size="10">pairs, closure, generic ops</text>
+        <line x1="528" y1="241" x2="542" y2="241" stroke="#38d39f" stroke-width="2" marker-end="url(#arr)"/>
 
-        <line x1="176" y1="250" x2="190" y2="250" stroke="#74b0ff" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="544" y="184" width="160" height="114" rx="10" fill="rgba(56,211,159,0.08)" stroke="#38d39f" stroke-width="1.5"/>
+        <text x="556" y="208" fill="#38d39f" font-size="11" font-weight="700">CH 5 · 100% (28/28)</text>
+        <text x="556" y="228" fill="#edf1f7" font-size="12" font-weight="700">Register Machines</text>
+        <text x="556" y="248" fill="#98a4bc" font-size="10.5">28 nodes · 33 edges</text>
+        <text x="556" y="266" fill="#98a4bc" font-size="10">simulator, GC, EC-eval</text>
+        <text x="556" y="282" fill="#98a4bc" font-size="10">compiler &amp; linkage</text>
 
-        <rect x="192" y="200" width="160" height="100" rx="10" fill="#171f31" stroke="#f5b951" stroke-dasharray="5 3"/>
-        <text x="204" y="224" fill="#f5b951" font-size="11" font-weight="700">CH 3 · PENDING</text>
-        <text x="204" y="244" fill="#edf1f7" font-size="12" font-weight="700">Objects &amp; State</text>
-        <text x="204" y="264" fill="#98a4bc" font-size="10.5">0 / 25 sections</text>
-        <text x="204" y="282" fill="#98a4bc" font-size="10">env model, streams</text>
-
-        <line x1="352" y1="250" x2="366" y2="250" stroke="#74b0ff" stroke-width="2" marker-end="url(#arr)"/>
-
-        <rect x="368" y="200" width="160" height="100" rx="10" fill="#171f31" stroke="#f5b951" stroke-dasharray="5 3"/>
-        <text x="380" y="224" fill="#f5b951" font-size="11" font-weight="700">CH 4 · PENDING</text>
-        <text x="380" y="244" fill="#edf1f7" font-size="12" font-weight="700">Metalinguistic</text>
-        <text x="380" y="264" fill="#98a4bc" font-size="10.5">0 / 30 sections</text>
-        <text x="380" y="282" fill="#98a4bc" font-size="10">eval/apply, lazy, logic</text>
-
-        <line x1="528" y1="250" x2="542" y2="250" stroke="#74b0ff" stroke-width="2" marker-end="url(#arr)"/>
-
-        <rect x="544" y="200" width="160" height="100" rx="10" fill="#171f31" stroke="#f5b951" stroke-dasharray="5 3"/>
-        <text x="556" y="224" fill="#f5b951" font-size="11" font-weight="700">CH 5 · PENDING</text>
-        <text x="556" y="244" fill="#edf1f7" font-size="12" font-weight="700">Register Machines</text>
-        <text x="556" y="264" fill="#98a4bc" font-size="10.5">0 / 28 sections</text>
-        <text x="556" y="282" fill="#98a4bc" font-size="10">GC, explicit-control, compile</text>
-
-        <!-- Bottom note -->
-        <rect x="16" y="326" width="688" height="72" rx="10" fill="rgba(116,176,255,0.08)" stroke="#232d42"/>
-        <text x="32" y="352" fill="#74b0ff" font-size="12" font-weight="700">Core Architectural Spine</text>
-        <text x="32" y="374" fill="#98a4bc" font-size="11">Data JSON: sicp.architecture.json · All 57 Chapter 1 nodes trace directly to book://sicp/... block URIs in data/sicp_book.db.</text>
+        <rect x="16" y="314" width="688" height="68" rx="10" fill="rgba(116,176,255,0.08)" stroke="#232d42"/>
+        <text x="32" y="340" fill="#74b0ff" font-size="12" font-weight="700">Full-Book Architectural Spine Verified</text>
+        <text x="32" y="362" fill="#98a4bc" font-size="11">Data JSON: sicp.architecture.json · 164/164 verbatim quotes verified against blocks in data/sicp_book.db · 0 REQUIRES cycles.</text>
       </svg>
     </div>
   </div>
 
-  <h2>Mental-Model Shifts in Chapter 1</h2>
-  <div class="card"><span class="pill accent">Section 1.1</span><div><strong>From:</strong> Arithmetic calculator</div><div><strong>To:</strong> Symbolic evaluator (eval + special forms)</div></div><div class="card"><span class="pill accent">Section 1.2</span><div><strong>From:</strong> Recursive syntax = slow stack</div><div><strong>To:</strong> Local procedure vs. global process shape</div></div><div class="card"><span class="pill accent">Section 1.3</span><div><strong>From:</strong> Procedures operate on numbers</div><div><strong>To:</strong> First-class procedures transform procedures</div></div>
+  <h2>Mental-Model Shifts (Chapters 1–5)</h2>
+  <div class="card"><span class="pill accent">Ch 1</span><div><strong>From:</strong> Arithmetic calculator / syntax = process</div><div><strong>To:</strong> Higher-order black-box abstractions over evolving processes</div></div><div class="card"><span class="pill accent">Ch 2</span><div><strong>From:</strong> Concrete tuple layouts leaked everywhere</div><div><strong>To:</strong> Abstraction barriers, closure, symbolic data &amp; generic dispatch</div></div><div class="card"><span class="pill accent">Ch 3</span><div><strong>From:</strong> Stateless substitution model</div><div><strong>To:</strong> Frames, mutation, identity, concurrency &amp; lazy streams</div></div><div class="card"><span class="pill accent">Ch 4</span><div><strong>From:</strong> Programming inside one fixed language</div><div><strong>To:</strong> Metalinguistic evaluator design: normal, amb &amp; logic</div></div><div class="card"><span class="pill accent">Ch 5</span><div><strong>From:</strong> Magic recursive interpreter</div><div><strong>To:</strong> Explicit registers, stacks, GC &amp; compiled machine code</div></div>
 
   <h2>Chapter-by-Chapter Breakdown</h2>
-  <div class="card"><span class="pill green">100% Distilled (22/22)</span><h3 style="margin-top:4px;">Chapter 1: Building Abstractions with Procedures</h3><p class="muted" style="margin-bottom:4px;">From issuing step-by-step instructions to shaping abstractions over processes and higher-order patterns.</p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>1.1 The Elements of Programming</strong> <span class="muted">(1, 1.1–1.1.8 (10 committed))</span><div class="muted" style="font-size:0.84rem;">Combinations, environments, substitution model, special forms, black-box abstraction</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>1.2 Procedures &amp; Processes</strong> <span class="muted">(1.2–1.2.6 (7 distilled))</span><div class="muted" style="font-size:0.84rem;">Linear recursion vs iteration, tail calls, tree recursion, Theta growth, fast-expt, Euclid, Fermat</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>1.3 Higher-Order Procedures</strong> <span class="muted">(1.3–1.3.4 (5 distilled))</span><div class="muted" style="font-size:0.84rem;">sum/accumulate, lambda &amp; let, bisection, fixed points, Newton&#x27;s method, first-class procedures</div></div></div><div class="card"><span class="pill amber">Pending (0/24)</span><h3 style="margin-top:4px;">Chapter 2: Building Abstractions with Data</h3><p class="muted" style="margin-bottom:4px;">From procedural abstraction alone to data abstraction, closure, symbolic data, and generic operations.</p></div><div class="card"><span class="pill amber">Pending (0/25)</span><h3 style="margin-top:4px;">Chapter 3: Modularity, Objects, and State</h3><p class="muted" style="margin-bottom:4px;">Breaking the substitution model: assignment, local state, the Environment Model, concurrency, and streams.</p></div><div class="card"><span class="pill amber">Pending (0/30)</span><h3 style="margin-top:4px;">Chapter 4: Metalinguistic Abstraction</h3><p class="muted" style="margin-bottom:4px;">Designing new languages: metacircular evaluator, lazy evaluation, nondeterministic computing, logic programming.</p></div><div class="card"><span class="pill amber">Pending (0/28)</span><h3 style="margin-top:4px;">Chapter 5: Computing with Register Machines</h3><p class="muted" style="margin-bottom:4px;">Grounding abstraction in hardware: register machines, GC, explicit-control evaluator, and compilation.</p></div>
+  <div class="card"><div><span class="pill green">100% Distilled (22/22)</span><span class="pill">57 nodes &middot; 67 edges</span></div><h3 style="margin-top:6px;">Chapter 1: Building Abstractions with Procedures</h3><p class="muted" style="margin-bottom:4px;">From step-by-step instructions to shaping abstractions over processes and higher-order patterns.</p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>1.1 Elements of Programming</strong> <span class="muted">(10 committed)</span><div class="muted" style="font-size:0.84rem;">Combinations, environments, substitution model, special forms, black-box abstraction</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>1.2 Procedures &amp; Processes</strong> <span class="muted">(7 distilled)</span><div class="muted" style="font-size:0.84rem;">Linear recursion vs iteration, tail calls, tree recursion, Theta growth, fast-expt, Euclid, Fermat</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>1.3 Higher-Order Procedures</strong> <span class="muted">(5 distilled)</span><div class="muted" style="font-size:0.84rem;">sum/accumulate, lambda &amp; let, bisection, fixed points, Newton&#x27;s method, first-class procedures</div></div></div><div class="card"><div><span class="pill green">100% Distilled (24/24)</span><span class="pill">24 nodes &middot; 32 edges</span></div><h3 style="margin-top:6px;">Chapter 2: Building Abstractions with Data</h3><p class="muted" style="margin-bottom:4px;">From procedural abstraction alone to data abstraction barriers, closure, symbolic data, and generic operations.</p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>2.1–2.2 Data Abstraction &amp; Closure</strong> <span class="muted">(10 distilled)</span><div class="muted" style="font-size:0.84rem;">wishful thinking, abstraction barriers, procedural pairs, list/tree closure, conventional interfaces</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>2.3–2.5 Symbolic Data &amp; Generic Systems</strong> <span class="muted">(14 distilled)</span><div class="muted" style="font-size:0.84rem;">quotation, symbolic diff, sets, Huffman trees, data-directed programming, message passing, coercion</div></div></div><div class="card"><div><span class="pill green">100% Distilled (25/25)</span><span class="pill">25 nodes &middot; 28 edges</span></div><h3 style="margin-top:6px;">Chapter 3: Modularity, Objects, and State</h3><p class="muted" style="margin-bottom:4px;">Breaking the substitution model: assignment, local state, the Environment Model, concurrency, and streams.</p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>3.1–3.2 State &amp; Environment Model</strong> <span class="muted">(10 distilled)</span><div class="muted" style="font-size:0.84rem;">set!, local state, sameness &amp; identity, frames, environment evaluation model</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>3.3–3.5 Mutable Data, Concurrency &amp; Streams</strong> <span class="muted">(15 distilled)</span><div class="muted" style="font-size:0.84rem;">set-car!/set-cdr!, queues, tables, circuits, serializers, deadlocks, delayed streams</div></div></div><div class="card"><div><span class="pill green">100% Distilled (30/30)</span><span class="pill">30 nodes &middot; 35 edges</span></div><h3 style="margin-top:6px;">Chapter 4: Metalinguistic Abstraction</h3><p class="muted" style="margin-bottom:4px;">Designing new languages: metacircular evaluator, lazy evaluation, nondeterministic computing, and logic programming.</p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>4.1 Metacircular Evaluator</strong> <span class="muted">(8 distilled)</span><div class="muted" style="font-size:0.84rem;">eval/apply loop, syntax/data abstraction, analyzing evaluator, Lisp-in-Lisp</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>4.2–4.4 Lazy, Amb &amp; Logic Evaluators</strong> <span class="muted">(22 distilled)</span><div class="muted" style="font-size:0.84rem;">thunks/memoization, amb backtracking, unification, query streams, closed-world pitfalls</div></div></div><div class="card"><div><span class="pill green">100% Distilled (28/28)</span><span class="pill">28 nodes &middot; 33 edges</span></div><h3 style="margin-top:6px;">Chapter 5: Computing with Register Machines</h3><p class="muted" style="margin-bottom:4px;">Grounding abstraction in hardware: register machines, memory/GC, explicit-control evaluator, and compilation.</p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>5.1–5.3 Machines, Simulator &amp; GC</strong> <span class="muted">(12 distilled)</span><div class="muted" style="font-size:0.84rem;">data paths, controllers, stack discipline, register-machine simulator, stop-and-copy GC</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>5.4–5.5 Explicit-Control Evaluator &amp; Compiler</strong> <span class="muted">(16 distilled)</span><div class="muted" style="font-size:0.84rem;">EC-eval tail recursion, lexical addressing, instruction sequences, register preservation, linkage</div></div></div>
 
   <script>
     var svgScale = 1;
@@ -383,7 +371,7 @@
   <footer>
     Built from read-only inspection of <code>data/sicp_book.db</code> in
     <a href="https://github.com/F1uxionF1uent/sicp-book-vault">F1uxionF1uent/sicp-book-vault</a>.
-    English-first v1 pilot &middot; Zero heuristic extraction &middot; 57/57 verbatim quotes verified.
+    English-first full corpus &middot; Zero heuristic extraction &middot; 164/164 verbatim quotes verified.
   </footer>
 </main>
 
