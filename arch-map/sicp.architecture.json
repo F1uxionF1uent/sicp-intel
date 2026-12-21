@@ -1,0 +1,145 @@
+{
+  "stats": {
+    "book_title": "Structure and Interpretation of Computer Programs (2nd Ed.)",
+    "authors": "Harold Abelson, Gerald Jay Sussman, with Julie Sussman",
+    "source_repo": "https://github.com/F1uxionF1uent/sicp-book-vault",
+    "total_db_sections": 139,
+    "frontmatter_sections": 10,
+    "body_sections": 129,
+    "db_committed_sections": 10,
+    "newly_distilled_sections": 12,
+    "total_distilled_sections": 22,
+    "remaining_pending_body_sections": 107,
+    "total_blocks": 3846,
+    "coverage_body_pct": 17.1,
+    "coverage_total_pct": 15.8,
+    "chapter_1_pct": 100.0,
+    "nodes_total": 57,
+    "nodes_db_committed": 27,
+    "nodes_llm_distilled": 30,
+    "edges_total": 67,
+    "edges_extracted": 61,
+    "edges_inferred": 6,
+    "edge_types": {
+      "EXEMPLIFIES": 7,
+      "REQUIRES": 43,
+      "DERIVES": 7,
+      "CONTRADICTS_OR_REFINES": 3,
+      "TESTS": 7
+    },
+    "memories_total": 44,
+    "accepted_skills": 3,
+    "verbatim_quotes_verified": 57
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "Chapter 1: Building Abstractions with Procedures",
+      "status": "distilled",
+      "sections_distilled": 22,
+      "sections_total": 22,
+      "mental_model_shift": "From issuing step-by-step instructions to shaping abstractions over processes and higher-order patterns.",
+      "subclusters": [
+        {
+          "id": "c1-1",
+          "title": "1.1 The Elements of Programming",
+          "sections": "1, 1.1\u20131.1.8 (10 committed)",
+          "focus": "Combinations, environments, substitution model, special forms, black-box abstraction"
+        },
+        {
+          "id": "c1-2",
+          "title": "1.2 Procedures & Processes",
+          "sections": "1.2\u20131.2.6 (7 distilled)",
+          "focus": "Linear recursion vs iteration, tail calls, tree recursion, Theta growth, fast-expt, Euclid, Fermat"
+        },
+        {
+          "id": "c1-3",
+          "title": "1.3 Higher-Order Procedures",
+          "sections": "1.3\u20131.3.4 (5 distilled)",
+          "focus": "sum/accumulate, lambda & let, bisection, fixed points, Newton's method, first-class procedures"
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "title": "Chapter 2: Building Abstractions with Data",
+      "status": "pending",
+      "sections_distilled": 0,
+      "sections_total": 24,
+      "mental_model_shift": "From procedural abstraction alone to data abstraction, closure, symbolic data, and generic operations."
+    },
+    {
+      "id": "ch3",
+      "title": "Chapter 3: Modularity, Objects, and State",
+      "status": "pending",
+      "sections_distilled": 0,
+      "sections_total": 25,
+      "mental_model_shift": "Breaking the substitution model: assignment, local state, the Environment Model, concurrency, and streams."
+    },
+    {
+      "id": "ch4",
+      "title": "Chapter 4: Metalinguistic Abstraction",
+      "status": "pending",
+      "sections_distilled": 0,
+      "sections_total": 30,
+      "mental_model_shift": "Designing new languages: metacircular evaluator, lazy evaluation, nondeterministic computing, logic programming."
+    },
+    {
+      "id": "ch5",
+      "title": "Chapter 5: Computing with Register Machines",
+      "status": "pending",
+      "sections_distilled": 0,
+      "sections_total": 28,
+      "mental_model_shift": "Grounding abstraction in hardware: register machines, GC, explicit-control evaluator, and compilation."
+    }
+  ],
+  "core_flows": [
+    {
+      "from": "c1-1",
+      "to": "c1-2",
+      "label": "Substitution model reveals process shape"
+    },
+    {
+      "from": "c1-2",
+      "to": "c1-3",
+      "label": "Generalize repeated numeric processes"
+    },
+    {
+      "from": "c1-3",
+      "to": "ch2",
+      "label": "First-class procedures encode data"
+    },
+    {
+      "from": "ch2",
+      "to": "ch3",
+      "label": "Add time, mutation, and identity"
+    },
+    {
+      "from": "ch3",
+      "to": "ch4",
+      "label": "Environment model implements eval/apply"
+    },
+    {
+      "from": "ch4",
+      "to": "ch5",
+      "label": "Compile evaluator onto register machine"
+    }
+  ],
+  "mental_model_shifts": [
+    {
+      "stage": "1.1",
+      "from": "Arithmetic calculator",
+      "to": "Symbolic evaluator (eval + special forms)"
+    },
+    {
+      "stage": "1.2",
+      "from": "Recursive syntax = slow stack",
+      "to": "Local procedure vs. global process shape"
+    },
+    {
+      "stage": "1.3",
+      "from": "Procedures operate on numbers",
+      "to": "First-class procedures transform procedures"
+    }
+  ]
+}
