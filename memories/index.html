@@ -257,21 +257,96 @@
     background: var(--surface);
   }
   summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--accent); }
+
+  /* === Bilingual EN/FA + RTL Support === */
+  html[lang="fa"] body {
+    font-family: "Vazirmatn", "IRANSansX", "Dana", "Segoe UI", Tahoma, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.8;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.2;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .lang-btn.active {
+    background: var(--accent);
+    color: #0b1120;
+  }
+  body.light .lang-btn.active {
+    color: #ffffff;
+  }
+  /* Strictly preserve LTR for code, URIs, formulas, identifiers, and exact verbatim English quotes */
+  code, pre, .uri-ltr, .ltr-keep {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+  }
+  pre {
+    direction: ltr;
+    text-align: left;
+  }
+  .quote {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+    border-left: 3px solid var(--accent);
+    border-right: none;
+    border-radius: 0 6px 6px 0;
+  }
+  html[dir="rtl"] .pill {
+    margin-right: 0;
+    margin-left: 4px;
+  }
+  html[dir="rtl"] .btn {
+    margin: 0 0 6px 6px;
+  }
+  html[dir="rtl"] .metrics-row .metric {
+    text-align: right;
+  }
+
 </style>
 </head>
 <body>
 <main>
-  <header class="topbar">
-    <span class="brand">sicp-intel &middot; full book</span>
-    <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()">Light mode</button>
+    <header class="topbar">
+    <span class="brand" data-i18n="brand">sicp-intel &middot; full book</span>
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" type="button" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" type="button" data-lang="fa" onclick="setLang('fa')">فا</button>
+      </div>
+      <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()">Light mode</button>
+    </div>
   </header>
-  <nav class="subnav" aria-label="Study step navigation"><a href="../index.html">&larr; Back to Hub</a><span class="muted">Step 5 of 5</span></nav>
+  <nav class="subnav" aria-label="Study step navigation"><a href="../index.html" data-i18n="back_hub">&larr; Back to Hub</a><span class="muted" data-i18n="step_lbl">Step 5 of 5</span></nav>
   
-  <h1>Atomic Recall Cards (76)</h1>
-  <p class="muted">Searchable, category-filterable atomic memories distilled from all 5 chapters of SICP with exact source block URIs.</p>
+  <h1 data-i18n="h1">Atomic Recall Cards (76)</h1>
+  <p class="muted" data-i18n="subtitle">Searchable, category-filterable atomic memories distilled from all 5 chapters of SICP with exact source block URIs.</p>
 
   <div class="card">
-    <input type="search" id="mem-search" placeholder="Search memories (e.g. closure, thunk, GC, tail-recursive, environment, amb)..." oninput="renderMems()" />
+    <input type="search" id="mem-search" data-i18n-ph="search_ph" placeholder="Search memories (e.g. closure, thunk, GC, tail-recursive, environment, amb)..." oninput="renderMems()" />
     <div id="mem-cats"><button class="btn active" type="button" onclick="setCat('ALL', this)">All (76)</button><button class="btn" type="button" onclick="setCat('Algorithms &amp; Math', this)">Algorithms &amp; Math (8)</button><button class="btn" type="button" onclick="setCat('Data Abstraction', this)">Data Abstraction (10)</button><button class="btn" type="button" onclick="setCat('Evaluation &amp; Scope', this)">Evaluation &amp; Scope (8)</button><button class="btn" type="button" onclick="setCat('Foundations', this)">Foundations (7)</button><button class="btn" type="button" onclick="setCat('Higher-Order Abstraction', this)">Higher-Order Abstraction (4)</button><button class="btn" type="button" onclick="setCat('Metalinguistic Abstraction', this)">Metalinguistic Abstraction (6)</button><button class="btn" type="button" onclick="setCat('Pitfalls &amp; Anti-Patterns', this)">Pitfalls &amp; Anti-Patterns (8)</button><button class="btn" type="button" onclick="setCat('Processes &amp; Complexity', this)">Processes &amp; Complexity (9)</button><button class="btn" type="button" onclick="setCat('Register Machines', this)">Register Machines (8)</button><button class="btn" type="button" onclick="setCat('State &amp; Environment', this)">State &amp; Environment (8)</button></div>
   </div>
 
@@ -290,50 +365,156 @@
       btn.classList.add('active');
       renderMems();
     }
+    var CAT_FA = {
+      'ALL': 'همه',
+      'Algorithms & Math': 'الگوریتم و ریاضی',
+      'Data Abstraction': 'انتزاع داده',
+      'Evaluation & Scope': 'ارزیابی و حوزه',
+      'Foundations': 'مبانی',
+      'Higher-Order Abstraction': 'انتزاع مرتبه بالا',
+      'Metalinguistic Abstraction': 'انتزاع فرازبانی',
+      'Pitfalls & Anti-Patterns': 'تله‌ها و ضدالگوها',
+      'Processes & Complexity': 'فرایندها و پیچیدگی',
+      'Register Machines': 'ماشین‌های ثبات',
+      'State & Environment': 'وضعیت و محیط'
+    };
+    function syncCatButtons() {
+      var isFa = (window.getLang && window.getLang() === 'fa');
+      document.querySelectorAll('#mem-cats .btn').forEach(function(b) {
+        var m = (b.getAttribute('onclick') || '').match(/setCat\('([^']+)'/);
+        if (!m) return;
+        var raw = m[1].replace(/&amp;/g, '&');
+        var cntMatch = b.textContent.match(/\((\d+)\)/);
+        var cnt = cntMatch ? (' (' + cntMatch[1] + ')') : '';
+        if (isFa) {
+          b.textContent = (CAT_FA[raw] || raw) + cnt;
+        } else {
+          b.textContent = (raw === 'ALL' ? 'All' : raw) + cnt;
+        }
+      });
+    }
     function renderMems() {
+      var isFa = (window.getLang && window.getLang() === 'fa');
+      syncCatButtons();
       var q = (document.getElementById('mem-search').value || '').toLowerCase().trim();
       var list = MEMS.filter(function(m) {
         if (activeCat !== 'ALL' && m.category !== activeCat) return false;
         if (!q) return true;
         return (m.title + ' ' + m.body + ' ' + m.category + ' ' + m.source_uri).toLowerCase().indexOf(q) !== -1;
       });
-      document.getElementById('mem-count').textContent = 'Showing ' + list.length + ' of ' + MEMS.length + ' memories';
+      document.getElementById('mem-count').textContent = isFa
+        ? ('نمایش ' + list.length + ' از ' + MEMS.length + ' کارت حافظه')
+        : ('Showing ' + list.length + ' of ' + MEMS.length + ' memories');
       document.getElementById('mem-list').innerHTML = list.map(function(m) {
+        var catLbl = isFa ? (CAT_FA[m.category] || m.category) : m.category;
         return '<div class="card" style="padding:13px 15px;margin-bottom:10px;">' +
-          '<div><span class="pill accent">' + esc(m.category) + '</span><span class="pill">' + esc(m.id) + '</span></div>' +
-          '<h3 style="margin-top:4px;">' + esc(m.title) + '</h3>' +
-          '<p style="font-size:0.9rem;margin-bottom:6px;">' + esc(m.body) + '</p>' +
-          '<div class="muted" style="font-size:0.78rem;">Source: <code>' + esc(m.source_uri) + '</code></div>' +
+          '<div><span class="pill accent">' + esc(catLbl) + '</span><span class="pill" dir="ltr">' + esc(m.id) + '</span></div>' +
+          '<h3 style="margin-top:4px;" dir="ltr" class="ltr-keep">' + esc(m.title) + '</h3>' +
+          '<p style="font-size:0.9rem;margin-bottom:6px;" dir="ltr" class="ltr-keep">' + esc(m.body) + '</p>' +
+          '<div class="muted" style="font-size:0.78rem;">' + (isFa ? 'منبع: ' : 'Source: ') + '<code dir="ltr">' + esc(m.source_uri) + '</code></div>' +
         '</div>';
       }).join('');
     }
     renderMems();
   </script>
 
-  <footer>
-    Built from read-only inspection of <code>data/sicp_book.db</code> in
-    <a href="https://github.com/F1uxionF1uent/sicp-book-vault">F1uxionF1uent/sicp-book-vault</a>.
-    English-first full corpus &middot; Zero heuristic extraction &middot; 164/164 verbatim quotes verified.
-  </footer>
+  <footer data-i18n-html="footer_html">Built from read-only inspection of <code>data/sicp_book.db</code> in <a href="https://github.com/F1uxionF1uent/sicp-book-vault">F1uxionF1uent/sicp-book-vault</a>. Bilingual EN / فا interface &middot; Verbatim English quotes untouched &middot; 164/164 verified.</footer>
 </main>
 
+
+
+<script>window.PAGE_I18N = {"en": {"brand": "sicp-intel · full book", "back_hub": "← Back to Hub", "footer_html": "Built from read-only inspection of <code>data/sicp_book.db</code> in <a href=\"https://github.com/F1uxionF1uent/sicp-book-vault\">F1uxionF1uent/sicp-book-vault</a>. Bilingual EN / فا interface &middot; Verbatim English quotes untouched &middot; 164/164 verified.", "_title": "Atomic Recall Cards — sicp-intel", "step_lbl": "Step 5 of 5", "h1": "Atomic Recall Cards (76)", "subtitle": "Searchable, category-filterable atomic memories distilled from all 5 chapters of SICP with exact source block URIs.", "search_ph": "Search memories (e.g. closure, thunk, GC, tail-recursive, environment, amb)..."}, "fa": {"brand": "sicp-intel · کتاب کامل", "back_hub": "→ بازگشت به صفحه اصلی", "footer_html": "ساخته‌شده از بررسی فقط‌خواندنی <code>data/sicp_book.db</code> در <a href=\"https://github.com/F1uxionF1uent/sicp-book-vault\">F1uxionF1uent/sicp-book-vault</a>. رابط دوزبانه EN / فا &middot; نقل‌قول‌های اصلی انگلیسی بدون تغییر &middot; ۱۶۴/۱۶۴ راستی‌آزمایی‌شده.", "_title": "کارت‌های حافظه اتمی — sicp-intel", "step_lbl": "مرحله ۵ از ۵", "h1": "کارت‌های حافظه اتمی (۷۶ مورد)", "subtitle": "حافظه‌های اتمی قابل جستجو و فیلتر بر اساس دسته‌بندی، استخراج‌شده از تمام ۵ فصل SICP با URI دقیق بلوک منبع.", "search_ph": "جستجو در حافظه‌ها (مثلاً closure, thunk, GC, tail-recursive, environment, amb)..."}};</script>
+
 <script>
-  (function() {
-    if (localStorage.getItem('sicp_intel_theme') === 'light') {
-      document.body.classList.add('light');
+(function() {
+  var LANG_KEY = 'sicp_intel_lang';
+  var THEME_KEY = 'sicp_intel_theme';
+  var listeners = [];
+
+  window.getLang = function() {
+    var saved = localStorage.getItem(LANG_KEY);
+    return (saved === 'fa' || saved === 'en') ? saved : 'en';
+  };
+
+  window.onLangChange = function(fn) {
+    if (typeof fn === 'function') listeners.push(fn);
+  };
+
+  function updateThemeLabel() {
+    var b = document.getElementById('theme-toggle');
+    if (!b) return;
+    var isLight = document.body.classList.contains('light');
+    var lang = window.getLang();
+    if (lang === 'fa') {
+      b.textContent = isLight ? 'حالت تیره' : 'حالت روشن';
+    } else {
+      b.textContent = isLight ? 'Dark mode' : 'Light mode';
     }
-    window.toggleTheme = function() {
-      document.body.classList.toggle('light');
-      localStorage.setItem('sicp_intel_theme', document.body.classList.contains('light') ? 'light' : 'dark');
-      var b = document.getElementById('theme-toggle');
-      if (b) b.textContent = document.body.classList.contains('light') ? 'Dark mode' : 'Light mode';
-    };
-    window.addEventListener('DOMContentLoaded', function() {
-      var b = document.getElementById('theme-toggle');
-      if (b) b.textContent = document.body.classList.contains('light') ? 'Dark mode' : 'Light mode';
+  }
+
+  function applyStaticI18n(lang) {
+    var dict = (window.PAGE_I18N && window.PAGE_I18N[lang]) || {};
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+
+    if (dict._title) document.title = dict._title;
+
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
     });
-  })();
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n-html');
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n-ph');
+      if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n-aria');
+      if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+
+    updateThemeLabel();
+  }
+
+  window.setLang = function(lang) {
+    if (lang !== 'fa' && lang !== 'en') lang = 'en';
+    localStorage.setItem(LANG_KEY, lang);
+    applyStaticI18n(lang);
+    listeners.forEach(function(fn) {
+      try { fn(lang); } catch (e) {}
+    });
+  };
+
+  if (localStorage.getItem(THEME_KEY) === 'light') {
+    document.body.classList.add('light');
+  }
+  window.toggleTheme = function() {
+    document.body.classList.toggle('light');
+    localStorage.setItem(THEME_KEY, document.body.classList.contains('light') ? 'light' : 'dark');
+    updateThemeLabel();
+  };
+
+  // Apply direction immediately to minimize flash
+  var initLang = window.getLang();
+  document.documentElement.setAttribute('lang', initLang);
+  document.documentElement.setAttribute('dir', initLang === 'fa' ? 'rtl' : 'ltr');
+
+  window.addEventListener('DOMContentLoaded', function() {
+    applyStaticI18n(window.getLang());
+    listeners.forEach(function(fn) {
+      try { fn(window.getLang()); } catch (e) {}
+    });
+  });
+})();
 </script>
 
+<script>window.addEventListener('DOMContentLoaded', function(){ if (window.onLangChange) window.onLangChange(renderMems); renderMems(); });</script>
 </body>
 </html>
