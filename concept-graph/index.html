@@ -5053,46 +5053,41 @@ var FA_OVERLAY = {"insight:sorcerer-spirit-metaphor": {"title_fa": "برنامه
   var pos = {};
   var lanes = [];
   var maxLaneH = 680;
+  var WORLD_H = 980;
 
-  function secSortKey(s) {
-    var nums = String(s || '').match(/\d+/g);
-    if (!nums) return [0, 0, 0];
-    return [parseInt(nums[0] || 0, 10), parseInt(nums[1] || 0, 10), parseInt(nums[2] || 0, 10)];
-  }
-  function cmpSec(a, b) {
-    var ka = secSortKey(a.section_id), kb = secSortKey(b.section_id);
-    for (var i = 0; i < 3; i++) {
-      if (ka[i] !== kb[i]) return ka[i] - kb[i];
-    }
-    return (b.fan_in || 0) - (a.fan_in || 0);
-  }
+  function computeLayout() {
+    var fa = isFaMode();
+    var ordered = fa ? CH_ORDER.slice().reverse() : CH_ORDER.slice();
+    pos = {};
+    lanes = [];
+    maxLaneH = 680;
+    ordered.forEach(function(ch, cIdx) {
+      var chNodes = nodes.filter(function(n) { return n.chapter === ch; }).sort(cmpSec);
+      var cols = chNodes.length > 36 ? 3 : 2;
+      var rows = Math.ceil(chNodes.length / cols);
+      var rowStep = rows > 16 ? 44 : (rows > 11 ? 56 : 64);
+      var laneH = Math.max(540, rows * rowStep + 90);
+      if (laneH > maxLaneH) maxLaneH = laneH;
+      var x0 = PAD_X + cIdx * (LANE_W + LANE_GAP);
+      lanes.push({ ch: ch, x: x0, y: PAD_TOP, w: LANE_W, h: laneH, count: chNodes.length });
 
-  CH_ORDER.forEach(function(ch, cIdx) {
-    var chNodes = nodes.filter(function(n) { return n.chapter === ch; }).sort(cmpSec);
-    var cols = chNodes.length > 36 ? 3 : 2;
-    var rows = Math.ceil(chNodes.length / cols);
-    var rowStep = rows > 16 ? 44 : (rows > 11 ? 56 : 64);
-    var laneH = Math.max(540, rows * rowStep + 90);
-    if (laneH > maxLaneH) maxLaneH = laneH;
-    var x0 = PAD_X + cIdx * (LANE_W + LANE_GAP);
-    lanes.push({ ch: ch, x: x0, y: PAD_TOP, w: LANE_W, h: laneH, count: chNodes.length });
-
-    var innerPadX = 48;
-    var colStep = cols === 1 ? 0 : (LANE_W - innerPadX * 2) / (cols - 1);
-    chNodes.forEach(function(n, idx) {
-      var r = Math.floor(idx / cols);
-      var c = idx % cols;
-      // Slight deterministic stagger reduces collinear edge overlap
-      var staggerX = (r % 2 === 1 && cols > 1) ? 10 : -6;
-      var staggerY = (c % 2 === 1) ? 12 : -4;
-      var nx = x0 + innerPadX + c * colStep + staggerX;
-      var ny = PAD_TOP + 54 + r * rowStep + staggerY;
-      var rad = 6 + Math.min(n.fan_in || 0, 6) * 1.45;
-      pos[n.id] = { x: nx, y: ny, r: rad };
+      var innerPadX = 48;
+      var colStep = cols === 1 ? 0 : (LANE_W - innerPadX * 2) / (cols - 1);
+      chNodes.forEach(function(n, idx) {
+        var r = Math.floor(idx / cols);
+        var c = idx % cols;
+        var staggerX = (r % 2 === 1 && cols > 1) ? 10 : -6;
+        var staggerY = (c % 2 === 1) ? 12 : -4;
+        var nx = x0 + innerPadX + c * colStep + staggerX;
+        var ny = PAD_TOP + 54 + r * rowStep + staggerY;
+        var rad = 6 + Math.min(n.fan_in || 0, 6) * 1.45;
+        pos[n.id] = { x: nx, y: ny, r: rad };
+      });
     });
-  });
-  var WORLD_H = PAD_TOP + maxLaneH + PAD_BOT;
-  lanes.forEach(function(l) { l.h = maxLaneH; });
+    WORLD_H = PAD_TOP + maxLaneH + PAD_BOT;
+    lanes.forEach(function(l) { l.h = maxLaneH; });
+  }
+  computeLayout();
 
   // State
   var activeCh = 'ALL';
@@ -5605,8 +5600,10 @@ var FA_OVERLAY = {"insight:sorcerer-spirit-metaphor": {"title_fa": "برنامه
   window.addEventListener('DOMContentLoaded', function() {
     if (window.onLangChange) {
       window.onLangChange(function() {
+        computeLayout();
         if (selectedId) selectNode(selectedId, false);
         else clearSelection();
+        setTimeout(fitVisibleNodes, 20);
       });
     }
     renderAll();
