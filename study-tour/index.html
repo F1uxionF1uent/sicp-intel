@@ -257,27 +257,102 @@
     background: var(--surface);
   }
   summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--accent); }
+
+  /* === Bilingual EN/FA + RTL Support === */
+  html[lang="fa"] body {
+    font-family: "Vazirmatn", "IRANSansX", "Dana", "Segoe UI", Tahoma, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.8;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.2;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .lang-btn.active {
+    background: var(--accent);
+    color: #0b1120;
+  }
+  body.light .lang-btn.active {
+    color: #ffffff;
+  }
+  /* Strictly preserve LTR for code, URIs, formulas, identifiers, and exact verbatim English quotes */
+  code, pre, .uri-ltr, .ltr-keep {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+  }
+  pre {
+    direction: ltr;
+    text-align: left;
+  }
+  .quote {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+    border-left: 3px solid var(--accent);
+    border-right: none;
+    border-radius: 0 6px 6px 0;
+  }
+  html[dir="rtl"] .pill {
+    margin-right: 0;
+    margin-left: 4px;
+  }
+  html[dir="rtl"] .btn {
+    margin: 0 0 6px 6px;
+  }
+  html[dir="rtl"] .metrics-row .metric {
+    text-align: right;
+  }
+
 </style>
 </head>
 <body>
 <main>
-  <header class="topbar">
-    <span class="brand">sicp-intel &middot; full book</span>
-    <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()">Light mode</button>
+    <header class="topbar">
+    <span class="brand" data-i18n="brand">sicp-intel &middot; full book</span>
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" type="button" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" type="button" data-lang="fa" onclick="setLang('fa')">فا</button>
+      </div>
+      <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()">Light mode</button>
+    </div>
   </header>
-  <nav class="subnav" aria-label="Study step navigation"><a href="../index.html">&larr; Back to Hub</a><span class="muted">Step 2 of 5</span><a href="../concept-graph/index.html">Concept Graph &rarr;</a></nav>
+  <nav class="subnav" aria-label="Study step navigation"><a href="../index.html" data-i18n="back_hub">&larr; Back to Hub</a><span class="muted" data-i18n="step_lbl">Step 2 of 5</span><a href="../concept-graph/index.html" data-i18n="next_lbl">Concept Graph &rarr;</a></nav>
   
-  <h1>4-Lens Guided Study Tour (Full Book)</h1>
-  <p class="muted">All <strong>129 / 129 body sections</strong> across Chapters 1–5 equipped with 4 pedagogical lenses: <strong>Read</strong>, <strong>Guided</strong> (cognitive gate + steps), <strong>Practice</strong> (micro-problem, book exercises, transfer), and <strong>Review</strong> (active-recall card).</p>
+  <h1 data-i18n="h1">4-Lens Guided Study Tour (Full Book)</h1>
+  <p class="muted" data-i18n-html="subtitle">All <strong>129 / 129 body sections</strong> across Chapters 1–5 equipped with 4 pedagogical lenses: <strong>Read</strong>, <strong>Guided</strong> (cognitive gate + steps), <strong>Practice</strong> (micro-problem, book exercises, transfer), and <strong>Review</strong> (active-recall card).</p>
 
   <div class="card">
-    <div style="margin-bottom:8px;"><strong>Filter chapter:</strong></div>
-    <button class="btn active" type="button" onclick="filterTour('ALL', this)">All (129)</button>
-    <button class="btn" type="button" onclick="filterTour('ch1', this)">Ch 1 (22)</button>
-    <button class="btn" type="button" onclick="filterTour('ch2', this)">Ch 2 (24)</button>
-    <button class="btn" type="button" onclick="filterTour('ch3', this)">Ch 3 (25)</button>
-    <button class="btn" type="button" onclick="filterTour('ch4', this)">Ch 4 (30)</button>
-    <button class="btn" type="button" onclick="filterTour('ch5', this)">Ch 5 (28)</button>
+    <div style="margin-bottom:8px;"><strong data-i18n="filter_ch">Filter chapter:</strong></div>
+    <button class="btn active" type="button" onclick="filterTour('ALL', this)" data-i18n="ch_all">All (129)</button>
+    <button class="btn" type="button" onclick="filterTour('ch1', this)" data-i18n="ch1">Ch 1 (22)</button>
+    <button class="btn" type="button" onclick="filterTour('ch2', this)" data-i18n="ch2">Ch 2 (24)</button>
+    <button class="btn" type="button" onclick="filterTour('ch3', this)" data-i18n="ch3">Ch 3 (25)</button>
+    <button class="btn" type="button" onclick="filterTour('ch4', this)" data-i18n="ch4">Ch 4 (30)</button>
+    <button class="btn" type="button" onclick="filterTour('ch5', this)" data-i18n="ch5">Ch 5 (28)</button>
   </div>
 
   <div class="muted" id="tour-count" style="margin-bottom:10px;"></div>
@@ -299,70 +374,152 @@
       renderTour();
     }
     function renderTour() {
+      var isFa = (window.getLang && window.getLang() === 'fa');
+      var items = activeCh === 'ALL' ? TOUR : TOUR.filter(function(x) { return x.chapter === activeCh; });
+      var chLabel = activeCh === 'ALL' ? (isFa ? 'همه فصل‌ها' : 'all chapters') : (isFa ? activeCh.replace('ch', 'فصل ') : activeCh.toUpperCase());
+      document.getElementById('tour-count').textContent = isFa
+        ? ('نمایش ' + items.length + ' بخش از ' + chLabel)
+        : ('Showing ' + items.length + ' sections (' + chLabel + ')');
       var wrap = document.getElementById('tour-list');
-      var items = TOUR_DATA.filter(function(s) { return currentCh === 'ALL' || s.chapter === currentCh; });
-      document.getElementById('tour-count').textContent = 'Showing ' + items.length + ' of ' + TOUR_DATA.length + ' sections';
       wrap.innerHTML = items.map(function(s) {
         var p = s.pedagogy || {};
-        var badge = s.status === 'committed' ? '<span class="pill green">DB committed</span>' : '<span class="pill accent">LLM distilled</span>';
+        var badge = s.status === 'committed'
+          ? '<span class="pill green">' + (isFa ? 'ثبت‌شده در DB' : 'DB committed') + '</span>'
+          : '<span class="pill accent">' + (isFa ? 'تقطیر LLM' : 'LLM distilled') + '</span>';
         var readHtml = (s.key_nodes || []).map(function(n) {
-          return '<div style="margin-bottom:10px;"><strong>' + fmt(n.title) + '</strong> <span class="pill">' + esc(n.type) + '</span>' +
-                 '<div style="font-size:0.9rem;">' + fmt(n.summary) + '</div>' +
-                 '<div class="quote">&ldquo;' + esc(n.verbatim_quote) + '&rdquo;</div>' +
-                 '<div class="muted" style="font-size:0.78rem;"><code>' + esc(n.anchor_uri) + '</code></div></div>';
+          return '<div style="margin-bottom:10px;" dir="ltr"><strong class="ltr-keep">' + fmt(n.title) + '</strong> <span class="pill">' + esc(n.type) + '</span>' +
+                 '<div style="font-size:0.9rem;" class="ltr-keep">' + fmt(n.summary) + '</div>' +
+                 '<div class="quote" dir="ltr">&ldquo;' + esc(n.verbatim_quote) + '&rdquo;</div>' +
+                 '<div class="muted" style="font-size:0.78rem;"><code dir="ltr">' + esc(n.anchor_uri) + '</code></div></div>';
         }).join('');
         var stepsHtml = (p.guided_steps || []).map(function(st) {
-          return '<div style="margin-top:8px;"><strong>Step ' + esc(st.step_index) + ':</strong> ' + fmt(st.prompt) +
-                 '<div class="muted" style="font-size:0.86rem;">Check: ' + fmt(st.check_question) + '</div>' +
-                 '<details><summary>Reveal expected answer</summary><div style="font-size:0.88rem;margin-top:4px;">' + fmt(st.expected_answer) + '</div></details></div>';
+          return '<div style="margin-top:8px;"><strong>' + (isFa ? 'گام ' : 'Step ') + esc(st.step_index) + ':</strong> <span dir="ltr" class="ltr-keep">' + fmt(st.prompt) + '</span>' +
+                 '<div class="muted" style="font-size:0.86rem;">' + (isFa ? 'پرسش بررسی: ' : 'Check: ') + '<span dir="ltr" class="ltr-keep">' + fmt(st.check_question) + '</span></div>' +
+                 '<details><summary>' + (isFa ? 'نمایش پاسخ مورد انتظار' : 'Reveal expected answer') + '</summary><div style="font-size:0.88rem;margin-top:4px;" dir="ltr" class="ltr-keep">' + fmt(st.expected_answer) + '</div></details></div>';
         }).join('');
         var pl = p.practice_ladder || {};
-        var uris = (pl.book_exercise_uris || []).map(function(u) { return '<code>' + esc(u) + '</code>'; }).join(' ');
+        var uris = (pl.book_exercise_uris || []).map(function(u) { return '<code dir="ltr">' + esc(u) + '</code>'; }).join(' ');
         var rev = p.review_card || {};
+        var timeLbl = isFa
+          ? (s.est_read_min + ' دقیقه مطالعه · ' + s.est_practice_min + ' دقیقه تمرین')
+          : (s.est_read_min + 'm read · ' + s.est_practice_min + 'm practice');
         return '<div class="card">' +
-          '<div>' + badge + '<span class="pill">' + esc(s.cluster) + '</span><span class="pill">' + s.est_read_min + 'm read &middot; ' + s.est_practice_min + 'm practice</span></div>' +
-          '<h3 style="margin-top:6px;">' + esc(s.title) + '</h3>' +
-          '<details><summary>1. Read Lens (' + s.node_count + ' verified nodes)</summary><div style="margin-top:8px;">' + readHtml + '</div></details>' +
-          '<details><summary>2. Guided Lens (Cognitive Gate + Steps)</summary><div style="margin-top:8px;">' +
-            '<div><strong>Gate question:</strong> ' + fmt(p.cognitive_gate_question) + '</div>' +
-            (p.cognitive_gate_hint ? '<div class="muted" style="font-size:0.84rem;">Hint: ' + fmt(p.cognitive_gate_hint) + '</div>' : '') +
+          '<div>' + badge + '<span class="pill">' + esc(s.cluster) + '</span><span class="pill">' + timeLbl + '</span></div>' +
+          '<h3 style="margin-top:6px;" dir="ltr" class="ltr-keep">' + esc(s.title) + '</h3>' +
+          '<details><summary>' + (isFa ? ('۱. لنز مطالعه (' + s.node_count + ' گره راستی‌آزمایی‌شده)') : ('1. Read Lens (' + s.node_count + ' verified nodes)')) + '</summary><div style="margin-top:8px;">' + readHtml + '</div></details>' +
+          '<details><summary>' + (isFa ? '۲. لنز هدایت‌شده (گیت شناختی + گام‌ها)' : '2. Guided Lens (Cognitive Gate + Steps)') + '</summary><div style="margin-top:8px;">' +
+            '<div><strong>' + (isFa ? 'پرسش گیت: ' : 'Gate question: ') + '</strong><span dir="ltr" class="ltr-keep">' + fmt(p.cognitive_gate_question) + '</span></div>' +
+            (p.cognitive_gate_hint ? '<div class="muted" style="font-size:0.84rem;">' + (isFa ? 'راهنما: ' : 'Hint: ') + '<span dir="ltr" class="ltr-keep">' + fmt(p.cognitive_gate_hint) + '</span></div>' : '') +
             stepsHtml + '</div></details>' +
-          '<details><summary>3. Practice Lens (Ladder &amp; Exercises)</summary><div style="margin-top:8px;">' +
-            '<div><strong>Micro-problem:</strong> ' + fmt(pl.micro_problem) + '</div>' +
-            (uris ? '<div style="margin-top:4px;"><strong>Book exercises:</strong> ' + uris + '</div>' : '') +
-            '<div style="margin-top:4px;"><strong>Transfer:</strong> ' + fmt(pl.transfer_problem) + '</div></div></details>' +
-          '<details><summary>4. Review Lens (Active-Recall Flashcard)</summary><div style="margin-top:8px;">' +
-            '<div><strong>Q:</strong> ' + fmt(rev.q) + '</div>' +
-            '<div style="margin-top:4px;color:var(--green);"><strong>A:</strong> ' + fmt(rev.a) + '</div></div></details>' +
+          '<details><summary>' + (isFa ? '۳. لنز تمرین (نردبان و تمرین‌ها)' : '3. Practice Lens (Ladder &amp; Exercises)') + '</summary><div style="margin-top:8px;">' +
+            '<div><strong>' + (isFa ? 'مسئله کوتاه: ' : 'Micro-problem: ') + '</strong><span dir="ltr" class="ltr-keep">' + fmt(pl.micro_problem) + '</span></div>' +
+            (uris ? '<div style="margin-top:4px;"><strong>' + (isFa ? 'تمرین‌های کتاب: ' : 'Book exercises: ') + '</strong>' + uris + '</div>' : '') +
+            '<div style="margin-top:4px;"><strong>' + (isFa ? 'مسئله انتقال: ' : 'Transfer: ') + '</strong><span dir="ltr" class="ltr-keep">' + fmt(pl.transfer_problem) + '</span></div></div></details>' +
+          '<details><summary>' + (isFa ? '۴. لنز مرور (کارت یادآوری فعال)' : '4. Review Lens (Active-Recall Flashcard)') + '</summary><div style="margin-top:8px;">' +
+            '<div><strong>' + (isFa ? 'سؤال: ' : 'Q: ') + '</strong><span dir="ltr" class="ltr-keep">' + fmt(rev.q) + '</span></div>' +
+            '<div style="margin-top:4px;color:var(--green);"><strong>' + (isFa ? 'پاسخ: ' : 'A: ') + '</strong><span dir="ltr" class="ltr-keep">' + fmt(rev.a) + '</span></div></div></details>' +
         '</div>';
       }).join('');
     }
+    window.addEventListener('DOMContentLoaded', function(){ if (window.onLangChange) window.onLangChange(renderTour); renderTour(); });
     renderTour();
   </script>
 
-  <footer>
-    Built from read-only inspection of <code>data/sicp_book.db</code> in
-    <a href="https://github.com/F1uxionF1uent/sicp-book-vault">F1uxionF1uent/sicp-book-vault</a>.
-    English-first full corpus &middot; Zero heuristic extraction &middot; 164/164 verbatim quotes verified.
-  </footer>
+  <footer data-i18n-html="footer_html">Built from read-only inspection of <code>data/sicp_book.db</code> in <a href="https://github.com/F1uxionF1uent/sicp-book-vault">F1uxionF1uent/sicp-book-vault</a>. Bilingual EN / فا interface &middot; Verbatim English quotes untouched &middot; 164/164 verified.</footer>
 </main>
 
+
+
+<script>window.PAGE_I18N = {"en": {"brand": "sicp-intel · full book", "back_hub": "← Back to Hub", "footer_html": "Built from read-only inspection of <code>data/sicp_book.db</code> in <a href=\"https://github.com/F1uxionF1uent/sicp-book-vault\">F1uxionF1uent/sicp-book-vault</a>. Bilingual EN / فا interface &middot; Verbatim English quotes untouched &middot; 164/164 verified.", "_title": "4-Lens Study Tour — sicp-intel", "step_lbl": "Step 2 of 5", "next_lbl": "Concept Graph →", "h1": "4-Lens Guided Study Tour (Full Book)", "subtitle": "All <strong>129 / 129 body sections</strong> across Chapters 1–5 equipped with 4 pedagogical lenses: <strong>Read</strong>, <strong>Guided</strong> (cognitive gate + steps), <strong>Practice</strong> (micro-problem, book exercises, transfer), and <strong>Review</strong> (active-recall card).", "filter_ch": "Filter chapter:", "ch_all": "All (129)", "ch1": "Ch 1 (22)", "ch2": "Ch 2 (24)", "ch3": "Ch 3 (25)", "ch4": "Ch 4 (30)", "ch5": "Ch 5 (28)"}, "fa": {"brand": "sicp-intel · کتاب کامل", "back_hub": "→ بازگشت به صفحه اصلی", "footer_html": "ساخته‌شده از بررسی فقط‌خواندنی <code>data/sicp_book.db</code> در <a href=\"https://github.com/F1uxionF1uent/sicp-book-vault\">F1uxionF1uent/sicp-book-vault</a>. رابط دوزبانه EN / فا &middot; نقل‌قول‌های اصلی انگلیسی بدون تغییر &middot; ۱۶۴/۱۶۴ راستی‌آزمایی‌شده.", "_title": "تور مطالعاتی ۴ لنزی — sicp-intel", "step_lbl": "مرحله ۲ از ۵", "next_lbl": "گراف مفاهیم ←", "h1": "تور مطالعاتی ۴ لنزی (کل کتاب)", "subtitle": "تمام <strong>۱۲۹ / ۱۲۹ بخش اصلی</strong> در فصل‌های ۱ تا ۵ با ۴ لنز آموزشی: <strong>مطالعه</strong>، <strong>هدایت‌شده</strong> (گیت شناختی و گام‌ها)، <strong>تمرین</strong> (مسئله کوتاه، تمرین‌های کتاب، انتقال) و <strong>مرور</strong> (کارت یادآوری فعال).", "filter_ch": "فیلتر فصل:", "ch_all": "همه (۱۲۹)", "ch1": "فصل ۱ (۲۲)", "ch2": "فصل ۲ (۲۴)", "ch3": "فصل ۳ (۲۵)", "ch4": "فصل ۴ (۳۰)", "ch5": "فصل ۵ (۲۸)"}};</script>
+
 <script>
-  (function() {
-    if (localStorage.getItem('sicp_intel_theme') === 'light') {
-      document.body.classList.add('light');
+(function() {
+  var LANG_KEY = 'sicp_intel_lang';
+  var THEME_KEY = 'sicp_intel_theme';
+  var listeners = [];
+
+  window.getLang = function() {
+    var saved = localStorage.getItem(LANG_KEY);
+    return (saved === 'fa' || saved === 'en') ? saved : 'en';
+  };
+
+  window.onLangChange = function(fn) {
+    if (typeof fn === 'function') listeners.push(fn);
+  };
+
+  function updateThemeLabel() {
+    var b = document.getElementById('theme-toggle');
+    if (!b) return;
+    var isLight = document.body.classList.contains('light');
+    var lang = window.getLang();
+    if (lang === 'fa') {
+      b.textContent = isLight ? 'حالت تیره' : 'حالت روشن';
+    } else {
+      b.textContent = isLight ? 'Dark mode' : 'Light mode';
     }
-    window.toggleTheme = function() {
-      document.body.classList.toggle('light');
-      localStorage.setItem('sicp_intel_theme', document.body.classList.contains('light') ? 'light' : 'dark');
-      var b = document.getElementById('theme-toggle');
-      if (b) b.textContent = document.body.classList.contains('light') ? 'Dark mode' : 'Light mode';
-    };
-    window.addEventListener('DOMContentLoaded', function() {
-      var b = document.getElementById('theme-toggle');
-      if (b) b.textContent = document.body.classList.contains('light') ? 'Dark mode' : 'Light mode';
+  }
+
+  function applyStaticI18n(lang) {
+    var dict = (window.PAGE_I18N && window.PAGE_I18N[lang]) || {};
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+
+    if (dict._title) document.title = dict._title;
+
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
     });
-  })();
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n-html');
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n-ph');
+      if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n-aria');
+      if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+
+    updateThemeLabel();
+  }
+
+  window.setLang = function(lang) {
+    if (lang !== 'fa' && lang !== 'en') lang = 'en';
+    localStorage.setItem(LANG_KEY, lang);
+    applyStaticI18n(lang);
+    listeners.forEach(function(fn) {
+      try { fn(lang); } catch (e) {}
+    });
+  };
+
+  if (localStorage.getItem(THEME_KEY) === 'light') {
+    document.body.classList.add('light');
+  }
+  window.toggleTheme = function() {
+    document.body.classList.toggle('light');
+    localStorage.setItem(THEME_KEY, document.body.classList.contains('light') ? 'light' : 'dark');
+    updateThemeLabel();
+  };
+
+  // Apply direction immediately to minimize flash
+  var initLang = window.getLang();
+  document.documentElement.setAttribute('lang', initLang);
+  document.documentElement.setAttribute('dir', initLang === 'fa' ? 'rtl' : 'ltr');
+
+  window.addEventListener('DOMContentLoaded', function() {
+    applyStaticI18n(window.getLang());
+    listeners.forEach(function(fn) {
+      try { fn(window.getLang()); } catch (e) {}
+    });
+  });
+})();
 </script>
 
 </body>
