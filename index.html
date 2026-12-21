@@ -257,85 +257,155 @@
     background: var(--surface);
   }
   summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--accent); }
+
+  /* === Bilingual EN/FA + RTL Support === */
+  html[lang="fa"] body {
+    font-family: "Vazirmatn", "IRANSansX", "Dana", "Segoe UI", Tahoma, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.8;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.2;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .lang-btn.active {
+    background: var(--accent);
+    color: #0b1120;
+  }
+  body.light .lang-btn.active {
+    color: #ffffff;
+  }
+  /* Strictly preserve LTR for code, URIs, formulas, identifiers, and exact verbatim English quotes */
+  code, pre, .uri-ltr, .ltr-keep {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+  }
+  pre {
+    direction: ltr;
+    text-align: left;
+  }
+  .quote {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+    border-left: 3px solid var(--accent);
+    border-right: none;
+    border-radius: 0 6px 6px 0;
+  }
+  html[dir="rtl"] .pill {
+    margin-right: 0;
+    margin-left: 4px;
+  }
+  html[dir="rtl"] .btn {
+    margin: 0 0 6px 6px;
+  }
+  html[dir="rtl"] .metrics-row .metric {
+    text-align: right;
+  }
+
 </style>
 </head>
 <body>
 <main>
-  <header class="topbar">
-    <span class="brand">sicp-intel &middot; full book</span>
-    <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()">Light mode</button>
+    <header class="topbar">
+    <span class="brand" data-i18n="brand">sicp-intel &middot; full book</span>
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" type="button" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" type="button" data-lang="fa" onclick="setLang('fa')">فا</button>
+      </div>
+      <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()">Light mode</button>
+    </div>
   </header>
   
   
   <section>
-    <span class="pill green">100% Body Coverage</span>
-    <span class="pill accent">Chapters 1–5 Complete</span>
-    <span class="pill">English-first LTR</span>
-    <h1>Structure and Interpretation of Computer Programs</h1>
-    <p class="muted">Complete interactive, mobile-first knowledge intelligence hub for <em>SICP (2nd Ed.)</em> by Abelson, Sussman &amp; Sussman — distilled directly from <code>data/sicp_book.db</code> with 100% verbatim-verified provenance and zero heuristic extraction.</p>
+    <span class="pill green" data-i18n="pill_cov">100% Body Coverage</span>
+    <span class="pill accent" data-i18n="pill_ch">Chapters 1–5 Complete</span>
+    <span class="pill" data-i18n="pill_lang">Bilingual EN / فا</span>
+    <h1 data-i18n="h1">Structure and Interpretation of Computer Programs</h1>
+    <p class="muted" data-i18n-html="hero_desc">Complete interactive, mobile-first knowledge intelligence hub for <em>SICP (2nd Ed.)</em> by Abelson, Sussman &amp; Sussman — distilled directly from <code>data/sicp_book.db</code> with 100% verbatim-verified provenance and zero heuristic extraction.</p>
 
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">
-        <strong>Honest Corpus Coverage</strong>
-        <span class="muted">129 / 129 body sections (100.0%)</span>
+        <strong data-i18n="cov_title">Honest Corpus Coverage</strong>
+        <span class="muted" data-i18n="cov_ratio">129 / 129 body sections (100.0%)</span>
       </div>
       <div class="progress-wrap" role="progressbar" aria-valuenow="100.0" aria-valuemin="0" aria-valuemax="100">
         <div class="progress-bar"></div>
       </div>
-      <p class="muted" style="margin:6px 0 0;font-size:0.84rem;">
-        <strong>10</strong> previously committed DB sections (Ch 1.1) +
-        <strong>119</strong> LLM-distilled sections (Ch 1.2–5.5) =
-        <strong>129 / 129</strong> body sections complete.
-        Total DB rows: 139 (10 frontmatter excluded from body count).
-      </p>
+      <p class="muted" style="margin:6px 0 0;font-size:0.84rem;" data-i18n-html="cov_detail"><strong>10</strong> previously committed DB sections (Ch 1.1) + <strong>119</strong> LLM-distilled sections (Ch 1.2–5.5) = <strong>129 / 129</strong> body sections complete. Total DB rows: 139 (10 frontmatter excluded from body count).</p>
     </div>
 
     <div class="metrics-row">
-      <div class="metric"><div class="val">164</div><div class="lbl">Concept Nodes</div></div>
-      <div class="metric"><div class="val">195</div><div class="lbl">181 Extracted · 14 Inferred</div></div>
-      <div class="metric"><div class="val">28</div><div class="lbl">Cross-Chapter Edges</div></div>
-      <div class="metric"><div class="val">76</div><div class="lbl">Atomic Memories</div></div>
+      <div class="metric"><div class="val">164</div><div class="lbl" data-i18n="m_nodes">Concept Nodes</div></div>
+      <div class="metric"><div class="val">195</div><div class="lbl" data-i18n="m_edges">181 Extracted · 14 Inferred</div></div>
+      <div class="metric"><div class="val">28</div><div class="lbl" data-i18n="m_cross">Cross-Chapter Edges</div></div>
+      <div class="metric"><div class="val">76</div><div class="lbl" data-i18n="m_mems">Atomic Memories</div></div>
     </div>
   </section>
 
-  <h2>Per-Chapter Breakdown</h2>
-  <div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong>Chapter 1: Building Abstractions with Procedures</strong><span class="pill green">22 / 22 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;">57 nodes &middot; 67 edges &middot; 44 memories</div></div><div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong>Chapter 2: Building Abstractions with Data</strong><span class="pill green">24 / 24 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;">24 nodes &middot; 32 edges &middot; 10 memories</div></div><div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong>Chapter 3: Modularity, Objects, and State</strong><span class="pill green">25 / 25 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;">25 nodes &middot; 28 edges &middot; 8 memories</div></div><div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong>Chapter 4: Metalinguistic Abstraction</strong><span class="pill green">30 / 30 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;">30 nodes &middot; 35 edges &middot; 6 memories</div></div><div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong>Chapter 5: Computing with Register Machines</strong><span class="pill green">28 / 28 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;">28 nodes &middot; 33 edges &middot; 8 memories</div></div>
+  <h2 data-i18n="h_chapters">Per-Chapter Breakdown</h2>
+  <div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong data-i18n="ch1_t">Chapter 1: Building Abstractions with Procedures</strong><span class="pill green">22 / 22 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;"><span data-i18n="ch1_s">57 nodes · 67 edges · 44 memories</span></div></div><div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong data-i18n="ch2_t">Chapter 2: Building Abstractions with Data</strong><span class="pill green">24 / 24 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;"><span data-i18n="ch2_s">24 nodes · 32 edges · 10 memories</span></div></div><div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong data-i18n="ch3_t">Chapter 3: Modularity, Objects, and State</strong><span class="pill green">25 / 25 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;"><span data-i18n="ch3_s">25 nodes · 28 edges · 8 memories</span></div></div><div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong data-i18n="ch4_t">Chapter 4: Metalinguistic Abstraction</strong><span class="pill green">30 / 30 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;"><span data-i18n="ch4_s">30 nodes · 35 edges · 6 memories</span></div></div><div class="card" style="padding:10px 12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;"><strong data-i18n="ch5_t">Chapter 5: Computing with Register Machines</strong><span class="pill green">28 / 28 (100%)</span></div><div class="muted" style="font-size:0.82rem;margin-top:3px;"><span data-i18n="ch5_s">28 nodes · 33 edges · 8 memories</span></div></div>
 
-  <h2>5-Step Intelligence Journey</h2>
+  <h2 data-i18n="h_journey">5-Step Intelligence Journey</h2>
 
   <a class="journey-card" href="arch-map/index.html">
-    <div class="step">Step 1 of 5 &middot; Macro Architecture</div>
-    <div class="title">Full-Book Architecture &amp; Mental-Model Shifts</div>
-    <div class="meta">Bounded SVG diagram mapping all 5 distilled SICP chapters (129/129 sections), cross-chapter flows, and paradigm shifts.</div>
+    <div class="step" data-i18n="j1_s">Step 1 of 5 · Macro Architecture</div>
+    <div class="title" data-i18n="j1_t">Full-Book Architecture &amp; Mental-Model Shifts</div>
+    <div class="meta" data-i18n="j1_m">Bounded SVG diagram mapping all 5 distilled SICP chapters (129/129 sections), cross-chapter flows, and paradigm shifts.</div>
   </a>
 
   <a class="journey-card" href="study-tour/index.html">
-    <div class="step">Step 2 of 5 &middot; Guided Study Tour</div>
-    <div class="title">4-Lens Walkthrough of All 129 Body Sections</div>
-    <div class="meta">Filter by chapter (Ch 1–Ch 5). Every section includes Read, Guided (cognitive gate + steps), Practice (micro-problem, exercises, transfer), and Review flashcard.</div>
+    <div class="step" data-i18n="j2_s">Step 2 of 5 · Guided Study Tour</div>
+    <div class="title" data-i18n="j2_t">4-Lens Walkthrough of All 129 Body Sections</div>
+    <div class="meta" data-i18n="j2_m">Filter by chapter (Ch 1–Ch 5). Every section includes Read, Guided (cognitive gate + steps), Practice (micro-problem, exercises, transfer), and Review flashcard.</div>
   </a>
 
   <a class="journey-card" href="concept-graph/index.html">
-    <div class="step">Step 3 of 5 &middot; Concept Dependency Graph</div>
-    <div class="title">164 Nodes &amp; 195 Typed Prerequisite Edges</div>
-    <div class="meta">Filter by chapter cluster, <code>EXTRACTED</code> vs. <code>INFERRED</code>, or 28 cross-chapter bridges. Tap any node to inspect its verbatim quote.</div>
+    <div class="step" data-i18n="j3_s">Step 3 of 5 · Concept Dependency Graph</div>
+    <div class="title" data-i18n="j3_t">164 Nodes &amp; 195 Typed Prerequisite Edges</div>
+    <div class="meta" data-i18n-html="j3_m">Interactive visual SVG graph with chapter filters, <code>EXTRACTED</code> vs. <code>INFERRED</code>, 28 cross-chapter bridges, search, zoom/pan, and clickable node inspector.</div>
   </a>
 
   <a class="journey-card" href="hotspots/index.html">
-    <div class="step">Step 4 of 5 &middot; Prerequisite Hubs &amp; Pitfalls</div>
-    <div class="title">52 High Fan-In Foundations &amp; 16 Classic Traps</div>
-    <div class="meta">Ideas that unlock the most downstream concepts across all 5 chapters (<code>fan_in &ge; 2</code>), plus anti-patterns and trap exercises.</div>
+    <div class="step" data-i18n="j4_s">Step 4 of 5 · Prerequisite Hubs &amp; Pitfalls</div>
+    <div class="title" data-i18n="j4_t">52 High Fan-In Foundations &amp; 16 Classic Traps</div>
+    <div class="meta" data-i18n-html="j4_m">Ideas that unlock the most downstream concepts across all 5 chapters (<code>fan_in &ge; 2</code>), plus anti-patterns and trap exercises.</div>
   </a>
 
   <a class="journey-card" href="memories/index.html">
-    <div class="step">Step 5 of 5 &middot; Atomic Recall Cards</div>
-    <div class="title">76 Searchable &amp; Filterable SICP Memories</div>
-    <div class="meta">Instant client-side search across 10 categories covering Foundations, Processes, Data Abstraction, State, Metalinguistic Abstraction, and Register Machines.</div>
+    <div class="step" data-i18n="j5_s">Step 5 of 5 · Atomic Recall Cards</div>
+    <div class="title" data-i18n="j5_t">76 Searchable &amp; Filterable SICP Memories</div>
+    <div class="meta" data-i18n="j5_m">Instant client-side search across 10 categories covering Foundations, Processes, Data Abstraction, State, Metalinguistic Abstraction, and Register Machines.</div>
   </a>
 
-  <h2>Raw JSON Data &amp; Source Vault</h2>
+  <h2 data-i18n="h_raw">Raw JSON Data &amp; Source Vault</h2>
   <div class="card">
-    <p style="margin-bottom:8px;">All structured datasets are published verbatim alongside the views:</p>
+    <p style="margin-bottom:8px;" data-i18n="raw_desc">All structured datasets are published verbatim alongside the views:</p>
     <p style="margin-bottom:10px;">
       <a class="btn" href="arch-map/sicp.architecture.json">sicp.architecture.json</a>
       <a class="btn" href="study-tour/tour.json">tour.json</a>
@@ -343,35 +413,107 @@
       <a class="btn" href="hotspots/hotspots.json">hotspots.json</a>
       <a class="btn" href="memories/memories.json">memories.json</a>
     </p>
-    <p class="muted" style="margin-bottom:6px;">Accepted vault skills in DB: <code>trace-substitution-model</code>, <code>design-block-structured-procedure</code>, <code>audit-special-form-necessity</code>.</p>
-    <p class="muted" style="margin-bottom:0;">Run locally:</p>
+    <p class="muted" style="margin-bottom:6px;" data-i18n-html="skills_line">Accepted vault skills in DB: <code>trace-substitution-model</code>, <code>design-block-structured-procedure</code>, <code>audit-special-form-necessity</code>.</p>
+    <p class="muted" style="margin-bottom:0;" data-i18n="run_local">Run locally:</p>
     <pre><code>python3 -m http.server 8000</code></pre>
-    <p class="muted" style="margin:6px 0 0;">Upstream source vault: <a href="https://github.com/F1uxionF1uent/sicp-book-vault">F1uxionF1uent/sicp-book-vault</a> (kept clean and separate).</p>
+    <p class="muted" style="margin:6px 0 0;" data-i18n-html="upstream_line">Upstream source vault: <a href="https://github.com/F1uxionF1uent/sicp-book-vault">F1uxionF1uent/sicp-book-vault</a> (kept clean and separate).</p>
   </div>
 
-  <footer>
-    Built from read-only inspection of <code>data/sicp_book.db</code> in
-    <a href="https://github.com/F1uxionF1uent/sicp-book-vault">F1uxionF1uent/sicp-book-vault</a>.
-    English-first full corpus &middot; Zero heuristic extraction &middot; 164/164 verbatim quotes verified.
-  </footer>
+  <footer data-i18n-html="footer_html">Built from read-only inspection of <code>data/sicp_book.db</code> in <a href="https://github.com/F1uxionF1uent/sicp-book-vault">F1uxionF1uent/sicp-book-vault</a>. Bilingual EN / فا interface &middot; Verbatim English quotes untouched &middot; 164/164 verified.</footer>
 </main>
 
+
+
+<script>window.PAGE_I18N = {"en": {"brand": "sicp-intel · full book", "back_hub": "← Back to Hub", "footer_html": "Built from read-only inspection of <code>data/sicp_book.db</code> in <a href=\"https://github.com/F1uxionF1uent/sicp-book-vault\">F1uxionF1uent/sicp-book-vault</a>. Bilingual EN / فا interface &middot; Verbatim English quotes untouched &middot; 164/164 verified.", "_title": "SICP Intelligence Hub — sicp-intel", "pill_cov": "100% Body Coverage", "pill_ch": "Chapters 1–5 Complete", "pill_lang": "Bilingual EN / فا", "h1": "Structure and Interpretation of Computer Programs", "hero_desc": "Complete interactive, mobile-first knowledge intelligence hub for <em>SICP (2nd Ed.)</em> by Abelson, Sussman &amp; Sussman — distilled directly from <code>data/sicp_book.db</code> with 100% verbatim-verified provenance and zero heuristic extraction.", "cov_title": "Honest Corpus Coverage", "cov_ratio": "129 / 129 body sections (100.0%)", "cov_detail": "<strong>10</strong> previously committed DB sections (Ch 1.1) + <strong>119</strong> LLM-distilled sections (Ch 1.2–5.5) = <strong>129 / 129</strong> body sections complete. Total DB rows: 139 (10 frontmatter excluded from body count).", "m_nodes": "Concept Nodes", "m_edges": "181 Extracted · 14 Inferred", "m_cross": "Cross-Chapter Edges", "m_mems": "Atomic Memories", "h_chapters": "Per-Chapter Breakdown", "ch1_t": "Chapter 1: Building Abstractions with Procedures", "ch2_t": "Chapter 2: Building Abstractions with Data", "ch3_t": "Chapter 3: Modularity, Objects, and State", "ch4_t": "Chapter 4: Metalinguistic Abstraction", "ch5_t": "Chapter 5: Computing with Register Machines", "ch1_s": "57 nodes · 67 edges · 44 memories", "ch2_s": "24 nodes · 32 edges · 10 memories", "ch3_s": "25 nodes · 28 edges · 8 memories", "ch4_s": "30 nodes · 35 edges · 6 memories", "ch5_s": "28 nodes · 33 edges · 8 memories", "h_journey": "5-Step Intelligence Journey", "j1_s": "Step 1 of 5 · Macro Architecture", "j1_t": "Full-Book Architecture & Mental-Model Shifts", "j1_m": "Bounded SVG diagram mapping all 5 distilled SICP chapters (129/129 sections), cross-chapter flows, and paradigm shifts.", "j2_s": "Step 2 of 5 · Guided Study Tour", "j2_t": "4-Lens Walkthrough of All 129 Body Sections", "j2_m": "Filter by chapter (Ch 1–Ch 5). Every section includes Read, Guided (cognitive gate + steps), Practice (micro-problem, exercises, transfer), and Review flashcard.", "j3_s": "Step 3 of 5 · Concept Dependency Graph", "j3_t": "164 Nodes & 195 Typed Prerequisite Edges", "j3_m": "Interactive visual SVG graph with chapter filters, <code>EXTRACTED</code> vs. <code>INFERRED</code>, 28 cross-chapter bridges, search, zoom/pan, and clickable node inspector.", "j4_s": "Step 4 of 5 · Prerequisite Hubs & Pitfalls", "j4_t": "52 High Fan-In Foundations & 16 Classic Traps", "j4_m": "Ideas that unlock the most downstream concepts across all 5 chapters (<code>fan_in &ge; 2</code>), plus anti-patterns and trap exercises.", "j5_s": "Step 5 of 5 · Atomic Recall Cards", "j5_t": "76 Searchable & Filterable SICP Memories", "j5_m": "Instant client-side search across 10 categories covering Foundations, Processes, Data Abstraction, State, Metalinguistic Abstraction, and Register Machines.", "h_raw": "Raw JSON Data & Source Vault", "raw_desc": "All structured datasets are published verbatim alongside the views:", "skills_line": "Accepted vault skills in DB: <code>trace-substitution-model</code>, <code>design-block-structured-procedure</code>, <code>audit-special-form-necessity</code>.", "run_local": "Run locally:", "upstream_line": "Upstream source vault: <a href=\"https://github.com/F1uxionF1uent/sicp-book-vault\">F1uxionF1uent/sicp-book-vault</a> (kept clean and separate)."}, "fa": {"brand": "sicp-intel · کتاب کامل", "back_hub": "→ بازگشت به صفحه اصلی", "footer_html": "ساخته‌شده از بررسی فقط‌خواندنی <code>data/sicp_book.db</code> در <a href=\"https://github.com/F1uxionF1uent/sicp-book-vault\">F1uxionF1uent/sicp-book-vault</a>. رابط دوزبانه EN / فا &middot; نقل‌قول‌های اصلی انگلیسی بدون تغییر &middot; ۱۶۴/۱۶۴ راستی‌آزمایی‌شده.", "_title": "هاب هوش مصنوعی SICP — sicp-intel", "pill_cov": "پوشش ۱۰۰٪ متن اصلی", "pill_ch": "فصل‌های ۱ تا ۵ کامل", "pill_lang": "دوزبانه EN / فا", "h1": "ساختار و تفسیر برنامه‌های کامپیوتری (SICP)", "hero_desc": "هاب تعاملی و موبایل‌محور دانش برای ویرایش دوم کتاب <em>SICP</em> نوشته آبلسون، ساسمن و ساسمن — استخراج‌شده مستقیماً از <code>data/sicp_book.db</code> با راستی‌آزمایی ۱۰۰٪ نقل‌قول‌های اصلی.", "cov_title": "پوشش دقیق و شفاف کتاب", "cov_ratio": "۱۲۹ / ۱۲۹ بخش اصلی (۱۰۰٫۰٪)", "cov_detail": "<strong>۱۰</strong> بخش ثبت‌شده قبلی در دیتابیس (فصل ۱.۱) + <strong>۱۱۹</strong> بخش استخراج‌شده با LLM (فصل‌های ۱.۲ تا ۵.۵) = <strong>۱۲۹ / ۱۲۹</strong> بخش اصلی تکمیل‌شده. کل ردیف‌های دیتابیس: ۱۳۹ (۱۰ بخش مقدماتی خارج از شمارش متن اصلی).", "m_nodes": "گره‌های مفهومی", "m_edges": "۱۸۱ استخراج‌شده · ۱۴ استنباط‌شده", "m_cross": "یال‌های میان‌فصلی", "m_mems": "حافظه‌های اتمی", "h_chapters": "جزئیات به تفکیک فصل", "ch1_t": "فصل ۱: ساخت انتزاع با رویه‌ها", "ch2_t": "فصل ۲: ساخت انتزاع با داده‌ها", "ch3_t": "فصل ۳: ماژولاریتی، اشیا و وضعیت", "ch4_t": "فصل ۴: انتزاع فرازبانی", "ch5_t": "فصل ۵: محاسبه با ماشین‌های ثبات", "ch1_s": "۵۷ گره · ۶۷ یال · ۴۴ حافظه", "ch2_s": "۲۴ گره · ۳۲ یال · ۱۰ حافظه", "ch3_s": "۲۵ گره · ۲۸ یال · ۸ حافظه", "ch4_s": "۳۰ گره · ۳۵ یال · ۶ حافظه", "ch5_s": "۲۸ گره · ۳۳ یال · ۸ حافظه", "h_journey": "مسیر ۵ مرحله‌ای مطالعه هوشمند", "j1_s": "مرحله ۱ از ۵ · معماری کلان", "j1_t": "نقشه معماری کل کتاب و تغییر مدل‌های ذهنی", "j1_m": "نمودار SVG مقید برای نمایش هر ۵ فصل تقطیرشده (۱۲۹/۱۲۹ بخش)، جریان‌های میان‌فصلی و چرخش‌های پارادایمی.", "j2_s": "مرحله ۲ از ۵ · تور مطالعاتی هدایت‌شده", "j2_t": "مرور ۴ لنزی تمام ۱۲۹ بخش اصلی", "j2_m": "فیلتر بر اساس فصل (۱ تا ۵). هر بخش شامل لنزهای مطالعه، هدایت‌شده (گیت شناختی و گام‌ها)، تمرین و مرور فعال است.", "j3_s": "مرحله ۳ از ۵ · گراف وابستگی مفاهیم", "j3_t": "۱۶۴ گره و ۱۹۵ یال پیش‌نیاز نوع‌دار", "j3_m": "گراف بصری SVG کاملاً تعاملی با فیلتر فصل، یال‌های <code>EXTRACTED</code> و <code>INFERRED</code>، ۲۸ پل میان‌فصلی، جستجو، زوم/پن و بازرسی گره.", "j4_s": "مرحله ۴ از ۵ · گره‌های کلیدی و تله‌ها", "j4_t": "۵۲ پایه پُروابستگی و ۱۶ تله کلاسیک", "j4_m": "مفاهیمی که بیشترین مفاهیم بعدی را باز می‌کنند (<code>fan_in &ge; 2</code>) به‌همراه ضدالگوها و تمرین‌های دام‌دار.", "j5_s": "مرحله ۵ از ۵ · کارت‌های حافظه اتمی", "j5_t": "۷۶ کارت یادآوری قابل جستجو و فیلتر", "j5_m": "جستجوی آنی در ۱۰ دسته شامل مبانی، فرایندها، انتزاع داده، وضعیت، انتزاع فرازبانی و ماشین‌های ثبات.", "h_raw": "داده‌های خام JSON و مخزن منبع", "raw_desc": "تمام مجموعه‌داده‌های ساختاریافته بدون تغییر در کنار نماها منتشر شده‌اند:", "skills_line": "مهارت‌های پذیرفته‌شده در دیتابیس: <code>trace-substitution-model</code>, <code>design-block-structured-procedure</code>, <code>audit-special-form-necessity</code>.", "run_local": "اجرای محلی:", "upstream_line": "مخزن اصلی منبع: <a href=\"https://github.com/F1uxionF1uent/sicp-book-vault\">F1uxionF1uent/sicp-book-vault</a> (تمیز و جدا نگه‌داشته شده)."}};</script>
+
 <script>
-  (function() {
-    if (localStorage.getItem('sicp_intel_theme') === 'light') {
-      document.body.classList.add('light');
+(function() {
+  var LANG_KEY = 'sicp_intel_lang';
+  var THEME_KEY = 'sicp_intel_theme';
+  var listeners = [];
+
+  window.getLang = function() {
+    var saved = localStorage.getItem(LANG_KEY);
+    return (saved === 'fa' || saved === 'en') ? saved : 'en';
+  };
+
+  window.onLangChange = function(fn) {
+    if (typeof fn === 'function') listeners.push(fn);
+  };
+
+  function updateThemeLabel() {
+    var b = document.getElementById('theme-toggle');
+    if (!b) return;
+    var isLight = document.body.classList.contains('light');
+    var lang = window.getLang();
+    if (lang === 'fa') {
+      b.textContent = isLight ? 'حالت تیره' : 'حالت روشن';
+    } else {
+      b.textContent = isLight ? 'Dark mode' : 'Light mode';
     }
-    window.toggleTheme = function() {
-      document.body.classList.toggle('light');
-      localStorage.setItem('sicp_intel_theme', document.body.classList.contains('light') ? 'light' : 'dark');
-      var b = document.getElementById('theme-toggle');
-      if (b) b.textContent = document.body.classList.contains('light') ? 'Dark mode' : 'Light mode';
-    };
-    window.addEventListener('DOMContentLoaded', function() {
-      var b = document.getElementById('theme-toggle');
-      if (b) b.textContent = document.body.classList.contains('light') ? 'Dark mode' : 'Light mode';
+  }
+
+  function applyStaticI18n(lang) {
+    var dict = (window.PAGE_I18N && window.PAGE_I18N[lang]) || {};
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+
+    if (dict._title) document.title = dict._title;
+
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
     });
-  })();
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n-html');
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n-ph');
+      if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n-aria');
+      if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+
+    updateThemeLabel();
+  }
+
+  window.setLang = function(lang) {
+    if (lang !== 'fa' && lang !== 'en') lang = 'en';
+    localStorage.setItem(LANG_KEY, lang);
+    applyStaticI18n(lang);
+    listeners.forEach(function(fn) {
+      try { fn(lang); } catch (e) {}
+    });
+  };
+
+  if (localStorage.getItem(THEME_KEY) === 'light') {
+    document.body.classList.add('light');
+  }
+  window.toggleTheme = function() {
+    document.body.classList.toggle('light');
+    localStorage.setItem(THEME_KEY, document.body.classList.contains('light') ? 'light' : 'dark');
+    updateThemeLabel();
+  };
+
+  // Apply direction immediately to minimize flash
+  var initLang = window.getLang();
+  document.documentElement.setAttribute('lang', initLang);
+  document.documentElement.setAttribute('dir', initLang === 'fa' ? 'rtl' : 'ltr');
+
+  window.addEventListener('DOMContentLoaded', function() {
+    applyStaticI18n(window.getLang());
+    listeners.forEach(function(fn) {
+      try { fn(window.getLang()); } catch (e) {}
+    });
+  });
+})();
 </script>
 
 </body>
