@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Atomic Recall Cards — sicp-intel</title>
+<style>
+  :root {
+    --bg: #0c111d;
+    --surface: #121826;
+    --surface-2: #171f31;
+    --text: #edf1f7;
+    --muted: #98a4bc;
+    --line: #232d42;
+    --accent: #74b0ff;
+    --accent-bg: rgba(116, 176, 255, 0.12);
+    --green: #38d39f;
+    --green-bg: rgba(56, 211, 159, 0.11);
+    --amber: #f5b951;
+    --amber-bg: rgba(245, 185, 81, 0.11);
+    --rose: #fb7185;
+    --rose-bg: rgba(251, 113, 133, 0.11);
+    --code-bg: #080c15;
+  }
+  body.light {
+    --bg: #f7f8fb;
+    --surface: #ffffff;
+    --surface-2: #f1f4f9;
+    --text: #151b26;
+    --muted: #525f75;
+    --line: #dde3ee;
+    --accent: #1d5fd1;
+    --accent-bg: rgba(29, 95, 209, 0.08);
+    --green: #0f766e;
+    --green-bg: rgba(15, 118, 110, 0.08);
+    --amber: #b45309;
+    --amber-bg: rgba(180, 83, 9, 0.08);
+    --rose: #be123c;
+    --rose-bg: rgba(190, 18, 60, 0.08);
+    --code-bg: #eef2f8;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  main {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 18px 64px;
+    background: var(--surface);
+    min-height: 100vh;
+    border-inline: 1px solid var(--line);
+  }
+  @media (max-width: 760px) {
+    main { border-inline: none; padding: 16px 14px 56px; }
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+  }
+  .brand {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .theme-btn {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .subnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.86rem;
+    margin-bottom: 18px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  h1 {
+    font-size: clamp(1.45rem, 4vw, 1.9rem);
+    line-height: 1.25;
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 26px 0 10px;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 1rem;
+    margin: 14px 0 6px;
+  }
+  p { margin: 0 0 12px; max-width: 72ch; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  .pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--muted);
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .pill.green { color: var(--green); background: var(--green-bg); border-color: rgba(56,211,159,0.28); }
+  .pill.accent { color: var(--accent); background: var(--accent-bg); border-color: rgba(116,176,255,0.28); }
+  .pill.amber { color: var(--amber); background: var(--amber-bg); border-color: rgba(245,185,81,0.28); }
+  .pill.rose { color: var(--rose); background: var(--rose-bg); border-color: rgba(251,113,133,0.28); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    overflow-x: auto;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    max-width: 100%;
+  }
+  pre code { border: none; padding: 0; background: transparent; }
+  .card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .progress-wrap {
+    margin: 14px 0 6px;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--accent));
+    width: 17.1%;
+  }
+  .metrics-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .metric {
+    flex: 1 1 120px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .metric .val { font-size: 1.25rem; font-weight: 700; color: var(--text); }
+  .metric .lbl { font-size: 0.76rem; color: var(--muted); }
+  .journey-card {
+    display: block;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
+    color: var(--text);
+    transition: border-color 0.15s ease;
+  }
+  .journey-card:hover { border-color: var(--accent); text-decoration: none; }
+  .journey-card .step { font-size: 0.74rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+  .journey-card .title { font-size: 1.05rem; font-weight: 700; margin: 2px 0 4px; }
+  .journey-card .meta { font-size: 0.84rem; color: var(--muted); }
+  .quote {
+    margin: 8px 0;
+    padding: 9px 12px;
+    border-left: 3px solid var(--accent);
+    background: var(--code-bg);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.88rem;
+    color: var(--text);
+    font-style: italic;
+  }
+  .btn {
+    display: inline-block;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    margin: 0 6px 6px 0;
+  }
+  .btn.active, .btn:hover { border-color: var(--accent); color: var(--accent); }
+  input[type="search"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--code-bg);
+    color: var(--text);
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 34px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .scroll-box {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--code-bg);
+  }
+  details {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin: 8px 0;
+    background: var(--surface);
+  }
+  summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <span class="brand">sicp-intel &middot; book-distiller pilot</span>
+    <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()">Light mode</button>
+  </header>
+  <nav class="subnav" aria-label="Study step navigation"><a href="../index.html">&larr; Back to Hub</a><span class="muted">Step 5 of 5</span></nav>
+  
+  <h1>Atomic Recall Cards (44)</h1>
+  <p class="muted">Searchable, category-filterable atomic memories distilled from SICP Chapter 1 with exact source block URIs.</p>
+
+  <div class="card">
+    <input type="search" id="mem-search" placeholder="Search memories (e.g. tail-recursive, Carmichael, let, lambda, sqrt)..." oninput="renderMems()" />
+    <div id="mem-cats"><button class="btn active" type="button" onclick="setCat('ALL', this)">All (44)</button><button class="btn" type="button" onclick="setCat('Algorithms &amp; Math', this)">Algorithms &amp; Math (8)</button><button class="btn" type="button" onclick="setCat('Evaluation &amp; Scope', this)">Evaluation &amp; Scope (8)</button><button class="btn" type="button" onclick="setCat('Foundations', this)">Foundations (7)</button><button class="btn" type="button" onclick="setCat('Higher-Order Abstraction', this)">Higher-Order Abstraction (4)</button><button class="btn" type="button" onclick="setCat('Pitfalls &amp; Anti-Patterns', this)">Pitfalls &amp; Anti-Patterns (8)</button><button class="btn" type="button" onclick="setCat('Processes &amp; Complexity', this)">Processes &amp; Complexity (9)</button></div>
+  </div>
+
+  <div class="muted" id="mem-count" style="margin-bottom:10px;"></div>
+  <div id="mem-list"></div>
+
+  <script>
+    var MEMS = [{"id": "mem-01", "category": "Foundations", "title": "Three Mechanisms of Powerful Languages", "body": "Primitive expressions, means of combination, and means of abstraction — every expressive language provides all three.", "source_uri": "book://sicp/ch1/sec1.1/b3#0:88"}, {"id": "mem-02", "category": "Foundations", "title": "Computational Process as Spirit", "body": "Programs direct digital 'spirits' (computational processes) using spells written in a symbolic language; bugs act like sorcerer's apprentice errors.", "source_uri": "book://sicp/ch1/sec1/b4#0:74"}, {"id": "mem-03", "category": "Foundations", "title": "Declarative vs Imperative Knowledge", "body": "Mathematics states what IS (declarative); computer science describes HOW TO compute it (imperative).", "source_uri": "book://sicp/ch1/sec1.1.7/b5#63:267"}, {"id": "mem-04", "category": "Foundations", "title": "Procedures as Black-Box Abstractions", "body": "A procedural abstraction suppresses implementation detail so callers care only about what it computes, not how.", "source_uri": "book://sicp/ch1/sec1.1.8/b5#0:60"}, {"id": "mem-05", "category": "Foundations", "title": "Four First-Class Privileges", "body": "Named by variables, passed as arguments, returned as results, and stored inside data structures. Scheme grants procedures full first-class status.", "source_uri": "book://sicp/ch1/sec1.3.4/b32"}, {"id": "mem-06", "category": "Foundations", "title": "Procedures & Data Duality", "body": "In Lisp, procedures and data are not fundamentally distinct — a foundational idea explored across Chapters 1, 2, and 4.", "source_uri": "book://sicp/ch1/sec1.1/b4#73:135"}, {"id": "mem-07", "category": "Foundations", "title": "Language as Framework for Thought", "body": "A programming language is not just a tool to instruct a machine; it shapes how we organize our ideas about processes.", "source_uri": "book://sicp/ch1/sec1.1/b0#103:177"}, {"id": "mem-08", "category": "Evaluation & Scope", "title": "Recursive Evaluation Rule for Combinations", "body": "Evaluate all subexpressions (operator + operands), then apply the operator procedure to the operand values.", "source_uri": "book://sicp/ch1/sec1.1.3/b2#0:217"}, {"id": "mem-09", "category": "Evaluation & Scope", "title": "Special Forms Break the Standard Rule", "body": "define, if, cond, and, or, lambda, and let each have custom evaluation rules and cannot be replaced by ordinary procedures.", "source_uri": "book://sicp/ch1/sec1.1.3/b13#0:73"}, {"id": "mem-10", "category": "Evaluation & Scope", "title": "Applicative Order vs Normal Order", "body": "Applicative order evaluates arguments first (Scheme's choice); normal order substitutes unevaluated expressions and reduces only when needed.", "source_uri": "book://sicp/ch1/sec1.1.5/b29#0:252"}, {"id": "mem-11", "category": "Evaluation & Scope", "title": "and/or vs not", "body": "and and or are special forms because they short-circuit; not is an ordinary procedure because it always evaluates its single argument.", "source_uri": "book://sicp/ch1/sec1.1.6/b20#0:149"}, {"id": "mem-12", "category": "Evaluation & Scope", "title": "Block Structure & Lexical Scoping", "body": "Free variables inside nested helper definitions resolve in the enclosing procedure's lexical scope, keeping helper names private and parameter lists clean.", "source_uri": "book://sicp/ch1/sec1.1.8/b18#0:125"}, {"id": "mem-13", "category": "Evaluation & Scope", "title": "let Is Syntactic Sugar for Lambda", "body": "(let ((x e1) (y e2)) body) is identical to ((lambda (x y) body) e1 e2) — zero new interpreter machinery required.", "source_uri": "book://sicp/ch1/sec1.3.2/b34"}, {"id": "mem-14", "category": "Evaluation & Scope", "title": "let Initializers See the Outer Scope", "body": "In (let ((x 3) (y (+ x 2))) (* x y)) with outer x=2, y becomes 4 (outer x + 2), NOT 5 — result is 12.", "source_uri": "book://sicp/ch1/sec1.3.2/b37"}, {"id": "mem-15", "category": "Evaluation & Scope", "title": "define Procedure Shorthand", "body": "(define (plus4 x) (+ x 4)) is strictly equivalent to (define plus4 (lambda (x) (+ x 4))).", "source_uri": "book://sicp/ch1/sec1.3.2/b13"}, {"id": "mem-16", "category": "Processes & Complexity", "title": "Local Procedure vs Global Process", "body": "A procedure is a local evolution rule; a process is the global pattern of states, time, and space it generates.", "source_uri": "book://sicp/ch1/sec1.2/b2"}, {"id": "mem-17", "category": "Processes & Complexity", "title": "Recursive Process Shape", "body": "Expands with a chain of deferred operations, then contracts as they execute — requiring hidden interpreter state proportional to chain length.", "source_uri": "book://sicp/ch1/sec1.2.1/b13"}, {"id": "mem-18", "category": "Processes & Complexity", "title": "Iterative Process Shape", "body": "Complete state is captured by a fixed number of state variables plus an update rule and end test — pause/resume requires zero hidden stack.", "source_uri": "book://sicp/ch1/sec1.2.1/b14"}, {"id": "mem-19", "category": "Processes & Complexity", "title": "Tail-Recursive Guarantee in Scheme", "body": "Scheme runs iterative processes described by tail-recursive procedures in O(1) space; for/while loops are mere syntactic sugar.", "source_uri": "book://sicp/ch1/sec1.2.1/b17"}, {"id": "mem-20", "category": "Processes & Complexity", "title": "Tree Recursion Time vs Space", "body": "Steps scale with total nodes in the call tree; space scales only with the maximum depth of the tree.", "source_uri": "book://sicp/ch1/sec1.2.2/b9"}, {"id": "mem-21", "category": "Processes & Complexity", "title": "Order of Growth Theta(f(n))", "body": "k1·f(n) ≤ R(n) ≤ k2·f(n) ignores constants and classifies how time or space scales as problem size n grows.", "source_uri": "book://sicp/ch1/sec1.2.3/b2"}, {"id": "mem-22", "category": "Processes & Complexity", "title": "Successive Squaring Logarithmic Jump", "body": "fast-expt halves even exponents via (b^(n/2))^2, reducing b^1000 from 1000 steps to just 14 multiplications — Θ(log n).", "source_uri": "book://sicp/ch1/sec1.2.4/b15"}, {"id": "mem-23", "category": "Processes & Complexity", "title": "State Invariants Derive Iteration", "body": "Choose an invariant quantity (e.g. a·b^n) preserved across every update step to derive bug-free O(1)-space iterative algorithms.", "source_uri": "book://sicp/ch1/sec1.2.4/b17"}, {"id": "mem-24", "category": "Processes & Complexity", "title": "Normal Order Blowup in gcd", "body": "(gcd 206 40) performs 4 remainder calls in applicative order vs 18 in normal order — evaluation strategy directly changes process cost.", "source_uri": "book://sicp/ch1/sec1.2.5/b11"}, {"id": "mem-25", "category": "Algorithms & Math", "title": "Golden Ratio Fibonacci Bound", "body": "Naive (fib n) evaluates Fib(n+1) leaves, growing as Θ(φ^n) where φ = (1 + √5)/2 ≈ 1.6180.", "source_uri": "book://sicp/ch1/sec1.2.2/b7"}, {"id": "mem-26", "category": "Algorithms & Math", "title": "count-change $1.00 = 292 Ways", "body": "Splitting into 'without first coin' + 'with first coin' yields a crisp tree-recursive spec whose redundant calls motivate smart compilers/memoization.", "source_uri": "book://sicp/ch1/sec1.2.2/b29"}, {"id": "mem-27", "category": "Algorithms & Math", "title": "Euclid's Algorithm GCD(a,b) = GCD(b, a mod b)", "body": "Preserves common divisors at each step and produces an iterative Θ(log n) process.", "source_uri": "book://sicp/ch1/sec1.2.5/b1"}, {"id": "mem-28", "category": "Algorithms & Math", "title": "Lamé's Theorem", "body": "If Euclid's Algorithm takes k steps, the smaller input is ≥ Fib(k), proving logarithmic worst-case complexity.", "source_uri": "book://sicp/ch1/sec1.2.5/b9"}, {"id": "mem-29", "category": "Algorithms & Math", "title": "sqrt(n) Deterministic Primality", "body": "Any composite n has a factor ≤ √n, so trial division up to √n guarantees correctness in Θ(√n) steps.", "source_uri": "book://sicp/ch1/sec1.2.6/b5"}, {"id": "mem-30", "category": "Algorithms & Math", "title": "Fermat's Little Theorem", "body": "For prime n and 0 < a < n, a^n ≡ a (mod n). Failing guarantees composite; passing gives fast Θ(log n) probabilistic confidence.", "source_uri": "book://sicp/ch1/sec1.2.6/b7"}, {"id": "mem-31", "category": "Algorithms & Math", "title": "Half-Interval Root Finding", "body": "Given opposite-sign endpoints f(a) and f(b) for continuous f, bisection halves the bracket every step to locate roots like π ≈ 3.1411.", "source_uri": "book://sicp/ch1/sec1.3.3/b1"}, {"id": "mem-32", "category": "Algorithms & Math", "title": "Average Damping Stabilizes Fixed Points", "body": "Averaging y and f(y) converts oscillating fixed-point maps like y → x/y into convergent processes.", "source_uri": "book://sicp/ch1/sec1.3.3/b26"}, {"id": "mem-33", "category": "Higher-Order Abstraction", "title": "sum as Computational Sigma Notation", "body": "(sum term a next b) extracts the common pattern of sum-integers, sum-cubes, pi-sum, and numerical integration.", "source_uri": "book://sicp/ch1/sec1.3.1/b11"}, {"id": "mem-34", "category": "Higher-Order Abstraction", "title": "accumulate Generalizes sum & product", "body": "Parameterizing combiner and null-value unifies summation, product, and general fold/reduce abstractions.", "source_uri": "book://sicp/ch1/sec1.3.1/b35"}, {"id": "mem-35", "category": "Higher-Order Abstraction", "title": "Numerical Derivative Transformer", "body": "(define (deriv g) (lambda (x) (/ (- (g (+ x dx)) (g x)) dx))) maps a function to a function, enabling Newton's method.", "source_uri": "book://sicp/ch1/sec1.3.4/b14"}, {"id": "mem-36", "category": "Higher-Order Abstraction", "title": "fixed-point-of-transform Unification", "body": "Both average-damped sqrt and Newton's-method sqrt are single-line calls to (fixed-point-of-transform g transform guess).", "source_uri": "book://sicp/ch1/sec1.3.4/b24"}, {"id": "mem-37", "category": "Pitfalls & Anti-Patterns", "title": "Exercise 1.5: Ben Bitdiddle Divergence Test", "body": "(test 0 (p)) diverges under applicative order (evaluating infinite (p)) but returns 0 under normal order.", "source_uri": "book://sicp/ch1/sec1.1.6/b33#0:167"}, {"id": "mem-38", "category": "Pitfalls & Anti-Patterns", "title": "Exercise 1.6: new-if Infinite Recursion Trap", "body": "Defining new-if as an ordinary procedure forces both branches to evaluate in applicative order, causing infinite recursion in sqrt-iter.", "source_uri": "book://sicp/ch1/sec1.1.7/b21#0:89"}, {"id": "mem-39", "category": "Pitfalls & Anti-Patterns", "title": "Exercise 1.7: Fixed Tolerance Failure", "body": "Fixed tolerance 0.001 breaks on tiny numbers (stops far too early) and huge numbers (floating-point precision never narrows below 0.001).", "source_uri": "book://sicp/ch1/sec1.1.7/b28#0:145"}, {"id": "mem-40", "category": "Pitfalls & Anti-Patterns", "title": "Recursive Procedure ≠ Recursive Process", "body": "Self-reference is syntax; deferred operations are runtime behavior. Always trace the process shape, not just the keyword.", "source_uri": "book://sicp/ch1/sec1.2.1/b16"}, {"id": "mem-41", "category": "Pitfalls & Anti-Patterns", "title": "Carmichael Numbers Beat Fermat", "body": "Composites like 561, 1105, 1729, 2465, 2821, 6601 fool Fermat for every coprime base; use Miller-Rabin for provably small error.", "source_uri": "book://sicp/ch1/sec1.2.6/b18"}, {"id": "mem-42", "category": "Pitfalls & Anti-Patterns", "title": "Exercise 1.26: Explicit Multiply Ruins expmod", "body": "(* (expmod ...) (expmod ...)) evaluates twice in applicative order, degrading Θ(log n) to Θ(n).", "source_uri": "book://sicp/ch1/sec1.2.6/b31"}, {"id": "mem-43", "category": "Pitfalls & Anti-Patterns", "title": "Exercise 1.34: (f f) Self-Application Crash", "body": "With (define (f g) (g 2)), evaluating (f f) reduces to (f 2) -> (2 2), failing because 2 is not a procedure.", "source_uri": "book://sicp/ch1/sec1.3.2/b45"}, {"id": "mem-44", "category": "Pitfalls & Anti-Patterns", "title": "Substitution Model Is Not Reality", "body": "It is a pedagogical model that breaks down once mutable state enters in Chapter 3 — motivating the Environment Model.", "source_uri": "book://sicp/ch1/sec1.1.5/b18#0:146"}];
+    var activeCat = 'ALL';
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('#mem-cats .btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderMems();
+    }
+    function renderMems() {
+      var q = (document.getElementById('mem-search').value || '').toLowerCase().trim();
+      var list = MEMS.filter(function(m) {
+        if (activeCat !== 'ALL' && m.category !== activeCat) return false;
+        if (!q) return true;
+        return (m.title + ' ' + m.body + ' ' + m.category + ' ' + m.source_uri).toLowerCase().indexOf(q) !== -1;
+      });
+      document.getElementById('mem-count').textContent = 'Showing ' + list.length + ' of ' + MEMS.length + ' memories';
+      document.getElementById('mem-list').innerHTML = list.map(function(m) {
+        return '<div class="card" style="padding:13px 15px;margin-bottom:10px;">' +
+          '<div><span class="pill accent">' + esc(m.category) + '</span><span class="pill">' + esc(m.id) + '</span></div>' +
+          '<h3 style="margin-top:4px;">' + esc(m.title) + '</h3>' +
+          '<p style="font-size:0.9rem;margin-bottom:6px;">' + esc(m.body) + '</p>' +
+          '<div class="muted" style="font-size:0.78rem;">Source: <code>' + esc(m.source_uri) + '</code></div>' +
+        '</div>';
+      }).join('');
+    }
+    renderMems();
+  </script>
+
+  <footer>
+    Built from read-only inspection of <code>data/sicp_book.db</code> in
+    <a href="https://github.com/F1uxionF1uent/sicp-book-vault">F1uxionF1uent/sicp-book-vault</a>.
+    English-first v1 pilot &middot; Zero heuristic extraction &middot; 57/57 verbatim quotes verified.
+  </footer>
+</main>
+
+<script>
+  (function() {
+    if (localStorage.getItem('sicp_intel_theme') === 'light') {
+      document.body.classList.add('light');
+    }
+    window.toggleTheme = function() {
+      document.body.classList.toggle('light');
+      localStorage.setItem('sicp_intel_theme', document.body.classList.contains('light') ? 'light' : 'dark');
+      var b = document.getElementById('theme-toggle');
+      if (b) b.textContent = document.body.classList.contains('light') ? 'Dark mode' : 'Light mode';
+    };
+    window.addEventListener('DOMContentLoaded', function() {
+      var b = document.getElementById('theme-toggle');
+      if (b) b.textContent = document.body.classList.contains('light') ? 'Dark mode' : 'Light mode';
+    });
+  })();
+</script>
+
+</body>
+</html>
