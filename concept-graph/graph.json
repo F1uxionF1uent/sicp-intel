@@ -1,0 +1,1729 @@
+{
+  "stats": {
+    "book_title": "Structure and Interpretation of Computer Programs (2nd Ed.)",
+    "authors": "Harold Abelson, Gerald Jay Sussman, with Julie Sussman",
+    "source_repo": "https://github.com/F1uxionF1uent/sicp-book-vault",
+    "total_db_sections": 139,
+    "frontmatter_sections": 10,
+    "body_sections": 129,
+    "db_committed_sections": 10,
+    "newly_distilled_sections": 12,
+    "total_distilled_sections": 22,
+    "remaining_pending_body_sections": 107,
+    "total_blocks": 3846,
+    "coverage_body_pct": 17.1,
+    "coverage_total_pct": 15.8,
+    "chapter_1_pct": 100.0,
+    "nodes_total": 57,
+    "nodes_db_committed": 27,
+    "nodes_llm_distilled": 30,
+    "edges_total": 67,
+    "edges_extracted": 61,
+    "edges_inferred": 6,
+    "edge_types": {
+      "EXEMPLIFIES": 7,
+      "REQUIRES": 43,
+      "DERIVES": 7,
+      "CONTRADICTS_OR_REFINES": 3,
+      "TESTS": 7
+    },
+    "memories_total": 44,
+    "accepted_skills": 3,
+    "verbatim_quotes_verified": 57
+  },
+  "nodes": [
+    {
+      "id": "insight:sorcerer-spirit-metaphor",
+      "section_id": "ch1/sec1",
+      "node_type": "AuthorInsight",
+      "title": "Program as Spell for Computational Spirits",
+      "verbatim_quote": "A computational process is indeed much like a sorcerer's idea of a spirit.",
+      "anchor_uri": "book://sicp/ch1/sec1/b4#0:74",
+      "summary": "Abelson and Sussman frame programming as directing invisible, exact computational processes with symbolic rules.",
+      "keywords": [
+        "metaphor",
+        "process",
+        "abstraction"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "insight:why-lisp",
+      "section_id": "ch1/sec1",
+      "node_type": "AuthorInsight",
+      "title": "Procedures as Data in Lisp",
+      "verbatim_quote": "If Lisp is not a mainstream language, why are we using it as the framework for our discussion of pro",
+      "anchor_uri": "book://sicp/ch1/sec1/b12#0:100",
+      "summary": "Lisp is chosen because its uniform representation lets procedures themselves be treated as manipulable data.",
+      "keywords": [
+        "Lisp",
+        "Scheme",
+        "procedures as data"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 0,
+      "fan_out": 0
+    },
+    {
+      "id": "term:computational-process",
+      "section_id": "ch1/sec1",
+      "node_type": "TermDefinition",
+      "title": "Computational Process",
+      "verbatim_quote": "Computational processes are abstract beings that inhabit computers.",
+      "anchor_uri": "book://sicp/ch1/sec1/b3#60:127",
+      "summary": "An abstract entity inside a computer that evolves over time to manipulate data according to a program.",
+      "keywords": [
+        "computational process",
+        "program",
+        "data"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 3,
+      "fan_out": 0
+    },
+    {
+      "id": "foundation:three-mechanisms",
+      "section_id": "ch1/sec1.1",
+      "node_type": "Foundation",
+      "title": "Three Mechanisms of Any Powerful Language",
+      "verbatim_quote": "means of abstraction , by which compound elements can be named and manipulated as units.",
+      "anchor_uri": "book://sicp/ch1/sec1.1/b3#0:88",
+      "summary": "Every expressive language provides primitive expressions, means of combination, and means of abstraction.",
+      "keywords": [
+        "primitive expressions",
+        "means of combination",
+        "means of abstraction"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 3,
+      "fan_out": 1
+    },
+    {
+      "id": "insight:language-as-framework",
+      "section_id": "ch1/sec1.1",
+      "node_type": "AuthorInsight",
+      "title": "Programming Language as Thought Framework",
+      "verbatim_quote": "The language also serves as a framework within which we organize our ideas",
+      "anchor_uri": "book://sicp/ch1/sec1.1/b0#103:177",
+      "summary": "A powerful language is not just a command list for hardware; it structures how we organize computational ideas.",
+      "keywords": [
+        "programming language",
+        "framework",
+        "computational ideas"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "insight:procedures-data-duality",
+      "section_id": "ch1/sec1.1",
+      "node_type": "AuthorInsight",
+      "title": "Procedures and Data Are Not Truly Distinct",
+      "verbatim_quote": "(Later we will discover that they are really not so distinct.)",
+      "anchor_uri": "book://sicp/ch1/sec1.1/b4#73:135",
+      "summary": "Early foreshadowing (open mystery): procedures and data seem separate now but will unify in later chapters.",
+      "keywords": [
+        "procedures",
+        "data",
+        "duality"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 1,
+      "fan_out": 0
+    },
+    {
+      "id": "mechanism:repl-cycle",
+      "section_id": "ch1/sec1.1.1",
+      "node_type": "Mechanism",
+      "title": "Read-Eval-Print Loop (REPL)",
+      "verbatim_quote": "It reads an expression from the terminal, evaluates the expression, and prints the result.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.1/b18#88:178",
+      "summary": "The interpreter operates in a uniform cycle: read expression, evaluate it, print the resulting value.",
+      "keywords": [
+        "REPL",
+        "interpreter",
+        "evaluate"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 0,
+      "fan_out": 0
+    },
+    {
+      "id": "term:combination",
+      "section_id": "ch1/sec1.1.1",
+      "node_type": "TermDefinition",
+      "title": "Combination",
+      "verbatim_quote": "formed by delimiting a list of expressions within parentheses in order to denote procedure application, are called combinations .",
+      "anchor_uri": "book://sicp/ch1/sec1.1.1/b7#27:156",
+      "summary": "A parenthesized list of expressions denoting application of the leftmost operator to its operands.",
+      "keywords": [
+        "combination",
+        "operator",
+        "operands"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 3,
+      "fan_out": 1
+    },
+    {
+      "id": "term:prefix-notation",
+      "section_id": "ch1/sec1.1.1",
+      "node_type": "TermDefinition",
+      "title": "Prefix Notation",
+      "verbatim_quote": "The convention of placing the operator to the left of the operands is known as prefix notation",
+      "anchor_uri": "book://sicp/ch1/sec1.1.1/b8#0:94",
+      "summary": "Placing the operator leftmost eliminates precedence ambiguity and supports arbitrary-arity nesting.",
+      "keywords": [
+        "prefix notation",
+        "nesting",
+        "pretty-printing"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "term:define-abstraction",
+      "section_id": "ch1/sec1.1.2",
+      "node_type": "TermDefinition",
+      "title": "Define (Simplest Means of Abstraction)",
+      "verbatim_quote": "Define is our language's simplest means of abstraction",
+      "anchor_uri": "book://sicp/ch1/sec1.1.2/b7#0:54",
+      "summary": "Associates a symbolic name (variable) with a computational value so compound results can be reused incrementally.",
+      "keywords": [
+        "define",
+        "variable",
+        "naming"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 1,
+      "fan_out": 2
+    },
+    {
+      "id": "term:environment",
+      "section_id": "ch1/sec1.1.2",
+      "node_type": "TermDefinition",
+      "title": "Global Environment",
+      "verbatim_quote": "the interpreter must maintain some sort of memory that keeps track of the name-object pairs.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.2/b8#112:204",
+      "summary": "The interpreter's memory table storing name-object bindings; later generalized into frame chains in Chapter 3.",
+      "keywords": [
+        "environment",
+        "global environment",
+        "name-object pairs"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 2,
+      "fan_out": 0
+    },
+    {
+      "id": "mechanism:eval-combination",
+      "section_id": "ch1/sec1.1.3",
+      "node_type": "Mechanism",
+      "title": "Recursive Evaluation Rule for Combinations",
+      "verbatim_quote": "1. Evaluate the subexpressions of the combination. 2. Apply the procedure that is the value of the leftmost subexpression (the operator) to the arguments that are the values of the other subexpressions (the operands).",
+      "anchor_uri": "book://sicp/ch1/sec1.1.3/b2#0:217",
+      "summary": "Tree-accumulation rule: recursively evaluate all subexpressions (percolating values upward), then apply the operator procedure to operand values.",
+      "keywords": [
+        "evaluation rule",
+        "recursion",
+        "tree accumulation"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 2,
+      "fan_out": 2
+    },
+    {
+      "id": "term:special-form",
+      "section_id": "ch1/sec1.1.3",
+      "node_type": "TermDefinition",
+      "title": "Special Form",
+      "verbatim_quote": "Such exceptions to the general evaluation rule are called special forms .",
+      "anchor_uri": "book://sicp/ch1/sec1.1.3/b13#0:73",
+      "summary": "An expression (such as `define`) with its own custom evaluation rule that bypasses standard combination evaluation.",
+      "keywords": [
+        "special form",
+        "define",
+        "syntax"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 2,
+      "fan_out": 1
+    },
+    {
+      "id": "insight:uniform-procedure-use",
+      "section_id": "ch1/sec1.1.4",
+      "node_type": "AuthorInsight",
+      "title": "Uniformity Between Primitive and Compound Procedures",
+      "verbatim_quote": "Compound procedures are used in exactly the same way as primitive procedures.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.4/b21#0:77",
+      "summary": "Callers cannot tell whether a building block like `square` is primitive or user-defined; abstraction boundaries stay seamless.",
+      "keywords": [
+        "uniformity",
+        "building block",
+        "abstraction"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "term:compound-procedure",
+      "section_id": "ch1/sec1.1.4",
+      "node_type": "TermDefinition",
+      "title": "Compound Procedure",
+      "verbatim_quote": "procedure definitions , a much more powerful abstraction technique by which a compound operation can be given a name and then referred to as a unit.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.4/b4#24:172",
+      "summary": "A named abstraction over a compound operation defined via `(define (<name> <params>) <body>)` and usable identically to primitives.",
+      "keywords": [
+        "compound procedure",
+        "formal parameters",
+        "abstraction"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 4,
+      "fan_out": 1
+    },
+    {
+      "id": "antipattern:substitution-as-reality",
+      "section_id": "ch1/sec1.1.5",
+      "node_type": "AntiPattern",
+      "title": "Mistaking the Substitution Model for Actual Implementation",
+      "verbatim_quote": "The purpose of the substitution is to help us think about procedure application, not to provide a description of how the interpreter really works.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.5/b18#0:146",
+      "summary": "Pitfall: assuming interpreters literally rewrite text; the substitution model is a pedagogical approximation that breaks down with mutable state in Chapter 3.",
+      "keywords": [
+        "mental model",
+        "mutable state",
+        "pitfall"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 0,
+      "fan_out": 0
+    },
+    {
+      "id": "mechanism:substitution-model",
+      "section_id": "ch1/sec1.1.5",
+      "node_type": "Mechanism",
+      "title": "Substitution Model for Procedure Application",
+      "verbatim_quote": "To apply a compound procedure to arguments, evaluate the body of the procedure with each formal parameter replaced by the corresponding argument.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.5/b2#0:145",
+      "summary": "Mental model for compound application: substitute each formal parameter in the body with its corresponding argument and evaluate.",
+      "keywords": [
+        "substitution model",
+        "procedure application",
+        "reduction"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 4,
+      "fan_out": 2
+    },
+    {
+      "id": "proposition:applicative-vs-normal",
+      "section_id": "ch1/sec1.1.5",
+      "node_type": "Proposition",
+      "title": "Applicative-Order vs. Normal-Order Evaluation",
+      "verbatim_quote": "This alternative \u201cfully expand and then reduce\u201d evaluation method is known as normal-order evaluation , in contrast to the \u201cevaluate the arguments and then apply\u201d method that the interpreter actually uses, which is called applicative-order evaluation .",
+      "anchor_uri": "book://sicp/ch1/sec1.1.5/b29#0:252",
+      "summary": "Scheme uses applicative order (evaluate arguments first) to avoid redundant re-evaluations; normal order (expand fully then reduce) yields the same value for pure terminating expressions but differs on efficiency and non-termination.",
+      "keywords": [
+        "applicative-order",
+        "normal-order",
+        "evaluation order"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 4,
+      "fan_out": 1
+    },
+    {
+      "id": "exercise:1.5-ben-bitdiddle",
+      "section_id": "ch1/sec1.1.6",
+      "node_type": "Exercise",
+      "title": "Exercise 1.5: Applicative vs. Normal Order Divergence Test",
+      "verbatim_quote": "Exercise 1.5. Ben Bitdiddle has invented a test to determine whether the interpreter he is faced with is using applicative-order evaluation or normal-order evaluation.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.6/b33#0:167",
+      "summary": "Classic diagnostic: `(test 0 (p))` diverges infinitely in applicative order (evaluating `(p)` upfront) but returns `0` in normal order.",
+      "keywords": [
+        "Exercise 1.5",
+        "applicative-order",
+        "normal-order",
+        "termination"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "insight:and-or-special-forms",
+      "section_id": "ch1/sec1.1.6",
+      "node_type": "AuthorInsight",
+      "title": "`and`/`or` Are Special Forms While `not` Is an Ordinary Procedure",
+      "verbatim_quote": "Notice that and and or are special forms, not procedures, because the subexpressions are not necessarily all evaluated. Not is an ordinary procedure.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.6/b20#0:149",
+      "summary": "Short-circuiting requires skipping unevaluated operands, which only special forms can do; `not` always needs its single argument evaluated.",
+      "keywords": [
+        "and",
+        "or",
+        "not",
+        "short-circuit",
+        "special form"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 0,
+      "fan_out": 0
+    },
+    {
+      "id": "term:cond-and-if",
+      "section_id": "ch1/sec1.1.6",
+      "node_type": "TermDefinition",
+      "title": "Conditional Special Forms (`cond` and `if`)",
+      "verbatim_quote": "This construct is called a case analysis , and there is a special form in Lisp for notating such a case analysis. It is called cond",
+      "anchor_uri": "book://sicp/ch1/sec1.1.6/b1#0:131",
+      "summary": "Special forms enabling case analysis by evaluating predicates sequentially and evaluating only the chosen consequent branch.",
+      "keywords": [
+        "cond",
+        "if",
+        "case analysis",
+        "predicate"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 1,
+      "fan_out": 1
+    },
+    {
+      "id": "antipattern:new-if-recursion-trap",
+      "section_id": "ch1/sec1.1.7",
+      "node_type": "AntiPattern",
+      "title": "Exercise 1.6 Trap: Defining `new-if` as an Ordinary Procedure",
+      "verbatim_quote": "Exercise 1.6. Alyssa P. Hacker doesn't see why if needs to be provided as a special form.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.7/b21#0:89",
+      "summary": "Under applicative-order evaluation, calling ordinary procedure `new-if` inside recursive `sqrt-iter` evaluates the recursive branch unconditionally, causing infinite recursion.",
+      "keywords": [
+        "new-if",
+        "applicative-order",
+        "infinite recursion",
+        "Exercise 1.6"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "exercise:1.7-floating-point-tolerance",
+      "section_id": "ch1/sec1.1.7",
+      "node_type": "Exercise",
+      "title": "Exercise 1.7: Fixed Tolerance Failure on Very Small/Large Numbers",
+      "verbatim_quote": "Exercise 1.7. The good-enough? test used in computing square roots will not be very effective for finding the square roots of very small numbers.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.7/b28#0:145",
+      "summary": "Absolute tolerance `0.001` fails for tiny numbers (stops too early) and huge numbers (precision cannot resolve 0.001, looping forever); relative change fixes it.",
+      "keywords": [
+        "Exercise 1.7",
+        "floating-point",
+        "good-enough?"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 0,
+      "fan_out": 0
+    },
+    {
+      "id": "insight:declarative-vs-imperative",
+      "section_id": "ch1/sec1.1.7",
+      "node_type": "AuthorInsight",
+      "title": "Declarative Knowledge (What Is) vs. Imperative Knowledge (How To)",
+      "verbatim_quote": "the general distinction between describing properties of things and describing how to do things, or, as it is sometimes referred to, the distinction between declarative knowledge and imperative knowledge.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.7/b5#63:267",
+      "summary": "Mathematics typically states declarative properties (what a square root satisfies); computer science requires effective imperative procedures (how to compute it, e.g., Newton's successive approximation).",
+      "keywords": [
+        "declarative knowledge",
+        "imperative knowledge",
+        "Newton's method"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 1,
+      "fan_out": 0
+    },
+    {
+      "id": "insight:procedural-abstraction-black-box",
+      "section_id": "ch1/sec1.1.8",
+      "node_type": "AuthorInsight",
+      "title": "Procedural Abstraction Suppresses Implementation Detail",
+      "verbatim_quote": "So a procedure definition should be able to suppress detail.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.8/b5#0:60",
+      "summary": "A well-decomposed subprocedure is a black box: callers rely only on what it computes, never on how it computes it or what local parameter names it chose.",
+      "keywords": [
+        "black-box abstraction",
+        "decomposition",
+        "detail suppression"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 1,
+      "fan_out": 0
+    },
+    {
+      "id": "mechanism:block-structure-lexical-scoping",
+      "section_id": "ch1/sec1.1.8",
+      "node_type": "Mechanism",
+      "title": "Block Structure and Lexical Scoping",
+      "verbatim_quote": "Such nesting of definitions, called block structure , is basically the right solution to the simplest name-packaging problem.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.8/b18#0:125",
+      "summary": "Nesting helper definitions inside `sqrt` hides internal helpers from the global namespace and lets them inherit `x` directly as a lexically scoped free variable.",
+      "keywords": [
+        "block structure",
+        "lexical scoping",
+        "internal definitions"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "term:bound-vs-free-variables",
+      "section_id": "ch1/sec1.1.8",
+      "node_type": "TermDefinition",
+      "title": "Bound Variables, Free Variables, and Scope",
+      "verbatim_quote": "Such a name is called a bound variable , and we say that the procedure definition binds its formal parameters.",
+      "anchor_uri": "book://sicp/ch1/sec1.1.8/b12#149:259",
+      "summary": "Formal parameters are bound within the procedure body (their scope) and can be renamed freely; unbound names are free variables whose meaning depends on the enclosing scope.",
+      "keywords": [
+        "bound variable",
+        "free variable",
+        "scope",
+        "capture"
+      ],
+      "origin": "db_committed",
+      "cluster": "1.1 Elements",
+      "fan_in": 2,
+      "fan_out": 1
+    },
+    {
+      "id": "insight:procedure-local-process-global",
+      "section_id": "ch1/sec1.2",
+      "node_type": "AuthorInsight",
+      "title": "Procedures Describe Local Evolution; Processes Are Global",
+      "verbatim_quote": "A procedure is a pattern for the local evolution of a computational process. It specifies how each stage of the process is built upon the previous stage.",
+      "anchor_uri": "book://sicp/ch1/sec1.2/b2",
+      "summary": "Knowing syntax is like knowing chess piece moves; becoming a programmer requires visualizing the global shape and resource consumption of the process a procedure generates.",
+      "keywords": [
+        "procedure",
+        "process",
+        "local evolution",
+        "global behavior",
+        "visualization"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "term:recursive-process",
+      "section_id": "ch1/sec1.2.1",
+      "node_type": "TermDefinition",
+      "title": "Linear Recursive Process (Deferred Operations)",
+      "verbatim_quote": "This type of process, characterized by a chain of deferred operations, is called a recursive process .",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b13",
+      "summary": "A process whose evaluation expands as it accumulates deferred operations and then contracts as those operations execute, requiring O(n) hidden interpreter state.",
+      "keywords": [
+        "recursive process",
+        "deferred operations",
+        "expansion",
+        "contraction",
+        "linear recursion"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 5,
+      "fan_out": 1
+    },
+    {
+      "id": "term:iterative-process",
+      "section_id": "ch1/sec1.2.1",
+      "node_type": "TermDefinition",
+      "title": "Linear Iterative Process (Fixed State Variables)",
+      "verbatim_quote": "In general, an iterative process is one whose state can be summarized by a fixed number of state variables , together with a fixed rule that describes how the state variables should be updated as the process moves from state to state and an (optional) end test that specifies conditions under which the process should terminate.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b14",
+      "summary": "A process whose complete state lives in a fixed set of program variables, so execution can pause and resume with zero hidden stack information.",
+      "keywords": [
+        "iterative process",
+        "state variables",
+        "update rule",
+        "constant space"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 5,
+      "fan_out": 1
+    },
+    {
+      "id": "antipattern:recursive-procedure-vs-process",
+      "section_id": "ch1/sec1.2.1",
+      "node_type": "AntiPattern",
+      "title": "Confusing Recursive Procedure (Syntax) with Recursive Process (Runtime)",
+      "verbatim_quote": "In contrasting iteration and recursion, we must be careful not to confuse the notion of a recursive process with the notion of a recursive procedure .",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b16",
+      "summary": "A procedure that calls itself syntactically (like fact-iter) is a recursive procedure, yet it can generate an iterative process if all state is passed forward without deferred operations.",
+      "keywords": [
+        "recursive procedure",
+        "recursive process",
+        "syntax vs runtime",
+        "fact-iter"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "mechanism:tail-recursion",
+      "section_id": "ch1/sec1.2.1",
+      "node_type": "Mechanism",
+      "title": "Tail-Recursive Implementation",
+      "verbatim_quote": "It will execute an iterative process in constant space, even if the iterative process is described by a recursive procedure. An implementation with this property is called tail-recursive .",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b17",
+      "summary": "Because Scheme guarantees tail-call optimization, iterative processes need no special for/while loop syntax \u2014 ordinary procedure calls execute in constant space.",
+      "keywords": [
+        "tail-recursive",
+        "constant space",
+        "tail call",
+        "syntactic sugar"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "exercise:1.10-ackermann",
+      "section_id": "ch1/sec1.2.1",
+      "node_type": "Exercise",
+      "title": "Exercise 1.10: Ackermann's Function Growth",
+      "verbatim_quote": "The following procedure computes a mathematical function called Ackermann's function.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b21",
+      "summary": "Tiny doubly-recursive Scheme definitions can express explosive hyper-operations: (A 0 n)=2n, (A 1 n)=2^n, and (A 2 n)=tetration (power tower of 2s).",
+      "keywords": [
+        "Ackermann",
+        "double recursion",
+        "tetration",
+        "exercise 1.10"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "mechanism:tree-recursion",
+      "section_id": "ch1/sec1.2.2",
+      "node_type": "Mechanism",
+      "title": "Tree Recursion",
+      "verbatim_quote": "In general, the number of steps required by a tree-recursive process will be proportional to the number of nodes in the tree, while the space required will be proportional to the maximum depth of the tree.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.2/b9",
+      "summary": "When a procedure invokes itself multiple times per step, its trace branches into a tree: steps scale with total nodes (often exponential), while space scales only with maximum depth (often linear).",
+      "keywords": [
+        "tree recursion",
+        "Fibonacci",
+        "branching",
+        "time vs space"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 3,
+      "fan_out": 1
+    },
+    {
+      "id": "proposition:fibonacci-golden-ratio",
+      "section_id": "ch1/sec1.2.2",
+      "node_type": "Proposition",
+      "title": "Golden Ratio Bound on Fibonacci Tree Recursion",
+      "verbatim_quote": "is the golden ratio , which satisfies the equation",
+      "anchor_uri": "book://sicp/ch1/sec1.2.2/b7",
+      "summary": "Naive tree-recursive (fib n) performs Fib(n+1) leaf calls, growing exponentially like phi^n where phi = (1 + sqrt(5))/2 \u2248 1.6180, whereas iterative fib-iter runs in linear steps.",
+      "keywords": [
+        "golden ratio",
+        "phi",
+        "exponential growth",
+        "redundant computation"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 2,
+      "fan_out": 1
+    },
+    {
+      "id": "insight:count-change-clarity-vs-efficiency",
+      "section_id": "ch1/sec1.2.2",
+      "node_type": "AuthorInsight",
+      "title": "Tree Recursion: Clear Specification vs. Redundant Work",
+      "verbatim_quote": "The observation that a tree-recursive process may be highly inefficient but often easy to specify and understand has led people to propose that one could get the best of both worlds by designing a \u201csmart compiler\u201d that could transform tree-recursive procedures into more efficient",
+      "anchor_uri": "book://sicp/ch1/sec1.2.2/b29",
+      "summary": "count-change cleanly partitions all ways to make change into 'without first coin' plus 'using first coin', yielding 292 ways for $1.00 \u2014 illustrating why tree recursion excels for design and hierarchical data despite redundant calls.",
+      "keywords": [
+        "count-change",
+        "specification",
+        "redundancy",
+        "hierarchical data"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "term:order-of-growth-theta",
+      "section_id": "ch1/sec1.2.3",
+      "node_type": "TermDefinition",
+      "title": "Order of Growth (Theta Notation)",
+      "verbatim_quote": "We say that R ( n ) has order of growth \u03b8( f ( n )), written R ( n ) = \u03b8( f ( n )) (pronounced \u201ctheta of f ( n )\u201d), if there are positive constants k 1 and k 2 independent of n such that",
+      "anchor_uri": "book://sicp/ch1/sec1.2.3/b2",
+      "summary": "A coarse asymptotic bound (k1*f(n) <= R(n) <= k2*f(n)) capturing how time or space scales with problem size n, ignoring constant factors.",
+      "keywords": [
+        "order of growth",
+        "theta notation",
+        "asymptotic",
+        "time",
+        "space"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 3,
+      "fan_out": 3
+    },
+    {
+      "id": "exercise:1.15-sine-growth",
+      "section_id": "ch1/sec1.2.3",
+      "node_type": "Exercise",
+      "title": "Exercise 1.15: Logarithmic Growth via Angle Tripling",
+      "verbatim_quote": "What is the order of growth in space and number of steps (as a function of a ) used by the process generated by the sine procedure when (sine a) is evaluated?",
+      "anchor_uri": "book://sicp/ch1/sec1.2.3/b11",
+      "summary": "Because each recursive call divides the angle by 3 until |angle| <= 0.1, (sine 12.15) applies p 5 times and both space and steps grow as Theta(log a).",
+      "keywords": [
+        "sine",
+        "logarithmic",
+        "theta(log n)",
+        "exercise 1.15"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "mechanism:successive-squaring",
+      "section_id": "ch1/sec1.2.4",
+      "node_type": "Mechanism",
+      "title": "Successive Squaring (Logarithmic Exponentiation)",
+      "verbatim_quote": "The process evolved by fast-expt grows logarithmically with n in both space and number of steps.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.4/b15",
+      "summary": "Using b^n = (b^(n/2))^2 for even n doubles the reachable exponent with each extra multiplication, cutting n=1000 from 1000 steps down to just 14 multiplications \u2014 Theta(log n).",
+      "keywords": [
+        "successive squaring",
+        "fast-expt",
+        "theta(log n)",
+        "exponentiation"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 2,
+      "fan_out": 1
+    },
+    {
+      "id": "insight:invariant-quantity-iteration",
+      "section_id": "ch1/sec1.2.4",
+      "node_type": "AuthorInsight",
+      "title": "State Invariants for Iterative Algorithms",
+      "verbatim_quote": "keep, along with the exponent n and the base b , an additional state variable a , and define the state transformation in such a way that the product a b n is unchanged from state to state.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.4/b17",
+      "summary": "Defining an invariant quantity that stays constant across state transitions (e.g., a*b^n in Exercise 1.16) is a powerful general technique for deriving correct iterative algorithms.",
+      "keywords": [
+        "loop invariant",
+        "state variable",
+        "iterative exponentiation",
+        "exercise 1.16"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "mechanism:euclid-gcd",
+      "section_id": "ch1/sec1.2.5",
+      "node_type": "Mechanism",
+      "title": "Euclid's Algorithm for GCD",
+      "verbatim_quote": "The idea of the algorithm is based on the observation that, if r is the remainder when a is divided by b , then the common divisors of a and b are precisely the same as the common divisors of b and r .",
+      "anchor_uri": "book://sicp/ch1/sec1.2.5/b1",
+      "summary": "Repeatedly applying GCD(a, b) = GCD(b, remainder(a, b)) yields an iterative process that converges in Theta(log n) steps.",
+      "keywords": [
+        "Euclid",
+        "GCD",
+        "remainder",
+        "iterative process"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 2,
+      "fan_out": 1
+    },
+    {
+      "id": "proposition:lames-theorem",
+      "section_id": "ch1/sec1.2.5",
+      "node_type": "Proposition",
+      "title": "Lam\u00e9's Theorem (GCD\u2013Fibonacci Link)",
+      "verbatim_quote": "Lam\u00e9's Theorem: If Euclid's Algorithm requires k steps to compute the GCD of some pair, then the smaller number in the pair must be greater than or equal to the k th Fibonacci number.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.5/b9",
+      "summary": "Because Fibonacci numbers grow like phi^k / sqrt(5), Lam\u00e9's Theorem proves Euclid's Algorithm runs in Theta(log n) steps in the worst case.",
+      "keywords": [
+        "Lame theorem",
+        "Fibonacci",
+        "worst-case bound",
+        "theta(log n)"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "exercise:1.20-normal-order-gcd",
+      "section_id": "ch1/sec1.2.5",
+      "node_type": "Exercise",
+      "title": "Exercise 1.20: Normal-Order Blowup in (gcd 206 40)",
+      "verbatim_quote": "Using the substitution method (for normal order), illustrate the process generated in evaluating (gcd 206 40) and indicate the remainder operations that are actually performed.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.5/b11",
+      "summary": "The process a procedure generates depends on the interpreter's evaluation order: applicative order executes remainder 4 times on (gcd 206 40), whereas normal order defers and duplicates expressions, performing 18 remainder operations.",
+      "keywords": [
+        "normal order",
+        "applicative order",
+        "gcd",
+        "remainder count",
+        "exercise 1.20"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "mechanism:smallest-divisor-sqrt",
+      "section_id": "ch1/sec1.2.6",
+      "node_type": "Mechanism",
+      "title": "Deterministic Primality Test via sqrt(n) Divisor Search",
+      "verbatim_quote": "The end test for find-divisor is based on the fact that if n is not prime it must have a divisor less than or equal to \u221a n .",
+      "anchor_uri": "book://sicp/ch1/sec1.2.6/b5",
+      "summary": "Testing consecutive divisors only up to sqrt(n) checks primality with 100% certainty in Theta(sqrt(n)) steps.",
+      "keywords": [
+        "primality",
+        "smallest-divisor",
+        "sqrt(n)",
+        "deterministic"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "proposition:fermats-little-theorem",
+      "section_id": "ch1/sec1.2.6",
+      "node_type": "Proposition",
+      "title": "Fermat's Little Theorem & Probabilistic Testing",
+      "verbatim_quote": "Fermat's Little Theorem: If n is a prime number and a is any positive integer less than n , then a raised to the n th power is congruent to a modulo n .",
+      "anchor_uri": "book://sicp/ch1/sec1.2.6/b7",
+      "summary": "Enables the Theta(log n) Fermat primality test using expmod: failing guarantees n is composite, while passing gives high probabilistic confidence (except rare Carmichael numbers).",
+      "keywords": [
+        "Fermat",
+        "modular exponentiation",
+        "expmod",
+        "probabilistic algorithm"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 1,
+      "fan_out": 1
+    },
+    {
+      "id": "antipattern:carmichael-numbers",
+      "section_id": "ch1/sec1.2.6",
+      "node_type": "AntiPattern",
+      "title": "Carmichael Numbers Fooling the Fermat Test",
+      "verbatim_quote": "There do exist numbers that fool the Fermat test: numbers n that are not prime and yet have the property that a n is congruent to a modulo n for all integers a < n .",
+      "anchor_uri": "book://sicp/ch1/sec1.2.6/b18",
+      "summary": "Composite numbers like 561, 1105, 1729, 2465, 2821, and 6601 pass the Fermat test for every coprime base; stronger variants such as Miller-Rabin (Exercise 1.28) close this loophole.",
+      "keywords": [
+        "Carmichael numbers",
+        "Fermat test",
+        "Miller-Rabin",
+        "false positive"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "antipattern:louis-expmod-tree-trap",
+      "section_id": "ch1/sec1.2.6",
+      "node_type": "AntiPattern",
+      "title": "Exercise 1.26 Trap: Explicit Multiplication Breaks O(log n) expmod",
+      "verbatim_quote": "By writing the procedure like that, you have transformed the \u03b8( log n ) process into a \u03b8( n ) process.",
+      "anchor_uri": "book://sicp/ch1/sec1.2.6/b31",
+      "summary": "Under applicative-order evaluation, replacing (square (expmod ...)) with (* (expmod ...) (expmod ...)) evaluates the recursive call twice at every even step, turning linear-depth recursion into a full binary tree of Theta(n) calls.",
+      "keywords": [
+        "expmod",
+        "tree recursion trap",
+        "applicative order",
+        "exercise 1.26"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.2 Processes",
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "term:higher-order-procedure",
+      "section_id": "ch1/sec1.3",
+      "node_type": "TermDefinition",
+      "title": "Higher-Order Procedures",
+      "verbatim_quote": "Procedures that manipulate procedures are called higher-order procedures .",
+      "anchor_uri": "book://sicp/ch1/sec1.3/b5",
+      "summary": "Procedures that accept procedures as arguments or return procedures as values, allowing programmers to name and reuse general computational patterns rather than only numeric operations.",
+      "keywords": [
+        "higher-order procedure",
+        "abstraction",
+        "expressive power"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.3 Higher-Order",
+      "fan_in": 4,
+      "fan_out": 2
+    },
+    {
+      "id": "mechanism:sum-abstraction",
+      "section_id": "ch1/sec1.3.1",
+      "node_type": "Mechanism",
+      "title": "Procedural Parameterization (Sigma / sum Pattern)",
+      "verbatim_quote": "Similarly, as program designers, we would like our language to be powerful enough so that we can write a procedure that expresses the concept of summation itself rather than only procedures that compute particular sums.",
+      "anchor_uri": "book://sicp/ch1/sec1.3.1/b11",
+      "summary": "Replacing hard-coded slots in a repeated template with formal procedure parameters (term, next) captures summation directly and powers sum-integers, sum-cubes, pi-sum, and numerical integration.",
+      "keywords": [
+        "sum",
+        "sigma notation",
+        "procedures as arguments",
+        "integral"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.3 Higher-Order",
+      "fan_in": 1,
+      "fan_out": 1
+    },
+    {
+      "id": "exercise:1.32-accumulate",
+      "section_id": "ch1/sec1.3.1",
+      "node_type": "Exercise",
+      "title": "Exercises 1.31\u20131.33: Accumulate & Filtered-Accumulate",
+      "verbatim_quote": "Show that sum and product (exercise 1.31 ) are both special cases of a still more general notion called accumulate that combines a collection of terms, using some general accumulation function:",
+      "anchor_uri": "book://sicp/ch1/sec1.3.1/b35",
+      "summary": "Abstracting the combiner and null-value unifies sum and product into accumulate (fold/reduce); adding a predicate yields filtered-accumulate for primes or totient products.",
+      "keywords": [
+        "accumulate",
+        "filtered-accumulate",
+        "fold",
+        "product",
+        "sum"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.3 Higher-Order",
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "term:lambda-expression",
+      "section_id": "ch1/sec1.3.2",
+      "node_type": "TermDefinition",
+      "title": "Lambda (Anonymous Procedure Special Form)",
+      "verbatim_quote": "In general, lambda is used to create procedures in the same way as define , except that no name is specified for the procedure:",
+      "anchor_uri": "book://sicp/ch1/sec1.3.2/b8",
+      "summary": "Creates a procedure value directly without binding it to a name in the environment; (define (plus4 x) (+ x 4)) is strictly equivalent to (define plus4 (lambda (x) (+ x 4))).",
+      "keywords": [
+        "lambda",
+        "anonymous procedure",
+        "special form",
+        "define equivalence"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.3 Higher-Order",
+      "fan_in": 2,
+      "fan_out": 2
+    },
+    {
+      "id": "mechanism:let-syntactic-sugar",
+      "section_id": "ch1/sec1.3.2",
+      "node_type": "Mechanism",
+      "title": "let as Syntactic Sugar for Lambda Application",
+      "verbatim_quote": "No new mechanism is required in the interpreter in order to provide local variables. A let expression is simply syntactic sugar for the underlying lambda application.",
+      "anchor_uri": "book://sicp/ch1/sec1.3.2/b34",
+      "summary": "let binds local variables by wrapping the body in an immediate lambda application. Crucially, the initializer expressions are evaluated outside the let's scope, not inside it.",
+      "keywords": [
+        "let",
+        "syntactic sugar",
+        "local variables",
+        "lexical scope"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.3 Higher-Order",
+      "fan_in": 1,
+      "fan_out": 2
+    },
+    {
+      "id": "exercise:1.34-self-application",
+      "section_id": "ch1/sec1.3.2",
+      "node_type": "Exercise",
+      "title": "Exercise 1.34: Self-Application Trap (f f)",
+      "verbatim_quote": "What happens if we (perversely) ask the interpreter to evaluate the combination (f f) ? Explain.",
+      "anchor_uri": "book://sicp/ch1/sec1.3.2/b45",
+      "summary": "With (define (f g) (g 2)), (f f) reduces to (f 2), which reduces to (2 2) \u2014 crashing because 2 is a number, not an applicable procedure.",
+      "keywords": [
+        "self-application",
+        "type error",
+        "substitution",
+        "exercise 1.34"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.3 Higher-Order",
+      "fan_in": 0,
+      "fan_out": 1
+    },
+    {
+      "id": "mechanism:half-interval-method",
+      "section_id": "ch1/sec1.3.3",
+      "node_type": "Mechanism",
+      "title": "Half-Interval Root Finding (Bisection)",
+      "verbatim_quote": "The half-interval method is a simple but powerful technique for finding roots of an equation f ( x ) = 0, where f is a continuous function.",
+      "anchor_uri": "book://sicp/ch1/sec1.3.3/b1",
+      "summary": "Given endpoints where f(a) and f(b) have opposite signs, bisection halves the interval in O(log(L/tolerance)) steps to approximate roots such as pi (sin x = 0 between 2 and 4).",
+      "keywords": [
+        "half-interval",
+        "bisection",
+        "root finding",
+        "continuous function"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.3 Higher-Order",
+      "fan_in": 0,
+      "fan_out": 2
+    },
+    {
+      "id": "mechanism:fixed-point-and-damping",
+      "section_id": "ch1/sec1.3.3",
+      "node_type": "Mechanism",
+      "title": "Fixed-Point Search & Average Damping",
+      "verbatim_quote": "This approach of averaging successive approximations to a solution, a technique we that we call average damping , often aids the convergence of fixed-point searches.",
+      "anchor_uri": "book://sicp/ch1/sec1.3.3/b26",
+      "summary": "Repeatedly applying f converges to f(x)=x for many functions, but y -> x/y oscillates endlessly between y1 and x/y1; averaging y and x/y damps the oscillation and reproduces Newton's sqrt.",
+      "keywords": [
+        "fixed point",
+        "average damping",
+        "oscillation",
+        "convergence"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.3 Higher-Order",
+      "fan_in": 1,
+      "fan_out": 2
+    },
+    {
+      "id": "mechanism:procedure-transformers",
+      "section_id": "ch1/sec1.3.4",
+      "node_type": "Mechanism",
+      "title": "Procedure Transformers (average-damp, deriv, newton-transform)",
+      "verbatim_quote": "We can express this general idea itself as a procedure:",
+      "anchor_uri": "book://sicp/ch1/sec1.3.4/b23",
+      "summary": "Returning lambdas lets us build composable operators on functions \u2014 unifying both average-damped sqrt and Newton's method as instances of (fixed-point-of-transform g transform guess).",
+      "keywords": [
+        "average-damp",
+        "deriv",
+        "newton-transform",
+        "fixed-point-of-transform"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.3 Higher-Order",
+      "fan_in": 1,
+      "fan_out": 2
+    },
+    {
+      "id": "foundation:first-class-status",
+      "section_id": "ch1/sec1.3.4",
+      "node_type": "Foundation",
+      "title": "First-Class Status in Programming Languages",
+      "verbatim_quote": "Elements with the fewest restrictions are said to have first-class status.",
+      "anchor_uri": "book://sicp/ch1/sec1.3.4/b32",
+      "summary": "First-class elements may be named by variables, passed as arguments, returned as results, and stored in data structures. Granting procedures full first-class status gives Lisp enormous expressive power.",
+      "keywords": [
+        "first-class",
+        "rights and privileges",
+        "procedures as values",
+        "Lisp"
+      ],
+      "origin": "llm_distilled",
+      "cluster": "1.3 Higher-Order",
+      "fan_in": 0,
+      "fan_out": 2
+    }
+  ],
+  "edges": [
+    {
+      "section_id": "ch1/sec1",
+      "source": "insight:sorcerer-spirit-metaphor",
+      "type": "EXEMPLIFIES",
+      "target": "term:computational-process",
+      "anchor_uri": "book://sicp/ch1/sec1/b4#0:74",
+      "rationale": "Uses the spirit metaphor to characterize computational processes.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1",
+      "source": "foundation:three-mechanisms",
+      "type": "REQUIRES",
+      "target": "term:computational-process",
+      "anchor_uri": "book://sicp/ch1/sec1.1/b0#103:177",
+      "rationale": "Language mechanisms exist to describe computational processes.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1",
+      "source": "insight:language-as-framework",
+      "type": "DERIVES",
+      "target": "foundation:three-mechanisms",
+      "anchor_uri": "book://sicp/ch1/sec1.1/b3#0:88",
+      "rationale": "The three mechanisms operationalize the language framework.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.1",
+      "source": "term:combination",
+      "type": "REQUIRES",
+      "target": "foundation:three-mechanisms",
+      "anchor_uri": "book://sicp/ch1/sec1.1.1/b7#27:156",
+      "rationale": "Combinations realize means of combination.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.1",
+      "source": "term:prefix-notation",
+      "type": "EXEMPLIFIES",
+      "target": "term:combination",
+      "anchor_uri": "book://sicp/ch1/sec1.1.1/b10#0:135",
+      "rationale": "Prefix notation gives combinations unambiguous syntax.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.2",
+      "source": "term:define-abstraction",
+      "type": "REQUIRES",
+      "target": "term:combination",
+      "anchor_uri": "book://sicp/ch1/sec1.1.2/b7#0:54",
+      "rationale": "Define names the results of combinations.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.2",
+      "source": "term:define-abstraction",
+      "type": "REQUIRES",
+      "target": "term:environment",
+      "anchor_uri": "book://sicp/ch1/sec1.1.2/b8#112:204",
+      "rationale": "Naming requires an environment to persist bindings.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.3",
+      "source": "mechanism:eval-combination",
+      "type": "REQUIRES",
+      "target": "term:combination",
+      "anchor_uri": "book://sicp/ch1/sec1.1.3/b2#0:217",
+      "rationale": "Defines how combinations are evaluated.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.3",
+      "source": "mechanism:eval-combination",
+      "type": "REQUIRES",
+      "target": "term:environment",
+      "anchor_uri": "book://sicp/ch1/sec1.1.3/b2#0:217",
+      "rationale": "Primitive symbol lookup terminates in the environment.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.3",
+      "source": "term:special-form",
+      "type": "CONTRADICTS_OR_REFINES",
+      "target": "mechanism:eval-combination",
+      "anchor_uri": "book://sicp/ch1/sec1.1.3/b13#0:73",
+      "rationale": "Special forms are explicit exceptions to the general evaluation rule.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.4",
+      "source": "term:compound-procedure",
+      "type": "REQUIRES",
+      "target": "term:define-abstraction",
+      "anchor_uri": "book://sicp/ch1/sec1.1.4/b11#0:50",
+      "rationale": "Extends naming from values to parameterized operations.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.4",
+      "source": "insight:uniform-procedure-use",
+      "type": "DERIVES",
+      "target": "term:compound-procedure",
+      "anchor_uri": "book://sicp/ch1/sec1.1.4/b21#0:77",
+      "rationale": "Compound procedures compose identically to primitives.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.5",
+      "source": "mechanism:substitution-model",
+      "type": "REQUIRES",
+      "target": "term:compound-procedure",
+      "anchor_uri": "book://sicp/ch1/sec1.1.5/b2#0:145",
+      "rationale": "Explains how compound procedures are applied.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.5",
+      "source": "mechanism:substitution-model",
+      "type": "REQUIRES",
+      "target": "mechanism:eval-combination",
+      "anchor_uri": "book://sicp/ch1/sec1.1.5/b2#0:145",
+      "rationale": "Extends combination evaluation to compound operators.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.5",
+      "source": "proposition:applicative-vs-normal",
+      "type": "DERIVES",
+      "target": "mechanism:substitution-model",
+      "anchor_uri": "book://sicp/ch1/sec1.1.5/b29#0:252",
+      "rationale": "Two distinct reduction orders within the substitution model.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.6",
+      "source": "term:cond-and-if",
+      "type": "REQUIRES",
+      "target": "term:special-form",
+      "anchor_uri": "book://sicp/ch1/sec1.1.6/b1#0:131",
+      "rationale": "Conditionals must delay evaluation of untaken branches.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.6",
+      "source": "exercise:1.5-ben-bitdiddle",
+      "type": "TESTS",
+      "target": "proposition:applicative-vs-normal",
+      "anchor_uri": "book://sicp/ch1/sec1.1.6/b33#0:167",
+      "rationale": "Tests whether the learner truly grasps applicative vs. normal order.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.7",
+      "source": "antipattern:new-if-recursion-trap",
+      "type": "TESTS",
+      "target": "term:cond-and-if",
+      "anchor_uri": "book://sicp/ch1/sec1.1.7/b21#0:89",
+      "rationale": "Proves why `if` must be a special form under applicative order.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.7",
+      "source": "antipattern:new-if-recursion-trap",
+      "type": "REQUIRES",
+      "target": "proposition:applicative-vs-normal",
+      "anchor_uri": "book://sicp/ch1/sec1.1.7/b21#0:89",
+      "rationale": "Failure occurs specifically because of applicative-order argument evaluation.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.8",
+      "source": "mechanism:block-structure-lexical-scoping",
+      "type": "REQUIRES",
+      "target": "term:bound-vs-free-variables",
+      "anchor_uri": "book://sicp/ch1/sec1.1.8/b18#0:125",
+      "rationale": "Lexical scoping relies on free variables resolving to enclosing bound parameters.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.8",
+      "source": "term:bound-vs-free-variables",
+      "type": "REQUIRES",
+      "target": "term:compound-procedure",
+      "anchor_uri": "book://sicp/ch1/sec1.1.8/b12#149:259",
+      "rationale": "Procedure definitions establish parameter binding scope.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.1.8",
+      "source": "mechanism:block-structure-lexical-scoping",
+      "type": "EXEMPLIFIES",
+      "target": "insight:procedural-abstraction-black-box",
+      "anchor_uri": "book://sicp/ch1/sec1.1.8/b18#0:125",
+      "rationale": "Internal definitions package helper details inside the black box.",
+      "confidence": "EXTRACTED",
+      "origin": "db_committed"
+    },
+    {
+      "section_id": "ch1/sec1.2",
+      "source": "insight:procedure-local-process-global",
+      "type": "REQUIRES",
+      "target": "term:computational-process",
+      "anchor_uri": "book://sicp/ch1/sec1.2/b2",
+      "rationale": "Visualizing global process shape depends on understanding what a computational process is.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2",
+      "source": "insight:procedure-local-process-global",
+      "type": "REQUIRES",
+      "target": "mechanism:substitution-model",
+      "anchor_uri": "book://sicp/ch1/sec1.2/b2",
+      "rationale": "The substitution model is the microscope used to inspect local evolution.",
+      "confidence": "INFERRED"
+    },
+    {
+      "section_id": "ch1/sec1.2.1",
+      "source": "term:recursive-process",
+      "type": "REQUIRES",
+      "target": "mechanism:substitution-model",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b4",
+      "rationale": "Deferred operation chains are revealed directly by substitution-model traces.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.1",
+      "source": "term:iterative-process",
+      "type": "CONTRADICTS_OR_REFINES",
+      "target": "term:recursive-process",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b14",
+      "rationale": "Fixed state variables replace growing deferred-operation chains.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.1",
+      "source": "antipattern:recursive-procedure-vs-process",
+      "type": "TESTS",
+      "target": "term:iterative-process",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b16",
+      "rationale": "Tests whether the learner separates syntactic self-reference from runtime process shape.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.1",
+      "source": "antipattern:recursive-procedure-vs-process",
+      "type": "TESTS",
+      "target": "term:recursive-process",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b16",
+      "rationale": "Prevents conflating a recursive procedure definition with a recursive process.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.1",
+      "source": "mechanism:tail-recursion",
+      "type": "REQUIRES",
+      "target": "term:iterative-process",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b17",
+      "rationale": "Tail-call optimization executes iterative processes described by recursive procedures in O(1) space.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.1",
+      "source": "exercise:1.10-ackermann",
+      "type": "EXEMPLIFIES",
+      "target": "term:recursive-process",
+      "anchor_uri": "book://sicp/ch1/sec1.2.1/b21",
+      "rationale": "Demonstrates extreme nested deferred operations.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.2",
+      "source": "mechanism:tree-recursion",
+      "type": "REQUIRES",
+      "target": "term:recursive-process",
+      "anchor_uri": "book://sicp/ch1/sec1.2.2/b0",
+      "rationale": "Tree recursion generalizes single-chain deferred recursion to branching trees.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.2",
+      "source": "proposition:fibonacci-golden-ratio",
+      "type": "DERIVES",
+      "target": "mechanism:tree-recursion",
+      "anchor_uri": "book://sicp/ch1/sec1.2.2/b7",
+      "rationale": "Quantifies the exponential step count of naive tree-recursive Fibonacci.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.2",
+      "source": "insight:count-change-clarity-vs-efficiency",
+      "type": "EXEMPLIFIES",
+      "target": "mechanism:tree-recursion",
+      "anchor_uri": "book://sicp/ch1/sec1.2.2/b29",
+      "rationale": "Illustrates how tree recursion mirrors problem structure cleanly even when inefficient.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.3",
+      "source": "term:order-of-growth-theta",
+      "type": "REQUIRES",
+      "target": "term:recursive-process",
+      "anchor_uri": "book://sicp/ch1/sec1.2.3/b4",
+      "rationale": "Formalizes the O(n) time/space cost of linear recursion.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.3",
+      "source": "term:order-of-growth-theta",
+      "type": "REQUIRES",
+      "target": "term:iterative-process",
+      "anchor_uri": "book://sicp/ch1/sec1.2.3/b4",
+      "rationale": "Formalizes the O(n) time and O(1) space cost of linear iteration.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.3",
+      "source": "term:order-of-growth-theta",
+      "type": "REQUIRES",
+      "target": "proposition:fibonacci-golden-ratio",
+      "anchor_uri": "book://sicp/ch1/sec1.2.3/b4",
+      "rationale": "Classifies naive Fibonacci as Theta(phi^n) steps and Theta(n) space.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.3",
+      "source": "exercise:1.15-sine-growth",
+      "type": "TESTS",
+      "target": "term:order-of-growth-theta",
+      "anchor_uri": "book://sicp/ch1/sec1.2.3/b11",
+      "rationale": "Checks ability to identify logarithmic order of growth from input division by 3.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.4",
+      "source": "mechanism:successive-squaring",
+      "type": "REQUIRES",
+      "target": "term:order-of-growth-theta",
+      "anchor_uri": "book://sicp/ch1/sec1.2.4/b15",
+      "rationale": "Successive squaring achieves Theta(log n) improvement over Theta(n) expt.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.4",
+      "source": "insight:invariant-quantity-iteration",
+      "type": "REQUIRES",
+      "target": "term:iterative-process",
+      "anchor_uri": "book://sicp/ch1/sec1.2.4/b17",
+      "rationale": "State invariants guide the design of iterative state-update rules.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.4",
+      "source": "insight:invariant-quantity-iteration",
+      "type": "REQUIRES",
+      "target": "mechanism:successive-squaring",
+      "anchor_uri": "book://sicp/ch1/sec1.2.4/b17",
+      "rationale": "Turns recursive fast-expt into an O(1)-space iterative algorithm.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.5",
+      "source": "mechanism:euclid-gcd",
+      "type": "EXEMPLIFIES",
+      "target": "term:iterative-process",
+      "anchor_uri": "book://sicp/ch1/sec1.2.5/b7",
+      "rationale": "Tail-recursive gcd generates an iterative process with O(1) space.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.5",
+      "source": "proposition:lames-theorem",
+      "type": "DERIVES",
+      "target": "mechanism:euclid-gcd",
+      "anchor_uri": "book://sicp/ch1/sec1.2.5/b9",
+      "rationale": "Provides the formal proof that Euclid's Algorithm runs in Theta(log n) steps.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.5",
+      "source": "proposition:lames-theorem",
+      "type": "REQUIRES",
+      "target": "proposition:fibonacci-golden-ratio",
+      "anchor_uri": "book://sicp/ch1/sec1.2.5/b10",
+      "rationale": "Connects GCD step count k directly to Fib(k) \u2248 phi^k / sqrt(5).",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.5",
+      "source": "exercise:1.20-normal-order-gcd",
+      "type": "TESTS",
+      "target": "proposition:applicative-vs-normal",
+      "anchor_uri": "book://sicp/ch1/sec1.2.5/b11",
+      "rationale": "Shows normal order causes 18 remainder evaluations vs 4 in applicative order.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.5",
+      "source": "exercise:1.20-normal-order-gcd",
+      "type": "REQUIRES",
+      "target": "mechanism:euclid-gcd",
+      "anchor_uri": "book://sicp/ch1/sec1.2.5/b11",
+      "rationale": "Uses gcd as the concrete trace vehicle.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.6",
+      "source": "mechanism:smallest-divisor-sqrt",
+      "type": "REQUIRES",
+      "target": "term:order-of-growth-theta",
+      "anchor_uri": "book://sicp/ch1/sec1.2.6/b5",
+      "rationale": "Bound at sqrt(n) produces Theta(sqrt(n)) growth.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.6",
+      "source": "proposition:fermats-little-theorem",
+      "type": "REQUIRES",
+      "target": "mechanism:successive-squaring",
+      "anchor_uri": "book://sicp/ch1/sec1.2.6/b12",
+      "rationale": "expmod mirrors fast-expt to keep modular exponentiation Theta(log n).",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.6",
+      "source": "antipattern:carmichael-numbers",
+      "type": "CONTRADICTS_OR_REFINES",
+      "target": "proposition:fermats-little-theorem",
+      "anchor_uri": "book://sicp/ch1/sec1.2.6/b18",
+      "rationale": "Refines the Fermat test claim by proving rare composites fool it for all bases.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.2.6",
+      "source": "antipattern:louis-expmod-tree-trap",
+      "type": "REQUIRES",
+      "target": "proposition:applicative-vs-normal",
+      "anchor_uri": "book://sicp/ch1/sec1.2.6/b31",
+      "rationale": "Applicative-order evaluation computes both duplicated recursive arguments.",
+      "confidence": "INFERRED"
+    },
+    {
+      "section_id": "ch1/sec1.2.6",
+      "source": "antipattern:louis-expmod-tree-trap",
+      "type": "REQUIRES",
+      "target": "mechanism:tree-recursion",
+      "anchor_uri": "book://sicp/ch1/sec1.2.6/b31",
+      "rationale": "Duplicating the call turns a Theta(log n) chain into a Theta(n) binary tree.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.3",
+      "source": "term:higher-order-procedure",
+      "type": "REQUIRES",
+      "target": "term:compound-procedure",
+      "anchor_uri": "book://sicp/ch1/sec1.3/b5",
+      "rationale": "Higher-order procedures elevate abstraction from numbers to procedures themselves.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.3",
+      "source": "term:higher-order-procedure",
+      "type": "REQUIRES",
+      "target": "insight:procedures-data-duality",
+      "anchor_uri": "book://sicp/ch1/sec1.3/b5",
+      "rationale": "Treating procedures as manipulable objects builds directly on the Ch 1.1 duality.",
+      "confidence": "INFERRED"
+    },
+    {
+      "section_id": "ch1/sec1.3.1",
+      "source": "mechanism:sum-abstraction",
+      "type": "REQUIRES",
+      "target": "term:higher-order-procedure",
+      "anchor_uri": "book://sicp/ch1/sec1.3.1/b11",
+      "rationale": "Passing term and next as parameters realizes higher-order abstraction.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.3.1",
+      "source": "exercise:1.32-accumulate",
+      "type": "DERIVES",
+      "target": "mechanism:sum-abstraction",
+      "anchor_uri": "book://sicp/ch1/sec1.3.1/b35",
+      "rationale": "Generalizes sum and product by parameterizing combiner and null-value.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.3.2",
+      "source": "term:lambda-expression",
+      "type": "REQUIRES",
+      "target": "term:special-form",
+      "anchor_uri": "book://sicp/ch1/sec1.3.2/b0",
+      "rationale": "lambda is a special form because its parameters and body are not evaluated immediately.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.3.2",
+      "source": "term:lambda-expression",
+      "type": "REQUIRES",
+      "target": "term:higher-order-procedure",
+      "anchor_uri": "book://sicp/ch1/sec1.3.2/b0",
+      "rationale": "Motivates anonymous inline procedures to avoid naming trivial helpers.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.3.2",
+      "source": "mechanism:let-syntactic-sugar",
+      "type": "REQUIRES",
+      "target": "term:lambda-expression",
+      "anchor_uri": "book://sicp/ch1/sec1.3.2/b34",
+      "rationale": "let desugars directly into an immediate lambda call.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.3.2",
+      "source": "mechanism:let-syntactic-sugar",
+      "type": "REQUIRES",
+      "target": "term:bound-vs-free-variables",
+      "anchor_uri": "book://sicp/ch1/sec1.3.2/b36",
+      "rationale": "Variable scope of let bindings is strictly the let body; initializers see outer scope.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.3.2",
+      "source": "exercise:1.34-self-application",
+      "type": "TESTS",
+      "target": "mechanism:substitution-model",
+      "anchor_uri": "book://sicp/ch1/sec1.3.2/b45",
+      "rationale": "Tracing (f f) -> (f 2) -> (2 2) catches operator type errors early.",
+      "confidence": "INFERRED"
+    },
+    {
+      "section_id": "ch1/sec1.3.3",
+      "source": "mechanism:half-interval-method",
+      "type": "REQUIRES",
+      "target": "mechanism:let-syntactic-sugar",
+      "anchor_uri": "book://sicp/ch1/sec1.3.3/b2",
+      "rationale": "Uses nested let bindings for midpoint and test-value.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.3.3",
+      "source": "mechanism:half-interval-method",
+      "type": "REQUIRES",
+      "target": "term:higher-order-procedure",
+      "anchor_uri": "book://sicp/ch1/sec1.3.3/b0",
+      "rationale": "Expresses root finding independently of the particular continuous function f.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.3.3",
+      "source": "mechanism:fixed-point-and-damping",
+      "type": "REQUIRES",
+      "target": "term:higher-order-procedure",
+      "anchor_uri": "book://sicp/ch1/sec1.3.3/b14",
+      "rationale": "Takes a function f and iterates f(x) until convergence.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.3.3",
+      "source": "mechanism:fixed-point-and-damping",
+      "type": "EXEMPLIFIES",
+      "target": "insight:declarative-vs-imperative",
+      "anchor_uri": "book://sicp/ch1/sec1.3.3/b20",
+      "rationale": "Re-derives sqrt from declarative y^2 = x -> y = x/y plus average damping.",
+      "confidence": "INFERRED"
+    },
+    {
+      "section_id": "ch1/sec1.3.4",
+      "source": "mechanism:procedure-transformers",
+      "type": "REQUIRES",
+      "target": "mechanism:fixed-point-and-damping",
+      "anchor_uri": "book://sicp/ch1/sec1.3.4/b24",
+      "rationale": "fixed-point-of-transform passes (transform g) into fixed-point.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.3.4",
+      "source": "mechanism:procedure-transformers",
+      "type": "REQUIRES",
+      "target": "term:lambda-expression",
+      "anchor_uri": "book://sicp/ch1/sec1.3.4/b3",
+      "rationale": "average-damp, deriv, and newton-transform all construct and return lambdas.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.3.4",
+      "source": "foundation:first-class-status",
+      "type": "DERIVES",
+      "target": "mechanism:procedure-transformers",
+      "anchor_uri": "book://sicp/ch1/sec1.3.4/b32",
+      "rationale": "Returning procedures completes the set of first-class privileges for procedures in Lisp.",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "section_id": "ch1/sec1.3.4",
+      "source": "foundation:first-class-status",
+      "type": "REQUIRES",
+      "target": "foundation:three-mechanisms",
+      "anchor_uri": "book://sicp/ch1/sec1.3.4/b32",
+      "rationale": "Defines which elements of a language can participate fully in naming, combining, and abstracting.",
+      "confidence": "INFERRED"
+    }
+  ]
+}
