@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Prerequisite Hubs &amp; Pitfalls — sicp-intel</title>
+<style>
+  :root {
+    --bg: #0c111d;
+    --surface: #121826;
+    --surface-2: #171f31;
+    --text: #edf1f7;
+    --muted: #98a4bc;
+    --line: #232d42;
+    --accent: #74b0ff;
+    --accent-bg: rgba(116, 176, 255, 0.12);
+    --green: #38d39f;
+    --green-bg: rgba(56, 211, 159, 0.11);
+    --amber: #f5b951;
+    --amber-bg: rgba(245, 185, 81, 0.11);
+    --rose: #fb7185;
+    --rose-bg: rgba(251, 113, 133, 0.11);
+    --code-bg: #080c15;
+  }
+  body.light {
+    --bg: #f7f8fb;
+    --surface: #ffffff;
+    --surface-2: #f1f4f9;
+    --text: #151b26;
+    --muted: #525f75;
+    --line: #dde3ee;
+    --accent: #1d5fd1;
+    --accent-bg: rgba(29, 95, 209, 0.08);
+    --green: #0f766e;
+    --green-bg: rgba(15, 118, 110, 0.08);
+    --amber: #b45309;
+    --amber-bg: rgba(180, 83, 9, 0.08);
+    --rose: #be123c;
+    --rose-bg: rgba(190, 18, 60, 0.08);
+    --code-bg: #eef2f8;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  main {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 18px 64px;
+    background: var(--surface);
+    min-height: 100vh;
+    border-inline: 1px solid var(--line);
+  }
+  @media (max-width: 760px) {
+    main { border-inline: none; padding: 16px 14px 56px; }
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+  }
+  .brand {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .theme-btn {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .subnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.86rem;
+    margin-bottom: 18px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  h1 {
+    font-size: clamp(1.45rem, 4vw, 1.9rem);
+    line-height: 1.25;
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 26px 0 10px;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 1rem;
+    margin: 14px 0 6px;
+  }
+  p { margin: 0 0 12px; max-width: 72ch; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  .pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--muted);
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .pill.green { color: var(--green); background: var(--green-bg); border-color: rgba(56,211,159,0.28); }
+  .pill.accent { color: var(--accent); background: var(--accent-bg); border-color: rgba(116,176,255,0.28); }
+  .pill.amber { color: var(--amber); background: var(--amber-bg); border-color: rgba(245,185,81,0.28); }
+  .pill.rose { color: var(--rose); background: var(--rose-bg); border-color: rgba(251,113,133,0.28); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    overflow-x: auto;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    max-width: 100%;
+  }
+  pre code { border: none; padding: 0; background: transparent; }
+  .card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .progress-wrap {
+    margin: 14px 0 6px;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--accent));
+    width: 17.1%;
+  }
+  .metrics-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .metric {
+    flex: 1 1 120px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .metric .val { font-size: 1.25rem; font-weight: 700; color: var(--text); }
+  .metric .lbl { font-size: 0.76rem; color: var(--muted); }
+  .journey-card {
+    display: block;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
+    color: var(--text);
+    transition: border-color 0.15s ease;
+  }
+  .journey-card:hover { border-color: var(--accent); text-decoration: none; }
+  .journey-card .step { font-size: 0.74rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+  .journey-card .title { font-size: 1.05rem; font-weight: 700; margin: 2px 0 4px; }
+  .journey-card .meta { font-size: 0.84rem; color: var(--muted); }
+  .quote {
+    margin: 8px 0;
+    padding: 9px 12px;
+    border-left: 3px solid var(--accent);
+    background: var(--code-bg);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.88rem;
+    color: var(--text);
+    font-style: italic;
+  }
+  .btn {
+    display: inline-block;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    margin: 0 6px 6px 0;
+  }
+  .btn.active, .btn:hover { border-color: var(--accent); color: var(--accent); }
+  input[type="search"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--code-bg);
+    color: var(--text);
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 34px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .scroll-box {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--code-bg);
+  }
+  details {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin: 8px 0;
+    background: var(--surface);
+  }
+  summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <span class="brand">sicp-intel &middot; book-distiller pilot</span>
+    <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()">Light mode</button>
+  </header>
+  <nav class="subnav" aria-label="Study step navigation"><a href="../index.html">&larr; Back to Hub</a><span class="muted">Step 4 of 5</span><a href="../memories/index.html">Atomic Memories &rarr;</a></nav>
+  
+  <h1>Prerequisite Hubs &amp; Classic Pitfalls</h1>
+  <p class="muted">Computed deterministically from the 67-edge Chapter 1 dependency graph. Mastering the top <code>fan_in</code> hubs unlocks the most downstream concepts.</p>
+
+  <h2>Top Prerequisite Hubs (fan_in &ge; 2)</h2>
+  
+    <div class="card">
+      <div><span class="pill green">fan_in = 5</span><span class="pill">TermDefinition</span><span class="pill">ch1/sec1.2.1</span></div>
+      <h3 style="margin-top:6px;">Linear Iterative Process (Fixed State Variables)</h3>
+      <p style="font-size:0.9rem;">A process whose complete state lives in a fixed set of program variables, so execution can pause and resume with zero hidden stack information.</p>
+      <div class="quote">&ldquo;In general, an iterative process is one whose state can be summarized by a fixed number of state variables , together with a fixed rule that describes how the state variables should be updated as the process moves from state to state and an (optional) end test that specifies conditions under which the process should terminate.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.2.1/b14</code></div>
+      <details><summary>Show 5 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Confusing Recursive Procedure (Syntax) with Recursive Process (Runtime)</strong> <span class="pill">TESTS</span> — Tests whether the learner separates syntactic self-reference from runtime process shape.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Tail-Recursive Implementation</strong> <span class="pill">REQUIRES</span> — Tail-call optimization executes iterative processes described by recursive procedures in O(1) space.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Order of Growth (Theta Notation)</strong> <span class="pill">REQUIRES</span> — Formalizes the O(n) time and O(1) space cost of linear iteration.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>State Invariants for Iterative Algorithms</strong> <span class="pill">REQUIRES</span> — State invariants guide the design of iterative state-update rules.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Euclid&#x27;s Algorithm for GCD</strong> <span class="pill">EXEMPLIFIES</span> — Tail-recursive gcd generates an iterative process with O(1) space.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 5</span><span class="pill">TermDefinition</span><span class="pill">ch1/sec1.2.1</span></div>
+      <h3 style="margin-top:6px;">Linear Recursive Process (Deferred Operations)</h3>
+      <p style="font-size:0.9rem;">A process whose evaluation expands as it accumulates deferred operations and then contracts as those operations execute, requiring O(n) hidden interpreter state.</p>
+      <div class="quote">&ldquo;This type of process, characterized by a chain of deferred operations, is called a recursive process .&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.2.1/b13</code></div>
+      <details><summary>Show 5 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Linear Iterative Process (Fixed State Variables)</strong> <span class="pill">CONTRADICTS_OR_REFINES</span> — Fixed state variables replace growing deferred-operation chains.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Confusing Recursive Procedure (Syntax) with Recursive Process (Runtime)</strong> <span class="pill">TESTS</span> — Prevents conflating a recursive procedure definition with a recursive process.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Exercise 1.10: Ackermann&#x27;s Function Growth</strong> <span class="pill">EXEMPLIFIES</span> — Demonstrates extreme nested deferred operations.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Tree Recursion</strong> <span class="pill">REQUIRES</span> — Tree recursion generalizes single-chain deferred recursion to branching trees.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Order of Growth (Theta Notation)</strong> <span class="pill">REQUIRES</span> — Formalizes the O(n) time/space cost of linear recursion.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 4</span><span class="pill">Mechanism</span><span class="pill">ch1/sec1.1.5</span></div>
+      <h3 style="margin-top:6px;">Substitution Model for Procedure Application</h3>
+      <p style="font-size:0.9rem;">Mental model for compound application: substitute each formal parameter in the body with its corresponding argument and evaluate.</p>
+      <div class="quote">&ldquo;To apply a compound procedure to arguments, evaluate the body of the procedure with each formal parameter replaced by the corresponding argument.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.1.5/b2#0:145</code></div>
+      <details><summary>Show 4 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Applicative-Order vs. Normal-Order Evaluation</strong> <span class="pill">DERIVES</span> — Two distinct reduction orders within the substitution model.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Procedures Describe Local Evolution; Processes Are Global</strong> <span class="pill">REQUIRES</span> — The substitution model is the microscope used to inspect local evolution.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Linear Recursive Process (Deferred Operations)</strong> <span class="pill">REQUIRES</span> — Deferred operation chains are revealed directly by substitution-model traces.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Exercise 1.34: Self-Application Trap (f f)</strong> <span class="pill">TESTS</span> — Tracing (f f) -&gt; (f 2) -&gt; (2 2) catches operator type errors early.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 4</span><span class="pill">TermDefinition</span><span class="pill">ch1/sec1.3</span></div>
+      <h3 style="margin-top:6px;">Higher-Order Procedures</h3>
+      <p style="font-size:0.9rem;">Procedures that accept procedures as arguments or return procedures as values, allowing programmers to name and reuse general computational patterns rather than only numeric operations.</p>
+      <div class="quote">&ldquo;Procedures that manipulate procedures are called higher-order procedures .&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.3/b5</code></div>
+      <details><summary>Show 4 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Procedural Parameterization (Sigma / sum Pattern)</strong> <span class="pill">REQUIRES</span> — Passing term and next as parameters realizes higher-order abstraction.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Lambda (Anonymous Procedure Special Form)</strong> <span class="pill">REQUIRES</span> — Motivates anonymous inline procedures to avoid naming trivial helpers.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Half-Interval Root Finding (Bisection)</strong> <span class="pill">REQUIRES</span> — Expresses root finding independently of the particular continuous function f.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Fixed-Point Search &amp; Average Damping</strong> <span class="pill">REQUIRES</span> — Takes a function f and iterates f(x) until convergence.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 4</span><span class="pill">Proposition</span><span class="pill">ch1/sec1.1.5</span></div>
+      <h3 style="margin-top:6px;">Applicative-Order vs. Normal-Order Evaluation</h3>
+      <p style="font-size:0.9rem;">Scheme uses applicative order (evaluate arguments first) to avoid redundant re-evaluations; normal order (expand fully then reduce) yields the same value for pure terminating expressions but differs on efficiency and non-termination.</p>
+      <div class="quote">&ldquo;This alternative “fully expand and then reduce” evaluation method is known as normal-order evaluation , in contrast to the “evaluate the arguments and then apply” method that the interpreter actually uses, which is called applicative-order evaluation .&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.1.5/b29#0:252</code></div>
+      <details><summary>Show 4 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Exercise 1.5: Applicative vs. Normal Order Divergence Test</strong> <span class="pill">TESTS</span> — Tests whether the learner truly grasps applicative vs. normal order.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Exercise 1.6 Trap: Defining <code>new-if</code> as an Ordinary Procedure</strong> <span class="pill">REQUIRES</span> — Failure occurs specifically because of applicative-order argument evaluation.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Exercise 1.20: Normal-Order Blowup in (gcd 206 40)</strong> <span class="pill">TESTS</span> — Shows normal order causes 18 remainder evaluations vs 4 in applicative order.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Exercise 1.26 Trap: Explicit Multiplication Breaks O(log n) expmod</strong> <span class="pill">REQUIRES</span> — Applicative-order evaluation computes both duplicated recursive arguments.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 4</span><span class="pill">TermDefinition</span><span class="pill">ch1/sec1.1.4</span></div>
+      <h3 style="margin-top:6px;">Compound Procedure</h3>
+      <p style="font-size:0.9rem;">A named abstraction over a compound operation defined via <code>(define (&lt;name&gt; &lt;params&gt;) &lt;body&gt;)</code> and usable identically to primitives.</p>
+      <div class="quote">&ldquo;procedure definitions , a much more powerful abstraction technique by which a compound operation can be given a name and then referred to as a unit.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.1.4/b4#24:172</code></div>
+      <details><summary>Show 4 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Uniformity Between Primitive and Compound Procedures</strong> <span class="pill">DERIVES</span> — Compound procedures compose identically to primitives.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Substitution Model for Procedure Application</strong> <span class="pill">REQUIRES</span> — Explains how compound procedures are applied.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Bound Variables, Free Variables, and Scope</strong> <span class="pill">REQUIRES</span> — Procedure definitions establish parameter binding scope.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Higher-Order Procedures</strong> <span class="pill">REQUIRES</span> — Higher-order procedures elevate abstraction from numbers to procedures themselves.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 3</span><span class="pill">TermDefinition</span><span class="pill">ch1/sec1.2.3</span></div>
+      <h3 style="margin-top:6px;">Order of Growth (Theta Notation)</h3>
+      <p style="font-size:0.9rem;">A coarse asymptotic bound (k1*f(n) &lt;= R(n) &lt;= k2*f(n)) capturing how time or space scales with problem size n, ignoring constant factors.</p>
+      <div class="quote">&ldquo;We say that R ( n ) has order of growth θ( f ( n )), written R ( n ) = θ( f ( n )) (pronounced “theta of f ( n )”), if there are positive constants k 1 and k 2 independent of n such that&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.2.3/b2</code></div>
+      <details><summary>Show 3 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Exercise 1.15: Logarithmic Growth via Angle Tripling</strong> <span class="pill">TESTS</span> — Checks ability to identify logarithmic order of growth from input division by 3.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Successive Squaring (Logarithmic Exponentiation)</strong> <span class="pill">REQUIRES</span> — Successive squaring achieves Theta(log n) improvement over Theta(n) expt.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Deterministic Primality Test via sqrt(n) Divisor Search</strong> <span class="pill">REQUIRES</span> — Bound at sqrt(n) produces Theta(sqrt(n)) growth.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 3</span><span class="pill">Foundation</span><span class="pill">ch1/sec1.1</span></div>
+      <h3 style="margin-top:6px;">Three Mechanisms of Any Powerful Language</h3>
+      <p style="font-size:0.9rem;">Every expressive language provides primitive expressions, means of combination, and means of abstraction.</p>
+      <div class="quote">&ldquo;means of abstraction , by which compound elements can be named and manipulated as units.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.1/b3#0:88</code></div>
+      <details><summary>Show 3 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Programming Language as Thought Framework</strong> <span class="pill">DERIVES</span> — The three mechanisms operationalize the language framework.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Combination</strong> <span class="pill">REQUIRES</span> — Combinations realize means of combination.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>First-Class Status in Programming Languages</strong> <span class="pill">REQUIRES</span> — Defines which elements of a language can participate fully in naming, combining, and abstracting.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 3</span><span class="pill">Mechanism</span><span class="pill">ch1/sec1.2.2</span></div>
+      <h3 style="margin-top:6px;">Tree Recursion</h3>
+      <p style="font-size:0.9rem;">When a procedure invokes itself multiple times per step, its trace branches into a tree: steps scale with total nodes (often exponential), while space scales only with maximum depth (often linear).</p>
+      <div class="quote">&ldquo;In general, the number of steps required by a tree-recursive process will be proportional to the number of nodes in the tree, while the space required will be proportional to the maximum depth of the tree.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.2.2/b9</code></div>
+      <details><summary>Show 3 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Golden Ratio Bound on Fibonacci Tree Recursion</strong> <span class="pill">DERIVES</span> — Quantifies the exponential step count of naive tree-recursive Fibonacci.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Tree Recursion: Clear Specification vs. Redundant Work</strong> <span class="pill">EXEMPLIFIES</span> — Illustrates how tree recursion mirrors problem structure cleanly even when inefficient.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Exercise 1.26 Trap: Explicit Multiplication Breaks O(log n) expmod</strong> <span class="pill">REQUIRES</span> — Duplicating the call turns a Theta(log n) chain into a Theta(n) binary tree.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 3</span><span class="pill">TermDefinition</span><span class="pill">ch1/sec1.1.1</span></div>
+      <h3 style="margin-top:6px;">Combination</h3>
+      <p style="font-size:0.9rem;">A parenthesized list of expressions denoting application of the leftmost operator to its operands.</p>
+      <div class="quote">&ldquo;formed by delimiting a list of expressions within parentheses in order to denote procedure application, are called combinations .&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.1.1/b7#27:156</code></div>
+      <details><summary>Show 3 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Prefix Notation</strong> <span class="pill">EXEMPLIFIES</span> — Prefix notation gives combinations unambiguous syntax.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Define (Simplest Means of Abstraction)</strong> <span class="pill">REQUIRES</span> — Define names the results of combinations.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Recursive Evaluation Rule for Combinations</strong> <span class="pill">REQUIRES</span> — Defines how combinations are evaluated.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 3</span><span class="pill">TermDefinition</span><span class="pill">ch1/sec1</span></div>
+      <h3 style="margin-top:6px;">Computational Process</h3>
+      <p style="font-size:0.9rem;">An abstract entity inside a computer that evolves over time to manipulate data according to a program.</p>
+      <div class="quote">&ldquo;Computational processes are abstract beings that inhabit computers.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1/b3#60:127</code></div>
+      <details><summary>Show 3 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Program as Spell for Computational Spirits</strong> <span class="pill">EXEMPLIFIES</span> — Uses the spirit metaphor to characterize computational processes.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Three Mechanisms of Any Powerful Language</strong> <span class="pill">REQUIRES</span> — Language mechanisms exist to describe computational processes.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Procedures Describe Local Evolution; Processes Are Global</strong> <span class="pill">REQUIRES</span> — Visualizing global process shape depends on understanding what a computational process is.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 2</span><span class="pill">Mechanism</span><span class="pill">ch1/sec1.1.3</span></div>
+      <h3 style="margin-top:6px;">Recursive Evaluation Rule for Combinations</h3>
+      <p style="font-size:0.9rem;">Tree-accumulation rule: recursively evaluate all subexpressions (percolating values upward), then apply the operator procedure to operand values.</p>
+      <div class="quote">&ldquo;1. Evaluate the subexpressions of the combination. 2. Apply the procedure that is the value of the leftmost subexpression (the operator) to the arguments that are the values of the other subexpressions (the operands).&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.1.3/b2#0:217</code></div>
+      <details><summary>Show 2 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Special Form</strong> <span class="pill">CONTRADICTS_OR_REFINES</span> — Special forms are explicit exceptions to the general evaluation rule.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Substitution Model for Procedure Application</strong> <span class="pill">REQUIRES</span> — Extends combination evaluation to compound operators.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 2</span><span class="pill">TermDefinition</span><span class="pill">ch1/sec1.3.2</span></div>
+      <h3 style="margin-top:6px;">Lambda (Anonymous Procedure Special Form)</h3>
+      <p style="font-size:0.9rem;">Creates a procedure value directly without binding it to a name in the environment; (define (plus4 x) (+ x 4)) is strictly equivalent to (define plus4 (lambda (x) (+ x 4))).</p>
+      <div class="quote">&ldquo;In general, lambda is used to create procedures in the same way as define , except that no name is specified for the procedure:&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.3.2/b8</code></div>
+      <details><summary>Show 2 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>let as Syntactic Sugar for Lambda Application</strong> <span class="pill">REQUIRES</span> — let desugars directly into an immediate lambda call.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Procedure Transformers (average-damp, deriv, newton-transform)</strong> <span class="pill">REQUIRES</span> — average-damp, deriv, and newton-transform all construct and return lambdas.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 2</span><span class="pill">Mechanism</span><span class="pill">ch1/sec1.2.5</span></div>
+      <h3 style="margin-top:6px;">Euclid&#x27;s Algorithm for GCD</h3>
+      <p style="font-size:0.9rem;">Repeatedly applying GCD(a, b) = GCD(b, remainder(a, b)) yields an iterative process that converges in Theta(log n) steps.</p>
+      <div class="quote">&ldquo;The idea of the algorithm is based on the observation that, if r is the remainder when a is divided by b , then the common divisors of a and b are precisely the same as the common divisors of b and r .&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.2.5/b1</code></div>
+      <details><summary>Show 2 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Lamé&#x27;s Theorem (GCD–Fibonacci Link)</strong> <span class="pill">DERIVES</span> — Provides the formal proof that Euclid&#x27;s Algorithm runs in Theta(log n) steps.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Exercise 1.20: Normal-Order Blowup in (gcd 206 40)</strong> <span class="pill">REQUIRES</span> — Uses gcd as the concrete trace vehicle.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 2</span><span class="pill">Mechanism</span><span class="pill">ch1/sec1.2.4</span></div>
+      <h3 style="margin-top:6px;">Successive Squaring (Logarithmic Exponentiation)</h3>
+      <p style="font-size:0.9rem;">Using b^n = (b^(n/2))^2 for even n doubles the reachable exponent with each extra multiplication, cutting n=1000 from 1000 steps down to just 14 multiplications — Theta(log n).</p>
+      <div class="quote">&ldquo;The process evolved by fast-expt grows logarithmically with n in both space and number of steps.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.2.4/b15</code></div>
+      <details><summary>Show 2 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>State Invariants for Iterative Algorithms</strong> <span class="pill">REQUIRES</span> — Turns recursive fast-expt into an O(1)-space iterative algorithm.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Fermat&#x27;s Little Theorem &amp; Probabilistic Testing</strong> <span class="pill">REQUIRES</span> — expmod mirrors fast-expt to keep modular exponentiation Theta(log n).</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 2</span><span class="pill">Proposition</span><span class="pill">ch1/sec1.2.2</span></div>
+      <h3 style="margin-top:6px;">Golden Ratio Bound on Fibonacci Tree Recursion</h3>
+      <p style="font-size:0.9rem;">Naive tree-recursive (fib n) performs Fib(n+1) leaf calls, growing exponentially like phi^n where phi = (1 + sqrt(5))/2 ≈ 1.6180, whereas iterative fib-iter runs in linear steps.</p>
+      <div class="quote">&ldquo;is the golden ratio , which satisfies the equation&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.2.2/b7</code></div>
+      <details><summary>Show 2 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Order of Growth (Theta Notation)</strong> <span class="pill">REQUIRES</span> — Classifies naive Fibonacci as Theta(phi^n) steps and Theta(n) space.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Lamé&#x27;s Theorem (GCD–Fibonacci Link)</strong> <span class="pill">REQUIRES</span> — Connects GCD step count k directly to Fib(k) ≈ phi^k / sqrt(5).</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 2</span><span class="pill">TermDefinition</span><span class="pill">ch1/sec1.1.8</span></div>
+      <h3 style="margin-top:6px;">Bound Variables, Free Variables, and Scope</h3>
+      <p style="font-size:0.9rem;">Formal parameters are bound within the procedure body (their scope) and can be renamed freely; unbound names are free variables whose meaning depends on the enclosing scope.</p>
+      <div class="quote">&ldquo;Such a name is called a bound variable , and we say that the procedure definition binds its formal parameters.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.1.8/b12#149:259</code></div>
+      <details><summary>Show 2 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Block Structure and Lexical Scoping</strong> <span class="pill">REQUIRES</span> — Lexical scoping relies on free variables resolving to enclosing bound parameters.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>let as Syntactic Sugar for Lambda Application</strong> <span class="pill">REQUIRES</span> — Variable scope of let bindings is strictly the let body; initializers see outer scope.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 2</span><span class="pill">TermDefinition</span><span class="pill">ch1/sec1.1.3</span></div>
+      <h3 style="margin-top:6px;">Special Form</h3>
+      <p style="font-size:0.9rem;">An expression (such as <code>define</code>) with its own custom evaluation rule that bypasses standard combination evaluation.</p>
+      <div class="quote">&ldquo;Such exceptions to the general evaluation rule are called special forms .&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.1.3/b13#0:73</code></div>
+      <details><summary>Show 2 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Conditional Special Forms (<code>cond</code> and <code>if</code>)</strong> <span class="pill">REQUIRES</span> — Conditionals must delay evaluation of untaken branches.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Lambda (Anonymous Procedure Special Form)</strong> <span class="pill">REQUIRES</span> — lambda is a special form because its parameters and body are not evaluated immediately.</div></div></details>
+    </div>
+    <div class="card">
+      <div><span class="pill green">fan_in = 2</span><span class="pill">TermDefinition</span><span class="pill">ch1/sec1.1.2</span></div>
+      <h3 style="margin-top:6px;">Global Environment</h3>
+      <p style="font-size:0.9rem;">The interpreter&#x27;s memory table storing name-object bindings; later generalized into frame chains in Chapter 3.</p>
+      <div class="quote">&ldquo;the interpreter must maintain some sort of memory that keeps track of the name-object pairs.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;margin-bottom:6px;"><code>book://sicp/ch1/sec1.1.2/b8#112:204</code></div>
+      <details><summary>Show 2 downstream dependents</summary><div style="margin-top:6px;"><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Define (Simplest Means of Abstraction)</strong> <span class="pill">REQUIRES</span> — Naming requires an environment to persist bindings.</div><div style="font-size:0.86rem;margin-top:4px;">&bull; <strong>Recursive Evaluation Rule for Combinations</strong> <span class="pill">REQUIRES</span> — Primitive symbol lookup terminates in the environment.</div></div></details>
+    </div>
+
+  <h2>Anti-Patterns, Misconceptions &amp; Trap Exercises (12)</h2>
+  
+    <div class="card">
+      <div><span class="pill rose">AntiPattern</span><span class="pill">ch1/sec1.1.5</span></div>
+      <h3 style="margin-top:6px;">Mistaking the Substitution Model for Actual Implementation</h3>
+      <p style="font-size:0.9rem;">Pitfall: assuming interpreters literally rewrite text; the substitution model is a pedagogical approximation that breaks down with mutable state in Chapter 3.</p>
+      <div class="quote">&ldquo;The purpose of the substitution is to help us think about procedure application, not to provide a description of how the interpreter really works.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;"><code>book://sicp/ch1/sec1.1.5/b18#0:146</code></div>
+    </div>
+    <div class="card">
+      <div><span class="pill amber">Exercise</span><span class="pill">ch1/sec1.1.6</span></div>
+      <h3 style="margin-top:6px;">Exercise 1.5: Applicative vs. Normal Order Divergence Test</h3>
+      <p style="font-size:0.9rem;">Classic diagnostic: <code>(test 0 (p))</code> diverges infinitely in applicative order (evaluating <code>(p)</code> upfront) but returns <code>0</code> in normal order.</p>
+      <div class="quote">&ldquo;Exercise 1.5. Ben Bitdiddle has invented a test to determine whether the interpreter he is faced with is using applicative-order evaluation or normal-order evaluation.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;"><code>book://sicp/ch1/sec1.1.6/b33#0:167</code></div>
+    </div>
+    <div class="card">
+      <div><span class="pill rose">AntiPattern</span><span class="pill">ch1/sec1.1.7</span></div>
+      <h3 style="margin-top:6px;">Exercise 1.6 Trap: Defining <code>new-if</code> as an Ordinary Procedure</h3>
+      <p style="font-size:0.9rem;">Under applicative-order evaluation, calling ordinary procedure <code>new-if</code> inside recursive <code>sqrt-iter</code> evaluates the recursive branch unconditionally, causing infinite recursion.</p>
+      <div class="quote">&ldquo;Exercise 1.6. Alyssa P. Hacker doesn&#x27;t see why if needs to be provided as a special form.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;"><code>book://sicp/ch1/sec1.1.7/b21#0:89</code></div>
+    </div>
+    <div class="card">
+      <div><span class="pill amber">Exercise</span><span class="pill">ch1/sec1.1.7</span></div>
+      <h3 style="margin-top:6px;">Exercise 1.7: Fixed Tolerance Failure on Very Small/Large Numbers</h3>
+      <p style="font-size:0.9rem;">Absolute tolerance <code>0.001</code> fails for tiny numbers (stops too early) and huge numbers (precision cannot resolve 0.001, looping forever); relative change fixes it.</p>
+      <div class="quote">&ldquo;Exercise 1.7. The good-enough? test used in computing square roots will not be very effective for finding the square roots of very small numbers.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;"><code>book://sicp/ch1/sec1.1.7/b28#0:145</code></div>
+    </div>
+    <div class="card">
+      <div><span class="pill rose">AntiPattern</span><span class="pill">ch1/sec1.2.1</span></div>
+      <h3 style="margin-top:6px;">Confusing Recursive Procedure (Syntax) with Recursive Process (Runtime)</h3>
+      <p style="font-size:0.9rem;">A procedure that calls itself syntactically (like fact-iter) is a recursive procedure, yet it can generate an iterative process if all state is passed forward without deferred operations.</p>
+      <div class="quote">&ldquo;In contrasting iteration and recursion, we must be careful not to confuse the notion of a recursive process with the notion of a recursive procedure .&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;"><code>book://sicp/ch1/sec1.2.1/b16</code></div>
+    </div>
+    <div class="card">
+      <div><span class="pill amber">Exercise</span><span class="pill">ch1/sec1.2.1</span></div>
+      <h3 style="margin-top:6px;">Exercise 1.10: Ackermann&#x27;s Function Growth</h3>
+      <p style="font-size:0.9rem;">Tiny doubly-recursive Scheme definitions can express explosive hyper-operations: (A 0 n)=2n, (A 1 n)=2^n, and (A 2 n)=tetration (power tower of 2s).</p>
+      <div class="quote">&ldquo;The following procedure computes a mathematical function called Ackermann&#x27;s function.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;"><code>book://sicp/ch1/sec1.2.1/b21</code></div>
+    </div>
+    <div class="card">
+      <div><span class="pill amber">Exercise</span><span class="pill">ch1/sec1.2.3</span></div>
+      <h3 style="margin-top:6px;">Exercise 1.15: Logarithmic Growth via Angle Tripling</h3>
+      <p style="font-size:0.9rem;">Because each recursive call divides the angle by 3 until |angle| &lt;= 0.1, (sine 12.15) applies p 5 times and both space and steps grow as Theta(log a).</p>
+      <div class="quote">&ldquo;What is the order of growth in space and number of steps (as a function of a ) used by the process generated by the sine procedure when (sine a) is evaluated?&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;"><code>book://sicp/ch1/sec1.2.3/b11</code></div>
+    </div>
+    <div class="card">
+      <div><span class="pill amber">Exercise</span><span class="pill">ch1/sec1.2.5</span></div>
+      <h3 style="margin-top:6px;">Exercise 1.20: Normal-Order Blowup in (gcd 206 40)</h3>
+      <p style="font-size:0.9rem;">The process a procedure generates depends on the interpreter&#x27;s evaluation order: applicative order executes remainder 4 times on (gcd 206 40), whereas normal order defers and duplicates expressions, performing 18 remainder operations.</p>
+      <div class="quote">&ldquo;Using the substitution method (for normal order), illustrate the process generated in evaluating (gcd 206 40) and indicate the remainder operations that are actually performed.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;"><code>book://sicp/ch1/sec1.2.5/b11</code></div>
+    </div>
+    <div class="card">
+      <div><span class="pill rose">AntiPattern</span><span class="pill">ch1/sec1.2.6</span></div>
+      <h3 style="margin-top:6px;">Carmichael Numbers Fooling the Fermat Test</h3>
+      <p style="font-size:0.9rem;">Composite numbers like 561, 1105, 1729, 2465, 2821, and 6601 pass the Fermat test for every coprime base; stronger variants such as Miller-Rabin (Exercise 1.28) close this loophole.</p>
+      <div class="quote">&ldquo;There do exist numbers that fool the Fermat test: numbers n that are not prime and yet have the property that a n is congruent to a modulo n for all integers a &lt; n .&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;"><code>book://sicp/ch1/sec1.2.6/b18</code></div>
+    </div>
+    <div class="card">
+      <div><span class="pill rose">AntiPattern</span><span class="pill">ch1/sec1.2.6</span></div>
+      <h3 style="margin-top:6px;">Exercise 1.26 Trap: Explicit Multiplication Breaks O(log n) expmod</h3>
+      <p style="font-size:0.9rem;">Under applicative-order evaluation, replacing (square (expmod ...)) with (* (expmod ...) (expmod ...)) evaluates the recursive call twice at every even step, turning linear-depth recursion into a full binary tree of Theta(n) calls.</p>
+      <div class="quote">&ldquo;By writing the procedure like that, you have transformed the θ( log n ) process into a θ( n ) process.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;"><code>book://sicp/ch1/sec1.2.6/b31</code></div>
+    </div>
+    <div class="card">
+      <div><span class="pill amber">Exercise</span><span class="pill">ch1/sec1.3.1</span></div>
+      <h3 style="margin-top:6px;">Exercises 1.31–1.33: Accumulate &amp; Filtered-Accumulate</h3>
+      <p style="font-size:0.9rem;">Abstracting the combiner and null-value unifies sum and product into accumulate (fold/reduce); adding a predicate yields filtered-accumulate for primes or totient products.</p>
+      <div class="quote">&ldquo;Show that sum and product (exercise 1.31 ) are both special cases of a still more general notion called accumulate that combines a collection of terms, using some general accumulation function:&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;"><code>book://sicp/ch1/sec1.3.1/b35</code></div>
+    </div>
+    <div class="card">
+      <div><span class="pill amber">Exercise</span><span class="pill">ch1/sec1.3.2</span></div>
+      <h3 style="margin-top:6px;">Exercise 1.34: Self-Application Trap (f f)</h3>
+      <p style="font-size:0.9rem;">With (define (f g) (g 2)), (f f) reduces to (f 2), which reduces to (2 2) — crashing because 2 is a number, not an applicable procedure.</p>
+      <div class="quote">&ldquo;What happens if we (perversely) ask the interpreter to evaluate the combination (f f) ? Explain.&rdquo;</div>
+      <div class="muted" style="font-size:0.78rem;"><code>book://sicp/ch1/sec1.3.2/b45</code></div>
+    </div>
+
+  <footer>
+    Built from read-only inspection of <code>data/sicp_book.db</code> in
+    <a href="https://github.com/F1uxionF1uent/sicp-book-vault">F1uxionF1uent/sicp-book-vault</a>.
+    English-first v1 pilot &middot; Zero heuristic extraction &middot; 57/57 verbatim quotes verified.
+  </footer>
+</main>
+
+<script>
+  (function() {
+    if (localStorage.getItem('sicp_intel_theme') === 'light') {
+      document.body.classList.add('light');
+    }
+    window.toggleTheme = function() {
+      document.body.classList.toggle('light');
+      localStorage.setItem('sicp_intel_theme', document.body.classList.contains('light') ? 'light' : 'dark');
+      var b = document.getElementById('theme-toggle');
+      if (b) b.textContent = document.body.classList.contains('light') ? 'Dark mode' : 'Light mode';
+    };
+    window.addEventListener('DOMContentLoaded', function() {
+      var b = document.getElementById('theme-toggle');
+      if (b) b.textContent = document.body.classList.contains('light') ? 'Dark mode' : 'Light mode';
+    });
+  })();
+</script>
+
+</body>
+</html>
