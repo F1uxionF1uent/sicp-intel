@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" />
 <title>Architecture Map — sicp-intel</title>
 <style>
   :root {
@@ -129,7 +132,7 @@
     border: 1px solid var(--line);
     background: var(--surface-2);
     color: var(--muted);
-    margin-right: 4px;
+    margin-inline-end: 4px;
     margin-bottom: 4px;
   }
   .pill.green { color: var(--green); background: var(--green-bg); border-color: rgba(56,211,159,0.28); }
@@ -206,9 +209,9 @@
   .quote {
     margin: 8px 0;
     padding: 9px 12px;
-    border-left: 3px solid var(--accent);
+    border-inline-start: 3px solid var(--accent);
     background: var(--code-bg);
-    border-radius: 0 6px 6px 0;
+    border-start-end-radius: 6px; border-end-end-radius: 6px;
     font-size: 0.88rem;
     color: var(--text);
     font-style: italic;
@@ -222,7 +225,7 @@
     padding: 6px 11px;
     font-size: 0.82rem;
     cursor: pointer;
-    margin: 0 6px 6px 0;
+    margin-block: 0 6px; margin-inline: 0 6px;
   }
   .btn.active, .btn:hover { border-color: var(--accent); color: var(--accent); }
   input[type="search"] {
@@ -301,29 +304,60 @@
   code, pre, .uri-ltr, .ltr-keep {
     direction: ltr;
     unicode-bidi: isolate;
-    text-align: left;
+    text-align: start;
   }
   pre {
     direction: ltr;
-    text-align: left;
+    text-align: start;
   }
   .quote {
     direction: ltr;
     unicode-bidi: isolate;
-    text-align: left;
-    border-left: 3px solid var(--accent);
-    border-right: none;
-    border-radius: 0 6px 6px 0;
+    text-align: start;
+    border-inline-start: 3px solid var(--accent);
+    border-inline-end: none;
+    border-start-end-radius: 6px; border-end-end-radius: 6px;
   }
-  html[dir="rtl"] .pill {
-    margin-right: 0;
-    margin-left: 4px;
+  
+  
+  .metrics-row .metric { text-align: start; }
+
+
+  /* === W3C BiDi, Logical Properties & Icon Theme Button === */
+  .theme-btn.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 30px;
+    padding: 0;
   }
-  html[dir="rtl"] .btn {
-    margin: 0 0 6px 6px;
+  .icon-sun { display: block; }
+  .icon-moon { display: none; }
+  body.light .icon-sun { display: none; }
+  body.light .icon-moon { display: block; }
+  html[lang="fa"] body {
+    font-family: "Vazirmatn", "IRANSansX", "Dana", Tahoma, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
   }
-  html[dir="rtl"] .metrics-row .metric {
-    text-align: right;
+  .pill, .metric .val, .lg-item, summary, .btn {
+    unicode-bidi: isolate;
+  }
+  .quote {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: start;
+    border-inline-start: 3px solid var(--accent);
+    border-inline-end: none;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    border-start-end-radius: 6px;
+    border-end-end-radius: 6px;
+  }
+  code, pre, .uri-ltr, .ltr-keep {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: start;
   }
 
 </style>
@@ -337,7 +371,7 @@
         <button class="lang-btn active" type="button" data-lang="en" onclick="setLang('en')">EN</button>
         <button class="lang-btn" type="button" data-lang="fa" onclick="setLang('fa')">فا</button>
       </div>
-      <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()">Light mode</button>
+      <button id="theme-toggle" class="theme-btn icon-btn" type="button" onclick="toggleTheme()" aria-label="Switch to light mode" title="Switch to light mode"><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
     </div>
   </header>
   <nav class="subnav" aria-label="Study step navigation"><a href="../index.html" data-i18n="back_hub">&larr; Back to Hub</a><span class="muted" data-i18n="step_lbl">Step 1 of 5</span><a href="../study-tour/index.html" data-i18n="next_lbl">Study Tour &rarr;</a></nav>
@@ -355,7 +389,7 @@
       </div>
     </div>
     <div class="scroll-box ltr-keep" id="svg-wrap" style="padding:10px;" dir="ltr">
-      <svg id="arch-svg" viewBox="0 0 720 400" width="100%" style="max-width:720px;display:block;transform-origin:top left;">
+      <svg id="arch-svg" viewBox="0 0 720 400" width="100%" style="max-width:720px;display:block;transform-origin:top center;">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#38d39f"/>
@@ -423,10 +457,10 @@
   </div>
 
   <h2 data-i18n="h_shifts">Mental-Model Shifts (Chapters 1–5)</h2>
-  <div class="card"><span class="pill accent">Ch 1</span><div><strong data-i18n="from_lbl">From:</strong> Arithmetic calculator / syntax = process</div><div><strong data-i18n="to_lbl">To:</strong> Higher-order black-box abstractions over evolving processes</div></div><div class="card"><span class="pill accent">Ch 2</span><div><strong data-i18n="from_lbl">From:</strong> Concrete tuple layouts leaked everywhere</div><div><strong data-i18n="to_lbl">To:</strong> Abstraction barriers, closure, symbolic data &amp; generic dispatch</div></div><div class="card"><span class="pill accent">Ch 3</span><div><strong data-i18n="from_lbl">From:</strong> Stateless substitution model</div><div><strong data-i18n="to_lbl">To:</strong> Frames, mutation, identity, concurrency &amp; lazy streams</div></div><div class="card"><span class="pill accent">Ch 4</span><div><strong data-i18n="from_lbl">From:</strong> Programming inside one fixed language</div><div><strong data-i18n="to_lbl">To:</strong> Metalinguistic evaluator design: normal, amb &amp; logic</div></div><div class="card"><span class="pill accent">Ch 5</span><div><strong data-i18n="from_lbl">From:</strong> Magic recursive interpreter</div><div><strong data-i18n="to_lbl">To:</strong> Explicit registers, stacks, GC &amp; compiled machine code</div></div>
+  <div class="card"><span class="pill accent">Ch 1</span><div><strong data-i18n="from_lbl">From:</strong> <span data-i18n="sh1_from">Arithmetic calculator / syntax = process</span></div><div><strong data-i18n="to_lbl">To:</strong> <span data-i18n="sh1_to">Higher-order black-box abstractions over evolving processes</span></div></div><div class="card"><span class="pill accent">Ch 2</span><div><strong data-i18n="from_lbl">From:</strong> <span data-i18n="sh2_from">Concrete tuple layouts leaked everywhere</span></div><div><strong data-i18n="to_lbl">To:</strong> <span data-i18n="sh2_to">Abstraction barriers, closure, symbolic data &amp; generic dispatch</span></div></div><div class="card"><span class="pill accent">Ch 3</span><div><strong data-i18n="from_lbl">From:</strong> <span data-i18n="sh3_from">Stateless substitution model</span></div><div><strong data-i18n="to_lbl">To:</strong> <span data-i18n="sh3_to">Frames, mutation, identity, concurrency &amp; lazy streams</span></div></div><div class="card"><span class="pill accent">Ch 4</span><div><strong data-i18n="from_lbl">From:</strong> <span data-i18n="sh4_from">Programming inside one fixed language</span></div><div><strong data-i18n="to_lbl">To:</strong> <span data-i18n="sh4_to">Metalinguistic evaluator design: normal, amb &amp; logic</span></div></div><div class="card"><span class="pill accent">Ch 5</span><div><strong data-i18n="from_lbl">From:</strong> <span data-i18n="sh5_from">Magic recursive interpreter</span></div><div><strong data-i18n="to_lbl">To:</strong> <span data-i18n="sh5_to">Explicit registers, stacks, GC &amp; compiled machine code</span></div></div>
 
   <h2 data-i18n="h_chapters">Chapter-by-Chapter Breakdown</h2>
-  <div class="card"><div><span class="pill green">100% Distilled (22/22)</span><span class="pill">57 nodes &middot; 67 edges</span></div><h3 style="margin-top:6px;" data-i18n="ch1_t">Chapter 1: Building Abstractions with Procedures</h3><p class="muted" style="margin-bottom:4px;">From step-by-step instructions to shaping abstractions over processes and higher-order patterns.</p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>1.1 Elements of Programming</strong> <span class="muted">(10 committed)</span><div class="muted" style="font-size:0.84rem;">Combinations, environments, substitution model, special forms, black-box abstraction</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>1.2 Procedures &amp; Processes</strong> <span class="muted">(7 distilled)</span><div class="muted" style="font-size:0.84rem;">Linear recursion vs iteration, tail calls, tree recursion, Theta growth, fast-expt, Euclid, Fermat</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>1.3 Higher-Order Procedures</strong> <span class="muted">(5 distilled)</span><div class="muted" style="font-size:0.84rem;">sum/accumulate, lambda &amp; let, bisection, fixed points, Newton&#x27;s method, first-class procedures</div></div></div><div class="card"><div><span class="pill green">100% Distilled (24/24)</span><span class="pill">24 nodes &middot; 32 edges</span></div><h3 style="margin-top:6px;" data-i18n="ch2_t">Chapter 2: Building Abstractions with Data</h3><p class="muted" style="margin-bottom:4px;">From procedural abstraction alone to data abstraction barriers, closure, symbolic data, and generic operations.</p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>2.1–2.2 Data Abstraction &amp; Closure</strong> <span class="muted">(10 distilled)</span><div class="muted" style="font-size:0.84rem;">wishful thinking, abstraction barriers, procedural pairs, list/tree closure, conventional interfaces</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>2.3–2.5 Symbolic Data &amp; Generic Systems</strong> <span class="muted">(14 distilled)</span><div class="muted" style="font-size:0.84rem;">quotation, symbolic diff, sets, Huffman trees, data-directed programming, message passing, coercion</div></div></div><div class="card"><div><span class="pill green">100% Distilled (25/25)</span><span class="pill">25 nodes &middot; 28 edges</span></div><h3 style="margin-top:6px;" data-i18n="ch3_t">Chapter 3: Modularity, Objects, and State</h3><p class="muted" style="margin-bottom:4px;">Breaking the substitution model: assignment, local state, the Environment Model, concurrency, and streams.</p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>3.1–3.2 State &amp; Environment Model</strong> <span class="muted">(10 distilled)</span><div class="muted" style="font-size:0.84rem;">set!, local state, sameness &amp; identity, frames, environment evaluation model</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>3.3–3.5 Mutable Data, Concurrency &amp; Streams</strong> <span class="muted">(15 distilled)</span><div class="muted" style="font-size:0.84rem;">set-car!/set-cdr!, queues, tables, circuits, serializers, deadlocks, delayed streams</div></div></div><div class="card"><div><span class="pill green">100% Distilled (30/30)</span><span class="pill">30 nodes &middot; 35 edges</span></div><h3 style="margin-top:6px;" data-i18n="ch4_t">Chapter 4: Metalinguistic Abstraction</h3><p class="muted" style="margin-bottom:4px;">Designing new languages: metacircular evaluator, lazy evaluation, nondeterministic computing, and logic programming.</p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>4.1 Metacircular Evaluator</strong> <span class="muted">(8 distilled)</span><div class="muted" style="font-size:0.84rem;">eval/apply loop, syntax/data abstraction, analyzing evaluator, Lisp-in-Lisp</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>4.2–4.4 Lazy, Amb &amp; Logic Evaluators</strong> <span class="muted">(22 distilled)</span><div class="muted" style="font-size:0.84rem;">thunks/memoization, amb backtracking, unification, query streams, closed-world pitfalls</div></div></div><div class="card"><div><span class="pill green">100% Distilled (28/28)</span><span class="pill">28 nodes &middot; 33 edges</span></div><h3 style="margin-top:6px;" data-i18n="ch5_t">Chapter 5: Computing with Register Machines</h3><p class="muted" style="margin-bottom:4px;">Grounding abstraction in hardware: register machines, memory/GC, explicit-control evaluator, and compilation.</p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>5.1–5.3 Machines, Simulator &amp; GC</strong> <span class="muted">(12 distilled)</span><div class="muted" style="font-size:0.84rem;">data paths, controllers, stack discipline, register-machine simulator, stop-and-copy GC</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>5.4–5.5 Explicit-Control Evaluator &amp; Compiler</strong> <span class="muted">(16 distilled)</span><div class="muted" style="font-size:0.84rem;">EC-eval tail recursion, lexical addressing, instruction sequences, register preservation, linkage</div></div></div>
+  <div class="card"><div><span class="pill green"><span data-i18n="ch1_dist">100% Distilled (22/22)</span></span><span class="pill"><span data-i18n="ch1_ne">57 nodes &middot; 67 edges</span></span></div><h3 style="margin-top:6px;" data-i18n="ch1_t">Chapter 1: Building Abstractions with Procedures</h3><p class="muted" style="margin-bottom:4px;"><span data-i18n="ch1_desc">From step-by-step instructions to shaping abstractions over processes and higher-order patterns.</span></p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong><span data-i18n="sc11_t">1.1 Elements of Programming</span></strong> <span class="muted"><span data-i18n="sc11_c">(10 committed)</span></span><div class="muted" style="font-size:0.84rem;"><span data-i18n="sc11_d">Combinations, environments, substitution model, special forms, black-box abstraction</span></div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong><span data-i18n="sc12_t">1.2 Procedures &amp; Processes</span></strong> <span class="muted"><span data-i18n="sc12_c">(7 distilled)</span></span><div class="muted" style="font-size:0.84rem;"><span data-i18n="sc12_d">Linear recursion vs iteration, tail calls, tree recursion, Theta growth, fast-expt, Euclid, Fermat</span></div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong><span data-i18n="sc13_t">1.3 Higher-Order Procedures</span></strong> <span class="muted"><span data-i18n="sc13_c">(5 distilled)</span></span><div class="muted" style="font-size:0.84rem;"><span data-i18n="sc13_d">sum/accumulate, lambda &amp; let, bisection, fixed points, Newton&#x27;s method, first-class procedures</span></div></div></div><div class="card"><div><span class="pill green"><span data-i18n="ch2_dist">100% Distilled (24/24)</span></span><span class="pill"><span data-i18n="ch2_ne">24 nodes &middot; 32 edges</span></span></div><h3 style="margin-top:6px;" data-i18n="ch2_t">Chapter 2: Building Abstractions with Data</h3><p class="muted" style="margin-bottom:4px;"><span data-i18n="ch2_desc">From procedural abstraction alone to data abstraction barriers, closure, symbolic data, and generic operations.</span></p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong><span data-i18n="sc21_t">2.1–2.2 Data Abstraction &amp; Closure</span></strong> <span class="muted"><span data-i18n="sc21_c"><span data-i18n="sc31_c">(10 distilled)</span></span></span><div class="muted" style="font-size:0.84rem;"><span data-i18n="sc21_d">wishful thinking, abstraction barriers, procedural pairs, list/tree closure, conventional interfaces</span></div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong><span data-i18n="sc23_t">2.3–2.5 Symbolic Data &amp; Generic Systems</span></strong> <span class="muted"><span data-i18n="sc23_c">(14 distilled)</span></span><div class="muted" style="font-size:0.84rem;"><span data-i18n="sc23_d">quotation, symbolic diff, sets, Huffman trees, data-directed programming, message passing, coercion</span></div></div></div><div class="card"><div><span class="pill green"><span data-i18n="ch3_dist">100% Distilled (25/25)</span></span><span class="pill"><span data-i18n="ch3_ne">25 nodes &middot; 28 edges</span></span></div><h3 style="margin-top:6px;" data-i18n="ch3_t">Chapter 3: Modularity, Objects, and State</h3><p class="muted" style="margin-bottom:4px;"><span data-i18n="ch3_desc">Breaking the substitution model: assignment, local state, the Environment Model, concurrency, and streams.</span></p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong><span data-i18n="sc31_t">3.1–3.2 State &amp; Environment Model</span></strong> <span class="muted">(10 distilled)</span><div class="muted" style="font-size:0.84rem;"><span data-i18n="sc31_d">set!, local state, sameness &amp; identity, frames, environment evaluation model</span></div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong><span data-i18n="sc33_t">3.3–3.5 Mutable Data, Concurrency &amp; Streams</span></strong> <span class="muted"><span data-i18n="sc33_c">(15 distilled)</span></span><div class="muted" style="font-size:0.84rem;"><span data-i18n="sc33_d">set-car!/set-cdr!, queues, tables, circuits, serializers, deadlocks, delayed streams</span></div></div></div><div class="card"><div><span class="pill green"><span data-i18n="ch4_dist">100% Distilled (30/30)</span></span><span class="pill"><span data-i18n="ch4_ne">30 nodes &middot; 35 edges</span></span></div><h3 style="margin-top:6px;" data-i18n="ch4_t">Chapter 4: Metalinguistic Abstraction</h3><p class="muted" style="margin-bottom:4px;"><span data-i18n="ch4_desc">Designing new languages: metacircular evaluator, lazy evaluation, nondeterministic computing, and logic programming.</span></p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong><span data-i18n="sc41_t">4.1 Metacircular Evaluator</span></strong> <span class="muted"><span data-i18n="sc41_c">(8 distilled)</span></span><div class="muted" style="font-size:0.84rem;"><span data-i18n="sc41_d">eval/apply loop, syntax/data abstraction, analyzing evaluator, Lisp-in-Lisp</span></div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong><span data-i18n="sc42_t">4.2–4.4 Lazy, Amb &amp; Logic Evaluators</span></strong> <span class="muted"><span data-i18n="sc42_c">(22 distilled)</span></span><div class="muted" style="font-size:0.84rem;"><span data-i18n="sc42_d">thunks/memoization, amb backtracking, unification, query streams, closed-world pitfalls</span></div></div></div><div class="card"><div><span class="pill green"><span data-i18n="ch5_dist">100% Distilled (28/28)</span></span><span class="pill"><span data-i18n="ch5_ne">28 nodes &middot; 33 edges</span></span></div><h3 style="margin-top:6px;" data-i18n="ch5_t">Chapter 5: Computing with Register Machines</h3><p class="muted" style="margin-bottom:4px;"><span data-i18n="ch5_desc">Grounding abstraction in hardware: register machines, memory/GC, explicit-control evaluator, and compilation.</span></p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong><span data-i18n="sc51_t">5.1–5.3 Machines, Simulator &amp; GC</span></strong> <span class="muted"><span data-i18n="sc51_c">(12 distilled)</span></span><div class="muted" style="font-size:0.84rem;"><span data-i18n="sc51_d">data paths, controllers, stack discipline, register-machine simulator, stop-and-copy GC</span></div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong><span data-i18n="sc54_t">5.4–5.5 Explicit-Control Evaluator &amp; Compiler</span></strong> <span class="muted"><span data-i18n="sc54_c">(16 distilled)</span></span><div class="muted" style="font-size:0.84rem;"><span data-i18n="sc54_d">EC-eval tail recursion, lexical addressing, instruction sequences, register preservation, linkage</span></div></div></div>
 
   <script>
     var svgScale = 1;
@@ -448,7 +482,7 @@
 
 
 
-<script>window.PAGE_I18N = {"en": {"brand": "sicp-intel · full book", "back_hub": "← Back to Hub", "footer_html": "Built from read-only inspection of <code>data/sicp_book.db</code> in <a href=\"https://github.com/F1uxionF1uent/sicp-book-vault\">F1uxionF1uent/sicp-book-vault</a>. Bilingual EN / فا interface &middot; Verbatim English quotes untouched &middot; 164/164 verified.", "_title": "Architecture Map — sicp-intel", "step_lbl": "Step 1 of 5", "next_lbl": "Study Tour →", "h1": "SICP Macro Architecture Map", "subtitle": "All <strong>5 chapters (129/129 body sections · 100%)</strong> of <em>Structure and Interpretation of Computer Programs</em> are distilled, cross-linked with 28 cross-chapter edges, and verified against read-only <code>data/sicp_book.db</code>.", "diag_title": "Bounded Interactive Diagram", "zoom_in": "Zoom +", "zoom_out": "Zoom −", "reset": "Reset", "h_shifts": "Mental-Model Shifts (Chapters 1–5)", "h_chapters": "Chapter-by-Chapter Breakdown", "from_lbl": "From:", "to_lbl": "To:", "ch1_t": "Chapter 1: Building Abstractions with Procedures", "ch2_t": "Chapter 2: Building Abstractions with Data", "ch3_t": "Chapter 3: Modularity, Objects, and State", "ch4_t": "Chapter 4: Metalinguistic Abstraction", "ch5_t": "Chapter 5: Computing with Register Machines"}, "fa": {"brand": "sicp-intel · کتاب کامل", "back_hub": "→ بازگشت به صفحه اصلی", "footer_html": "ساخته‌شده از بررسی فقط‌خواندنی <code>data/sicp_book.db</code> در <a href=\"https://github.com/F1uxionF1uent/sicp-book-vault\">F1uxionF1uent/sicp-book-vault</a>. رابط دوزبانه EN / فا &middot; نقل‌قول‌های اصلی انگلیسی بدون تغییر &middot; ۱۶۴/۱۶۴ راستی‌آزمایی‌شده.", "_title": "نقشه معماری — sicp-intel", "step_lbl": "مرحله ۱ از ۵", "next_lbl": "تور مطالعاتی ←", "h1": "نقشه معماری کلان کتاب SICP", "subtitle": "تمام <strong>۵ فصل (۱۲۹/۱۲۹ بخش اصلی · ۱۰۰٪)</strong> کتاب <em>SICP</em> تقطیر شده‌اند، با ۲۸ یال میان‌فصلی به هم پیوند خورده‌اند و در برابر <code>data/sicp_book.db</code> راستی‌آزمایی شده‌اند.", "diag_title": "نمودار تعاملی مقید", "zoom_in": "بزرگ‌نمایی +", "zoom_out": "کوچک‌نمایی −", "reset": "بازنشانی", "h_shifts": "تغییر مدل‌های ذهنی (فصل‌های ۱ تا ۵)", "h_chapters": "بررسی فصل‌به‌فصل", "from_lbl": "از:", "to_lbl": "به:", "ch1_t": "فصل ۱: ساخت انتزاع با رویه‌ها", "ch2_t": "فصل ۲: ساخت انتزاع با داده‌ها", "ch3_t": "فصل ۳: ماژولاریتی، اشیا و وضعیت", "ch4_t": "فصل ۴: انتزاع فرازبانی", "ch5_t": "فصل ۵: محاسبه با ماشین‌های ثبات"}};</script>
+<script>window.PAGE_I18N = {"en": {"brand": "sicp-intel · full book", "back_hub": "← Back to Hub", "footer_html": "Built from read-only inspection of <code>data/sicp_book.db</code> in <a href=\"https://github.com/F1uxionF1uent/sicp-book-vault\">F1uxionF1uent/sicp-book-vault</a>. Bilingual EN / فا interface &middot; Verbatim English quotes untouched &middot; 164/164 verified.", "_title": "Architecture Map — sicp-intel", "step_lbl": "Step 1 of 5", "next_lbl": "Study Tour →", "h1": "SICP Macro Architecture Map", "subtitle": "All <strong>5 chapters (129/129 body sections · 100%)</strong> of <em>Structure and Interpretation of Computer Programs</em> are distilled, cross-linked with 28 cross-chapter edges, and verified against read-only <code>data/sicp_book.db</code>.", "diag_title": "Bounded Interactive Diagram", "zoom_in": "Zoom +", "zoom_out": "Zoom −", "reset": "Reset", "h_shifts": "Mental-Model Shifts (Chapters 1–5)", "h_chapters": "Chapter-by-Chapter Breakdown", "from_lbl": "From:", "to_lbl": "To:", "ch1_t": "Chapter 1: Building Abstractions with Procedures", "ch2_t": "Chapter 2: Building Abstractions with Data", "ch3_t": "Chapter 3: Modularity, Objects, and State", "ch4_t": "Chapter 4: Metalinguistic Abstraction", "ch5_t": "Chapter 5: Computing with Register Machines", "sh1_from": "Arithmetic calculator / syntax = process", "sh1_to": "Higher-order black-box abstractions over evolving processes", "sh2_from": "Concrete tuple layouts leaked everywhere", "sh2_to": "Abstraction barriers, closure, symbolic data & generic dispatch", "sh3_from": "Stateless substitution model", "sh3_to": "Frames, mutation, identity, concurrency & lazy streams", "sh4_from": "Programming inside one fixed language", "sh4_to": "Metalinguistic evaluator design: normal, amb & logic", "sh5_from": "Magic recursive interpreter", "sh5_to": "Explicit registers, stacks, GC & compiled machine code", "ch1_dist": "100% Distilled (22/22)", "ch1_ne": "57 nodes · 67 edges", "ch1_desc": "From step-by-step instructions to shaping abstractions over processes and higher-order patterns.", "sc11_t": "1.1 Elements of Programming", "sc11_c": "(10 committed)", "sc11_d": "Combinations, environments, substitution model, special forms, black-box abstraction", "sc12_t": "1.2 Procedures & Processes", "sc12_c": "(7 distilled)", "sc12_d": "Linear recursion vs iteration, tail calls, tree recursion, Theta growth, fast-expt, Euclid, Fermat", "sc13_t": "1.3 Higher-Order Procedures", "sc13_c": "(5 distilled)", "sc13_d": "sum/accumulate, lambda & let, bisection, fixed points, Newton's method, first-class procedures", "ch2_dist": "100% Distilled (24/24)", "ch2_ne": "24 nodes · 32 edges", "ch2_desc": "From procedural abstraction alone to data abstraction barriers, closure, symbolic data, and generic operations.", "sc21_t": "2.1–2.2 Data Abstraction & Closure", "sc21_c": "(10 distilled)", "sc21_d": "wishful thinking, abstraction barriers, procedural pairs, list/tree closure, conventional interfaces", "sc23_t": "2.3–2.5 Symbolic Data & Generic Systems", "sc23_c": "(14 distilled)", "sc23_d": "quotation, symbolic diff, sets, Huffman trees, data-directed programming, message passing, coercion", "ch3_dist": "100% Distilled (25/25)", "ch3_ne": "25 nodes · 28 edges", "ch3_desc": "Breaking the substitution model: assignment, local state, the Environment Model, concurrency, and streams.", "sc31_t": "3.1–3.2 State & Environment Model", "sc31_c": "(10 distilled)", "sc31_d": "set!, local state, sameness & identity, frames, environment evaluation model", "sc33_t": "3.3–3.5 Mutable Data, Concurrency & Streams", "sc33_c": "(15 distilled)", "sc33_d": "set-car!/set-cdr!, queues, tables, circuits, serializers, deadlocks, delayed streams", "ch4_dist": "100% Distilled (30/30)", "ch4_ne": "30 nodes · 35 edges", "ch4_desc": "Designing new languages: metacircular evaluator, lazy evaluation, nondeterministic computing, and logic programming.", "sc41_t": "4.1 Metacircular Evaluator", "sc41_c": "(8 distilled)", "sc41_d": "eval/apply loop, syntax/data abstraction, analyzing evaluator, Lisp-in-Lisp", "sc42_t": "4.2–4.4 Lazy, Amb & Logic Evaluators", "sc42_c": "(22 distilled)", "sc42_d": "thunks/memoization, amb backtracking, unification, query streams, closed-world pitfalls", "ch5_dist": "100% Distilled (28/28)", "ch5_ne": "28 nodes · 33 edges", "ch5_desc": "Grounding abstraction in hardware: register machines, memory/GC, explicit-control evaluator, and compilation.", "sc51_t": "5.1–5.3 Machines, Simulator & GC", "sc51_c": "(12 distilled)", "sc51_d": "data paths, controllers, stack discipline, register-machine simulator, stop-and-copy GC", "sc54_t": "5.4–5.5 Explicit-Control Evaluator & Compiler", "sc54_c": "(16 distilled)", "sc54_d": "EC-eval tail recursion, lexical addressing, instruction sequences, register preservation, linkage"}, "fa": {"brand": "sicp-intel · کتاب کامل", "back_hub": "→ بازگشت به صفحه اصلی", "footer_html": "ساخته‌شده از بررسی فقط‌خواندنی <code>data/sicp_book.db</code> در <a href=\"https://github.com/F1uxionF1uent/sicp-book-vault\">F1uxionF1uent/sicp-book-vault</a>. رابط دوزبانه EN / فا &middot; نقل‌قول‌های اصلی انگلیسی بدون تغییر &middot; ۱۶۴/۱۶۴ راستی‌آزمایی‌شده.", "_title": "نقشه معماری — sicp-intel", "step_lbl": "مرحله ۱ از ۵", "next_lbl": "تور مطالعاتی ←", "h1": "نقشه معماری کلان کتاب SICP", "subtitle": "تمام <strong>۵ فصل (۱۲۹/۱۲۹ بخش اصلی · ۱۰۰٪)</strong> کتاب <em>SICP</em> تقطیر شده‌اند، با ۲۸ یال میان‌فصلی به هم پیوند خورده‌اند و در برابر <code>data/sicp_book.db</code> راستی‌آزمایی شده‌اند.", "diag_title": "نمودار تعاملی مقید", "zoom_in": "بزرگ‌نمایی +", "zoom_out": "کوچک‌نمایی −", "reset": "بازنشانی", "h_shifts": "تغییر مدل‌های ذهنی (فصل‌های ۱ تا ۵)", "h_chapters": "بررسی فصل‌به‌فصل", "from_lbl": "از:", "to_lbl": "به:", "ch1_t": "فصل ۱: ساخت انتزاع با رویه‌ها", "ch2_t": "فصل ۲: ساخت انتزاع با داده‌ها", "ch3_t": "فصل ۳: ماژولاریتی، اشیا و وضعیت", "ch4_t": "فصل ۴: انتزاع فرازبانی", "ch5_t": "فصل ۵: محاسبه با ماشین‌های ثبات", "sh1_from": "ماشین‌حساب عددی / همسان‌پنداری نحو و فرایند", "sh1_to": "انتزاع‌های جعبه‌سیاه مرتبه‌بالا بر فرایندهای در حال تحول", "sh2_from": "نشت جزئیات پیاده‌سازی و چینش داده‌ها به همه بخش‌ها", "sh2_to": "مرزهای انتزاع، خاصیت بستار، داده‌های نمادین و ارسال ژنریک", "sh3_from": "مدل جایگزینی بدون وضعیت", "sh3_to": "قاب‌های محیطی، تغییرپذیری، هویت، هم‌زمانی و جریان‌های تنبل", "sh4_from": "برنامه‌نویسی درون یک زبان ثابت", "sh4_to": "طراحی ارزیاب فرازبانی: عادی، غیرقطعی (amb) و منطقی", "sh5_from": "مفسر بازگشتیِ مبهم و جادویی", "sh5_to": "ثبات‌های صریح، پشته، جمع‌آوری زباله و کد ماشین کامپایل‌شده", "ch1_dist": "۱۰۰٪ تقطیرشده (۲۲/۲۲)", "ch1_ne": "۵۷ گره · ۶۷ یال", "ch1_desc": "از دستورالعمل‌های گام‌به‌گام تا شکل‌دادن انتزاع بر فرایندها و الگوهای مرتبه بالا.", "sc11_t": "۱.۱ عناصر برنامه‌نویسی", "sc11_c": "(۱۰ ثبت‌شده در DB)", "sc11_d": "ترکیب‌ها، محیط‌ها، مدل جایگزینی، فرم‌های ویژه، انتزاع جعبه‌سیاه", "sc12_t": "۱.۲ رویه‌ها و فرایندها", "sc12_c": "(۷ تقطیرشده)", "sc12_d": "بازگشت خطی در برابر تکرار، فراخوانی دمی، بازگشت درختی، رشد تتا، توان سریع، اقلیدس، فرما", "sc13_t": "۱.۳ رویه‌های مرتبه بالا", "sc13_c": "(۵ تقطیرشده)", "sc13_d": "جمع/انباشت، lambda و let، دوبخشی، نقاط ثابت، روش نیوتن، رویه‌های شهروند درجه‌یک", "ch2_dist": "۱۰۰٪ تقطیرشده (۲۴/۲۴)", "ch2_ne": "۲۴ گره · ۳۲ یال", "ch2_desc": "از انتزاع رویه‌ای تنها به مرزهای انتزاع داده، خاصیت بستار، داده‌های نمادین و عملیات ژنریک.", "sc21_t": "۲.۱ تا ۲.۲ انتزاع داده و بستار", "sc21_c": "(۱۰ تقطیرشده)", "sc21_d": "تفکر آرزومندانه، مرزهای انتزاع، جفت‌های رویه‌ای، بستار لیست/درخت، واسط‌های قراردادی", "sc23_t": "۲.۳ تا ۲.۵ داده نمادین و سامانه‌های ژنریک", "sc23_c": "(۱۴ تقطیرشده)", "sc23_d": "نقل‌قول، مشتق نمادین، مجموعه‌ها، درخت‌های هافمن، برنامه‌نویسی داده‌محور، پیام‌رسانی، تبدیل نوع", "ch3_dist": "۱۰۰٪ تقطیرشده (۲۵/۲۵)", "ch3_ne": "۲۵ گره · ۲۸ یال", "ch3_desc": "شکستن مدل جایگزینی: انتساب، وضعیت محلی، مدل محیطی، هم‌زمانی و جریان‌ها.", "sc31_t": "۳.۱ تا ۳.۲ وضعیت و مدل محیطی", "sc31_c": "(۱۰ تقطیرشده)", "sc31_d": "انتساب set!، وضعیت محلی، یکسانی و هویت، قاب‌ها، مدل ارزیابی محیطی", "sc33_t": "۳.۳ تا ۳.۵ داده تغییرپذیر، هم‌زمانی و جریان‌ها", "sc33_c": "(۱۵ تقطیرشده)", "sc33_d": "set-car!/set-cdr!، صف‌ها، جدول‌ها، مدارها، سریال‌سازها، بن‌بست، جریان‌های تأخیری", "ch4_dist": "۱۰۰٪ تقطیرشده (۳۰/۳۰)", "ch4_ne": "۳۰ گره · ۳۵ یال", "ch4_desc": "طراحی زبان‌های جدید: ارزیاب فراچرخه‌ای، ارزیابی تنبل، محاسبات غیرقطعی و برنامه‌نویسی منطقی.", "sc41_t": "۴.۱ ارزیاب فراچرخه‌ای", "sc41_c": "(۸ تقطیرشده)", "sc41_d": "حلقه eval/apply، انتزاع نحو/داده، ارزیاب تحلیل‌گر، لیسپ در لیسپ", "sc42_t": "۴.۲ تا ۴.۴ ارزیاب‌های تنبل، Amb و منطقی", "sc42_c": "(۲۲ تقطیرشده)", "sc42_d": "تانک‌ها و حافظه‌سازی، پس‌گرد amb، یکسان‌سازی، جریان‌های پرس‌وجو، تله‌های جهان بسته", "ch5_dist": "۱۰۰٪ تقطیرشده (۲۸/۲۸)", "ch5_ne": "۲۸ گره · ۳۳ یال", "ch5_desc": "پیونددادن انتزاع به سخت‌افزار: ماشین‌های ثبات، حافظه و GC، ارزیاب کنترل‌صریح و کامپایل.", "sc51_t": "۵.۱ تا ۵.۳ ماشین‌ها، شبیه‌ساز و GC", "sc51_c": "(۱۲ تقطیرشده)", "sc51_d": "مسیرهای داده، کنترل‌گرها، انضباط پشته، شبیه‌ساز ماشین ثبات، جمع‌آوری زباله توقف‌وکپی", "sc54_t": "۵.۴ تا ۵.۵ ارزیاب کنترل‌صریح و کامپایلر", "sc54_c": "(۱۶ تقطیرشده)", "sc54_d": "بازگشت دمی در EC-eval، آدرس‌دهی واژگانی، دنباله دستورها، حفظ ثبات‌ها، پیونددهی"}};</script>
 
 <script>
 (function() {
@@ -470,12 +504,33 @@
     if (!b) return;
     var isLight = document.body.classList.contains('light');
     var lang = window.getLang();
-    if (lang === 'fa') {
-      b.textContent = isLight ? 'حالت تیره' : 'حالت روشن';
-    } else {
-      b.textContent = isLight ? 'Dark mode' : 'Light mode';
-    }
+    var lbl = lang === 'fa'
+      ? (isLight ? 'تغییر به حالت تیره' : 'تغییر به حالت روشن')
+      : (isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    b.setAttribute('aria-label', lbl);
+    b.setAttribute('title', lbl);
   }
+
+  window.NODE_TYPE_FA = {
+    'AuthorInsight': 'بینش نویسنده',
+    'TermDefinition': 'تعریف اصطلاح',
+    'Foundation': 'مبنای اصلی',
+    'Mechanism': 'سازوکار',
+    'AntiPattern': 'ضدالگو',
+    'Proposition': 'قضیه / گزاره',
+    'Exercise': 'تمرین',
+    'Example': 'مثال'
+  };
+  window.CLUSTER_FA = {
+    'Ch 1.1 Elements': 'فصل ۱.۱ مبانی',
+    'Ch 1.2 Processes': 'فصل ۱.۲ فرایندها',
+    'Ch 1.3 Higher-Order': 'فصل ۱.۳ مرتبه بالا',
+    'Ch 2 Data': 'فصل ۲ داده‌ها',
+    'Ch 3 State': 'فصل ۳ وضعیت و محیط',
+    'Ch 4 Metalinguistic': 'فصل ۴ فرازبانی',
+    'Ch 5 Register Machines': 'فصل ۵ ماشین‌های ثبات'
+  };
+
 
   function applyStaticI18n(lang) {
     var dict = (window.PAGE_I18N && window.PAGE_I18N[lang]) || {};
