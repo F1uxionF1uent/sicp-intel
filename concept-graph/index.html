@@ -5024,7 +5024,7 @@ var FA_OVERLAY = {"insight:sorcerer-spirit-metaphor": {"title_fa": "برنامه
   var edges = GRAPH.edges || [];
   var nodeById = {};
   nodes.forEach(function(n) { nodeById[n.id] = n; });
-  function isFaMode() { return !!(window.getLang && window.getLang() === 'fa'); }
+  function isFaMode() { try { return window.getLang ? window.getLang() === 'fa' : (localStorage.getItem('sicp_intel_lang') === 'fa'); } catch (e) { return false; } }
   function nodeTitle(n) {
     if (!n) return '';
     if (isFaMode() && FA_OVERLAY[n.id] && FA_OVERLAY[n.id].title_fa) return FA_OVERLAY[n.id].title_fa;
@@ -5054,6 +5054,17 @@ var FA_OVERLAY = {"insight:sorcerer-spirit-metaphor": {"title_fa": "برنامه
   var lanes = [];
   var maxLaneH = 680;
   var WORLD_H = 980;
+
+  function cmpSec(a, b) {
+    var pa = String(a.section_id || '').replace(/^ch\d+\/sec/, '').split('.').map(function(x) { return parseInt(x, 10) || 0; });
+    var pb = String(b.section_id || '').replace(/^ch\d+\/sec/, '').split('.').map(function(x) { return parseInt(x, 10) || 0; });
+    var len = Math.max(pa.length, pb.length);
+    for (var i = 0; i < len; i++) {
+      var da = pa[i] || 0, db = pb[i] || 0;
+      if (da !== db) return da - db;
+    }
+    return String(a.id || '').localeCompare(String(b.id || ''));
+  }
 
   function computeLayout() {
     var fa = isFaMode();
@@ -5606,6 +5617,7 @@ var FA_OVERLAY = {"insight:sorcerer-spirit-metaphor": {"title_fa": "برنامه
         setTimeout(fitVisibleNodes, 20);
       });
     }
+    computeLayout();
     renderAll();
     setTimeout(fitVisibleNodes, 30);
     window.addEventListener('resize', function() {
