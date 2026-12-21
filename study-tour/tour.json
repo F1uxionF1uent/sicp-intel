@@ -1,0 +1,1346 @@
+{
+  "stats": {
+    "book_title": "Structure and Interpretation of Computer Programs (2nd Ed.)",
+    "authors": "Harold Abelson, Gerald Jay Sussman, with Julie Sussman",
+    "source_repo": "https://github.com/F1uxionF1uent/sicp-book-vault",
+    "total_db_sections": 139,
+    "frontmatter_sections": 10,
+    "body_sections": 129,
+    "db_committed_sections": 10,
+    "newly_distilled_sections": 12,
+    "total_distilled_sections": 22,
+    "remaining_pending_body_sections": 107,
+    "total_blocks": 3846,
+    "coverage_body_pct": 17.1,
+    "coverage_total_pct": 15.8,
+    "chapter_1_pct": 100.0,
+    "nodes_total": 57,
+    "nodes_db_committed": 27,
+    "nodes_llm_distilled": 30,
+    "edges_total": 67,
+    "edges_extracted": 61,
+    "edges_inferred": 6,
+    "edge_types": {
+      "EXEMPLIFIES": 7,
+      "REQUIRES": 43,
+      "DERIVES": 7,
+      "CONTRADICTS_OR_REFINES": 3,
+      "TESTS": 7
+    },
+    "memories_total": 44,
+    "accepted_skills": 3,
+    "verbatim_quotes_verified": 57
+  },
+  "sections": [
+    {
+      "section_id": "ch1/sec1",
+      "section": "1",
+      "title": "Chapter 1",
+      "cluster": "1.1 Elements of Programming",
+      "status": "committed",
+      "est_read_min": 8,
+      "est_practice_min": 5,
+      "pedagogy": {
+        "cognitive_gate_question": "What is the difference between a static program text and the computational process it generates?",
+        "cognitive_gate_hint": "Think of a recipe vs. the actual cooking unfolding over time.",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Identify the three ways the mind builds complex ideas (Locke's epigraph) and map them to programming.",
+            "check_question": "What are the two things a computational process manipulates and is directed by?",
+            "expected_answer": "It manipulates data and is directed by a pattern of rules called a program.",
+            "hint": "",
+            "anchor_uri": "book://sicp/ch1/sec1/b3#60:127"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Explain in one sentence why a bug in a small expression can cascade into large system failures.",
+          "book_exercise_uris": [],
+          "transfer_problem": "Compare a static SQL query file to the running query execution plan inside a database engine."
+        },
+        "is_core_spine": true,
+        "est_read_min": 8,
+        "est_practice_min": 5,
+        "review_card": {
+          "q": "What is a computational process in SICP?",
+          "a": "An abstract being inside a computer that evolves by manipulating data according to a program of rules."
+        }
+      },
+      "node_count": 3,
+      "key_nodes": [
+        {
+          "id": "insight:sorcerer-spirit-metaphor",
+          "title": "Program as Spell for Computational Spirits",
+          "type": "AuthorInsight",
+          "summary": "Abelson and Sussman frame programming as directing invisible, exact computational processes with symbolic rules.",
+          "anchor_uri": "book://sicp/ch1/sec1/b4#0:74",
+          "verbatim_quote": "A computational process is indeed much like a sorcerer's idea of a spirit."
+        },
+        {
+          "id": "insight:why-lisp",
+          "title": "Procedures as Data in Lisp",
+          "type": "AuthorInsight",
+          "summary": "Lisp is chosen because its uniform representation lets procedures themselves be treated as manipulable data.",
+          "anchor_uri": "book://sicp/ch1/sec1/b12#0:100",
+          "verbatim_quote": "If Lisp is not a mainstream language, why are we using it as the framework for our discussion of pro"
+        },
+        {
+          "id": "term:computational-process",
+          "title": "Computational Process",
+          "type": "TermDefinition",
+          "summary": "An abstract entity inside a computer that evolves over time to manipulate data according to a program.",
+          "anchor_uri": "book://sicp/ch1/sec1/b3#60:127",
+          "verbatim_quote": "Computational processes are abstract beings that inhabit computers."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.1",
+      "section": "1.1",
+      "title": "1.1 The Elements of Programming",
+      "cluster": "1.1 Elements of Programming",
+      "status": "committed",
+      "est_read_min": 4,
+      "est_practice_min": 5,
+      "pedagogy": {
+        "cognitive_gate_question": "If you invent a brand-new programming language from scratch, what are the three minimum mechanisms it must provide?",
+        "cognitive_gate_hint": "",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Map each of the three mechanisms to a concrete construct in a language you already know.",
+            "check_question": "Which mechanism lets you name a compound idea and treat it as a single unit?",
+            "expected_answer": "Means of abstraction.",
+            "hint": "",
+            "anchor_uri": "book://sicp/ch1/sec1.1/b3#0:88"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Classify `42`, `(+ 1 2)`, and `(define x 3)` into the three mechanisms.",
+          "book_exercise_uris": [],
+          "transfer_problem": "Identify the primitive elements, means of combination, and means of abstraction in SQL or CSS."
+        },
+        "is_core_spine": true,
+        "est_read_min": 4,
+        "est_practice_min": 5,
+        "review_card": {
+          "q": "What are the 3 mechanisms every powerful programming language provides?",
+          "a": "Primitive expressions, means of combination, and means of abstraction."
+        }
+      },
+      "node_count": 3,
+      "key_nodes": [
+        {
+          "id": "foundation:three-mechanisms",
+          "title": "Three Mechanisms of Any Powerful Language",
+          "type": "Foundation",
+          "summary": "Every expressive language provides primitive expressions, means of combination, and means of abstraction.",
+          "anchor_uri": "book://sicp/ch1/sec1.1/b3#0:88",
+          "verbatim_quote": "means of abstraction , by which compound elements can be named and manipulated as units."
+        },
+        {
+          "id": "insight:language-as-framework",
+          "title": "Programming Language as Thought Framework",
+          "type": "AuthorInsight",
+          "summary": "A powerful language is not just a command list for hardware; it structures how we organize computational ideas.",
+          "anchor_uri": "book://sicp/ch1/sec1.1/b0#103:177",
+          "verbatim_quote": "The language also serves as a framework within which we organize our ideas"
+        },
+        {
+          "id": "insight:procedures-data-duality",
+          "title": "Procedures and Data Are Not Truly Distinct",
+          "type": "AuthorInsight",
+          "summary": "Early foreshadowing (open mystery): procedures and data seem separate now but will unify in later chapters.",
+          "anchor_uri": "book://sicp/ch1/sec1.1/b4#73:135",
+          "verbatim_quote": "(Later we will discover that they are really not so distinct.)"
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.1.1",
+      "section": "1.1.1",
+      "title": "1.1.1 Expressions",
+      "cluster": "1.1 Elements of Programming",
+      "status": "committed",
+      "est_read_min": 5,
+      "est_practice_min": 5,
+      "pedagogy": {
+        "cognitive_gate_question": "Why does Lisp avoid operator precedence tables (like PEMDAS) altogether?",
+        "cognitive_gate_hint": "",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Compare `(+ 21 35 12 7)` with infix notation.",
+            "check_question": "What are the two advantages of prefix notation cited by the authors?",
+            "expected_answer": "Unambiguous variable-arity operators and straightforward arbitrary nesting.",
+            "hint": "",
+            "anchor_uri": "book://sicp/ch1/sec1.1.1/b10#0:135"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Rewrite `3 * (4 + 5) - 6` in Scheme prefix notation.",
+          "book_exercise_uris": [],
+          "transfer_problem": "Why do ASTs (Abstract Syntax Trees) in compilers naturally resemble prefix combinations?"
+        },
+        "is_core_spine": true,
+        "est_read_min": 5,
+        "est_practice_min": 5,
+        "review_card": {
+          "q": "Why does Lisp use prefix notation?",
+          "a": "It allows arbitrary numbers of operands and makes nested combinations completely unambiguous."
+        }
+      },
+      "node_count": 3,
+      "key_nodes": [
+        {
+          "id": "mechanism:repl-cycle",
+          "title": "Read-Eval-Print Loop (REPL)",
+          "type": "Mechanism",
+          "summary": "The interpreter operates in a uniform cycle: read expression, evaluate it, print the resulting value.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.1/b18#88:178",
+          "verbatim_quote": "It reads an expression from the terminal, evaluates the expression, and prints the result."
+        },
+        {
+          "id": "term:combination",
+          "title": "Combination",
+          "type": "TermDefinition",
+          "summary": "A parenthesized list of expressions denoting application of the leftmost operator to its operands.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.1/b7#27:156",
+          "verbatim_quote": "formed by delimiting a list of expressions within parentheses in order to denote procedure application, are called combinations ."
+        },
+        {
+          "id": "term:prefix-notation",
+          "title": "Prefix Notation",
+          "type": "TermDefinition",
+          "summary": "Placing the operator leftmost eliminates precedence ambiguity and supports arbitrary-arity nesting.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.1/b8#0:94",
+          "verbatim_quote": "The convention of placing the operator to the left of the operands is known as prefix notation"
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.1.2",
+      "section": "1.1.2",
+      "title": "1.1.2 Naming and the Environment",
+      "cluster": "1.1 Elements of Programming",
+      "status": "committed",
+      "est_read_min": 4,
+      "est_practice_min": 5,
+      "pedagogy": {
+        "cognitive_gate_question": "Once you type `(define pi 3.14159)`, where does the association between `pi` and `3.14159` live?",
+        "cognitive_gate_hint": "",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Trace how `circumference` reuses `pi` and `radius`.",
+            "check_question": "Why is incremental naming essential for large programs?",
+            "expected_answer": "It allows building complex computational objects step by step without rebuilding everything from scratch.",
+            "hint": "",
+            "anchor_uri": "book://sicp/ch1/sec1.1.2/b7#0:54"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Define `radius` as 5 and `area` in terms of `pi` and `radius`.",
+          "book_exercise_uris": [],
+          "transfer_problem": "What breaks if an interpreter has no persistent environment across REPL lines?"
+        },
+        "is_core_spine": true,
+        "est_read_min": 4,
+        "est_practice_min": 5,
+        "review_card": {
+          "q": "What is the environment in Section 1.1.2?",
+          "a": "The memory that tracks name-object associations created by define."
+        }
+      },
+      "node_count": 2,
+      "key_nodes": [
+        {
+          "id": "term:define-abstraction",
+          "title": "Define (Simplest Means of Abstraction)",
+          "type": "TermDefinition",
+          "summary": "Associates a symbolic name (variable) with a computational value so compound results can be reused incrementally.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.2/b7#0:54",
+          "verbatim_quote": "Define is our language's simplest means of abstraction"
+        },
+        {
+          "id": "term:environment",
+          "title": "Global Environment",
+          "type": "TermDefinition",
+          "summary": "The interpreter's memory table storing name-object bindings; later generalized into frame chains in Chapter 3.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.2/b8#112:204",
+          "verbatim_quote": "the interpreter must maintain some sort of memory that keeps track of the name-object pairs."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.1.3",
+      "section": "1.1.3",
+      "title": "1.1.3 Evaluating Combinations",
+      "cluster": "1.1 Elements of Programming",
+      "status": "committed",
+      "est_read_min": 6,
+      "est_practice_min": 6,
+      "pedagogy": {
+        "cognitive_gate_question": "Why can't `(define x 3)` be evaluated using the standard combination rule?",
+        "cognitive_gate_hint": "",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Draw the evaluation tree for `(* (+ 2 (* 4 6)) (+ 3 5 7))`.",
+            "check_question": "What stops the recursive evaluation rule from running forever?",
+            "expected_answer": "Base cases: numerals evaluate to themselves, built-in operators to machine operations, and names to their bindings in the environment.",
+            "hint": "",
+            "anchor_uri": "book://sicp/ch1/sec1.1.3/b2#0:217"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Count how many combination evaluations occur in `(* (+ 2 (* 4 6)) (+ 3 5 7))`.",
+          "book_exercise_uris": [],
+          "transfer_problem": "Explain why short-circuiting `&&` in C/JS behaves like a Scheme special form."
+        },
+        "is_core_spine": true,
+        "est_read_min": 6,
+        "est_practice_min": 6,
+        "review_card": {
+          "q": "What distinguishes a special form from an ordinary combination?",
+          "a": "A special form has its own evaluation rule instead of evaluating all subexpressions first."
+        }
+      },
+      "node_count": 2,
+      "key_nodes": [
+        {
+          "id": "mechanism:eval-combination",
+          "title": "Recursive Evaluation Rule for Combinations",
+          "type": "Mechanism",
+          "summary": "Tree-accumulation rule: recursively evaluate all subexpressions (percolating values upward), then apply the operator procedure to operand values.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.3/b2#0:217",
+          "verbatim_quote": "1. Evaluate the subexpressions of the combination. 2. Apply the procedure that is the value of the leftmost subexpression (the operator) to the arguments that are the values of the other subexpressions (the operands)."
+        },
+        {
+          "id": "term:special-form",
+          "title": "Special Form",
+          "type": "TermDefinition",
+          "summary": "An expression (such as `define`) with its own custom evaluation rule that bypasses standard combination evaluation.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.3/b13#0:73",
+          "verbatim_quote": "Such exceptions to the general evaluation rule are called special forms ."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.1.4",
+      "section": "1.1.4",
+      "title": "1.1.4 Compound Procedures",
+      "cluster": "1.1 Elements of Programming",
+      "status": "committed",
+      "est_read_min": 5,
+      "est_practice_min": 6,
+      "pedagogy": {
+        "cognitive_gate_question": "How does naming a procedure differ in power from naming a single number like `pi`?",
+        "cognitive_gate_hint": "",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Compose `sum-of-squares` using `square`.",
+            "check_question": "What are the three syntactic parts of a procedure definition?",
+            "expected_answer": "The name, the formal parameters, and the body expression.",
+            "hint": "",
+            "anchor_uri": "book://sicp/ch1/sec1.1.4/b11#0:50"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Define `(cube x)` and `(sum-of-cubes x y)` in Scheme.",
+          "book_exercise_uris": [],
+          "transfer_problem": "Why does treating user functions identically to built-in functions make libraries composable?"
+        },
+        "is_core_spine": true,
+        "est_read_min": 5,
+        "est_practice_min": 6,
+        "review_card": {
+          "q": "How does a compound procedure differ from a primitive to its caller?",
+          "a": "It does not \u2014 callers invoke both uniformly without knowing the implementation."
+        }
+      },
+      "node_count": 2,
+      "key_nodes": [
+        {
+          "id": "insight:uniform-procedure-use",
+          "title": "Uniformity Between Primitive and Compound Procedures",
+          "type": "AuthorInsight",
+          "summary": "Callers cannot tell whether a building block like `square` is primitive or user-defined; abstraction boundaries stay seamless.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.4/b21#0:77",
+          "verbatim_quote": "Compound procedures are used in exactly the same way as primitive procedures."
+        },
+        {
+          "id": "term:compound-procedure",
+          "title": "Compound Procedure",
+          "type": "TermDefinition",
+          "summary": "A named abstraction over a compound operation defined via `(define (<name> <params>) <body>)` and usable identically to primitives.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.4/b4#24:172",
+          "verbatim_quote": "procedure definitions , a much more powerful abstraction technique by which a compound operation can be given a name and then referred to as a unit."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.1.5",
+      "section": "1.1.5",
+      "title": "1.1.5 The Substitution Model for Procedure Application",
+      "cluster": "1.1 Elements of Programming",
+      "status": "committed",
+      "est_read_min": 8,
+      "est_practice_min": 10,
+      "pedagogy": {
+        "cognitive_gate_question": "Does evaluating `(f 5)` where `(define (f a) (sum-of-squares (+ a 1) (* a 2)))` compute `(+ 5 1)` once or twice?",
+        "cognitive_gate_hint": "",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Trace `(f 5)` under applicative order vs. normal order.",
+            "check_question": "Why does normal order compute `(+ 5 1)` twice?",
+            "expected_answer": "Because `(+ 5 1)` is substituted unevaluated into `(square x)` -> `(* x x)`, duplicating the expression before reducing.",
+            "hint": "",
+            "anchor_uri": "book://sicp/ch1/sec1.1.5/b29#0:252"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Trace `(square (+ 2 3))` under both applicative and normal order.",
+          "book_exercise_uris": [],
+          "transfer_problem": "Compare Scheme's applicative order with Haskell's lazy evaluation (normal order with memoization)."
+        },
+        "is_core_spine": true,
+        "est_read_min": 8,
+        "est_practice_min": 10,
+        "review_card": {
+          "q": "Contrast applicative-order vs normal-order evaluation.",
+          "a": "Applicative order evaluates arguments before applying; normal order substitutes unevaluated expressions and reduces only when needed."
+        }
+      },
+      "node_count": 3,
+      "key_nodes": [
+        {
+          "id": "antipattern:substitution-as-reality",
+          "title": "Mistaking the Substitution Model for Actual Implementation",
+          "type": "AntiPattern",
+          "summary": "Pitfall: assuming interpreters literally rewrite text; the substitution model is a pedagogical approximation that breaks down with mutable state in Chapter 3.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.5/b18#0:146",
+          "verbatim_quote": "The purpose of the substitution is to help us think about procedure application, not to provide a description of how the interpreter really works."
+        },
+        {
+          "id": "mechanism:substitution-model",
+          "title": "Substitution Model for Procedure Application",
+          "type": "Mechanism",
+          "summary": "Mental model for compound application: substitute each formal parameter in the body with its corresponding argument and evaluate.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.5/b2#0:145",
+          "verbatim_quote": "To apply a compound procedure to arguments, evaluate the body of the procedure with each formal parameter replaced by the corresponding argument."
+        },
+        {
+          "id": "proposition:applicative-vs-normal",
+          "title": "Applicative-Order vs. Normal-Order Evaluation",
+          "type": "Proposition",
+          "summary": "Scheme uses applicative order (evaluate arguments first) to avoid redundant re-evaluations; normal order (expand fully then reduce) yields the same value for pure terminating expressions but differs on efficiency and non-termination.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.5/b29#0:252",
+          "verbatim_quote": "This alternative \u201cfully expand and then reduce\u201d evaluation method is known as normal-order evaluation , in contrast to the \u201cevaluate the arguments and then apply\u201d method that the interpreter actually uses, which is called applicative-order evaluation ."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.1.6",
+      "section": "1.1.6",
+      "title": "1.1.6 Conditional Expressions and Predicates",
+      "cluster": "1.1 Elements of Programming",
+      "status": "committed",
+      "est_read_min": 10,
+      "est_practice_min": 20,
+      "pedagogy": {
+        "cognitive_gate_question": "Why is `and` a special form in Scheme, whereas `not` can be an ordinary procedure?",
+        "cognitive_gate_hint": "",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Trace `(test 0 (p))` with `(define (p) (p))` under both evaluation orders.",
+            "check_question": "Which evaluation order terminates and returns 0?",
+            "expected_answer": "Normal-order evaluation, because `(p)` is never forced when `(= x 0)` is true.",
+            "hint": "",
+            "anchor_uri": "book://sicp/ch1/sec1.1.6/b33#0:167"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Write `(abs x)` using both `cond` and `if`.",
+          "book_exercise_uris": [
+            "book://sicp/ch1/sec1.1.6/b27",
+            "book://sicp/ch1/sec1.1.6/b30",
+            "book://sicp/ch1/sec1.1.6/b31",
+            "book://sicp/ch1/sec1.1.6/b33"
+          ],
+          "transfer_problem": "Design a guard expression `(and (not (= d 0)) (> (/ n d) 1))` and explain why making `and` a normal function would crash it."
+        },
+        "is_core_spine": true,
+        "est_read_min": 10,
+        "est_practice_min": 20,
+        "review_card": {
+          "q": "Why are and/or special forms while not is an ordinary procedure?",
+          "a": "and/or short-circuit (may skip evaluating operands), while not always evaluates its single argument."
+        }
+      },
+      "node_count": 3,
+      "key_nodes": [
+        {
+          "id": "exercise:1.5-ben-bitdiddle",
+          "title": "Exercise 1.5: Applicative vs. Normal Order Divergence Test",
+          "type": "Exercise",
+          "summary": "Classic diagnostic: `(test 0 (p))` diverges infinitely in applicative order (evaluating `(p)` upfront) but returns `0` in normal order.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.6/b33#0:167",
+          "verbatim_quote": "Exercise 1.5. Ben Bitdiddle has invented a test to determine whether the interpreter he is faced with is using applicative-order evaluation or normal-order evaluation."
+        },
+        {
+          "id": "insight:and-or-special-forms",
+          "title": "`and`/`or` Are Special Forms While `not` Is an Ordinary Procedure",
+          "type": "AuthorInsight",
+          "summary": "Short-circuiting requires skipping unevaluated operands, which only special forms can do; `not` always needs its single argument evaluated.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.6/b20#0:149",
+          "verbatim_quote": "Notice that and and or are special forms, not procedures, because the subexpressions are not necessarily all evaluated. Not is an ordinary procedure."
+        },
+        {
+          "id": "term:cond-and-if",
+          "title": "Conditional Special Forms (`cond` and `if`)",
+          "type": "TermDefinition",
+          "summary": "Special forms enabling case analysis by evaluating predicates sequentially and evaluating only the chosen consequent branch.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.6/b1#0:131",
+          "verbatim_quote": "This construct is called a case analysis , and there is a special form in Lisp for notating such a case analysis. It is called cond"
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.1.7",
+      "section": "1.1.7",
+      "title": "1.1.7 Example: Square Roots by Newton's Method",
+      "cluster": "1.1 Elements of Programming",
+      "status": "committed",
+      "est_read_min": 8,
+      "est_practice_min": 20,
+      "pedagogy": {
+        "cognitive_gate_question": "Why does knowing `y >= 0` and `y^2 = x` NOT give you a program for computing `sqrt(x)`?",
+        "cognitive_gate_hint": "",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Compare `(if ...)` with Alyssa's `(new-if ...)` inside `sqrt-iter`.",
+            "check_question": "Why did `(new-if (= 2 3) 0 5)` work fine in Eva's demo yet crash `sqrt-iter`?",
+            "expected_answer": "In the demo both branches were simple numbers, whereas in `sqrt-iter` the else-branch is a recursive call evaluated before `new-if` ever checks the predicate.",
+            "hint": "",
+            "anchor_uri": "book://sicp/ch1/sec1.1.7/b21#0:89"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Compute two iterations of Newton's method for `sqrt(2)` starting from `guess = 1.0`.",
+          "book_exercise_uris": [
+            "book://sicp/ch1/sec1.1.7/b21",
+            "book://sicp/ch1/sec1.1.7/b28",
+            "book://sicp/ch1/sec1.1.7/b29"
+          ],
+          "transfer_problem": "Where else in software engineering does an absolute epsilon check fail compared to a relative epsilon check?"
+        },
+        "is_core_spine": true,
+        "est_read_min": 8,
+        "est_practice_min": 20,
+        "review_card": {
+          "q": "Why is Exercise 1.6's new-if broken inside sqrt-iter?",
+          "a": "As an ordinary procedure under applicative order, it evaluates both branches before choosing, causing infinite recursion."
+        }
+      },
+      "node_count": 3,
+      "key_nodes": [
+        {
+          "id": "antipattern:new-if-recursion-trap",
+          "title": "Exercise 1.6 Trap: Defining `new-if` as an Ordinary Procedure",
+          "type": "AntiPattern",
+          "summary": "Under applicative-order evaluation, calling ordinary procedure `new-if` inside recursive `sqrt-iter` evaluates the recursive branch unconditionally, causing infinite recursion.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.7/b21#0:89",
+          "verbatim_quote": "Exercise 1.6. Alyssa P. Hacker doesn't see why if needs to be provided as a special form."
+        },
+        {
+          "id": "exercise:1.7-floating-point-tolerance",
+          "title": "Exercise 1.7: Fixed Tolerance Failure on Very Small/Large Numbers",
+          "type": "Exercise",
+          "summary": "Absolute tolerance `0.001` fails for tiny numbers (stops too early) and huge numbers (precision cannot resolve 0.001, looping forever); relative change fixes it.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.7/b28#0:145",
+          "verbatim_quote": "Exercise 1.7. The good-enough? test used in computing square roots will not be very effective for finding the square roots of very small numbers."
+        },
+        {
+          "id": "insight:declarative-vs-imperative",
+          "title": "Declarative Knowledge (What Is) vs. Imperative Knowledge (How To)",
+          "type": "AuthorInsight",
+          "summary": "Mathematics typically states declarative properties (what a square root satisfies); computer science requires effective imperative procedures (how to compute it, e.g., Newton's successive approximation).",
+          "anchor_uri": "book://sicp/ch1/sec1.1.7/b5#63:267",
+          "verbatim_quote": "the general distinction between describing properties of things and describing how to do things, or, as it is sometimes referred to, the distinction between declarative knowledge and imperative knowledge."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.1.8",
+      "section": "1.1.8",
+      "title": "1.1.8 Procedures as Black-Box Abstractions",
+      "cluster": "1.1 Elements of Programming",
+      "status": "committed",
+      "est_read_min": 8,
+      "est_practice_min": 10,
+      "pedagogy": {
+        "cognitive_gate_question": "Why should renaming parameter `x` to `y` inside `square` NEVER break any caller?",
+        "cognitive_gate_hint": "",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Identify bound vs. free variables in `(define (good-enough? guess x) (< (abs (- (square guess) x)) 0.001))`.",
+            "check_question": "Why can we remove `x` from `good-enough?` once it is nested inside `(define (sqrt x) ...)`?",
+            "expected_answer": "Because `x` is bound by the enclosing `sqrt` definition, so lexical scoping lets internal helpers reference `x` as a free variable.",
+            "hint": "",
+            "anchor_uri": "book://sicp/ch1/sec1.1.8/b18#0:125"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Refactor your `cube-root` helper functions using internal block structure and lexical scoping.",
+          "book_exercise_uris": [],
+          "transfer_problem": "How does lexical scoping in JavaScript closures or Python nested functions mirror SICP's block structure?"
+        },
+        "is_core_spine": true,
+        "est_read_min": 8,
+        "est_practice_min": 10,
+        "review_card": {
+          "q": "How do block structure and lexical scoping improve abstraction?",
+          "a": "They hide helper procedures inside the main definition and let free variables capture the enclosing procedure's parameters."
+        }
+      },
+      "node_count": 3,
+      "key_nodes": [
+        {
+          "id": "insight:procedural-abstraction-black-box",
+          "title": "Procedural Abstraction Suppresses Implementation Detail",
+          "type": "AuthorInsight",
+          "summary": "A well-decomposed subprocedure is a black box: callers rely only on what it computes, never on how it computes it or what local parameter names it chose.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.8/b5#0:60",
+          "verbatim_quote": "So a procedure definition should be able to suppress detail."
+        },
+        {
+          "id": "mechanism:block-structure-lexical-scoping",
+          "title": "Block Structure and Lexical Scoping",
+          "type": "Mechanism",
+          "summary": "Nesting helper definitions inside `sqrt` hides internal helpers from the global namespace and lets them inherit `x` directly as a lexically scoped free variable.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.8/b18#0:125",
+          "verbatim_quote": "Such nesting of definitions, called block structure , is basically the right solution to the simplest name-packaging problem."
+        },
+        {
+          "id": "term:bound-vs-free-variables",
+          "title": "Bound Variables, Free Variables, and Scope",
+          "type": "TermDefinition",
+          "summary": "Formal parameters are bound within the procedure body (their scope) and can be renamed freely; unbound names are free variables whose meaning depends on the enclosing scope.",
+          "anchor_uri": "book://sicp/ch1/sec1.1.8/b12#149:259",
+          "verbatim_quote": "Such a name is called a bound variable , and we say that the procedure definition binds its formal parameters."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.2",
+      "section": "1.2",
+      "title": "1.2 Procedures and the Processes They Generate",
+      "cluster": "1.2 Procedures & Processes",
+      "status": "distilled",
+      "est_read_min": 5,
+      "est_practice_min": 5,
+      "pedagogy": {
+        "cognitive_gate_question": "Why does knowing how to write syntactically valid Scheme procedures not yet make you an expert programmer?",
+        "cognitive_gate_hint": "Think of the chess and photography analogies in Section 1.2.",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Compare a procedure (local rule) to the process it generates (global evolution).",
+            "check_question": "How is a procedure like a test pattern in photography?",
+            "expected_answer": "Simple procedures act as prototypical test patterns that reveal the global shape, time, and space behavior of computational processes.",
+            "hint": "Focus on anticipating consequences before running code.",
+            "anchor_uri": "book://sicp/ch1/sec1.2/b3"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Name one program whose source code is 3 lines long but whose runtime behavior is hard to predict without tracing.",
+          "book_exercise_uris": [],
+          "transfer_problem": "How does visualizing process shapes resemble predicting database query plans from SQL?"
+        },
+        "review_card": {
+          "q": "How do SICP authors distinguish a procedure from a process?",
+          "a": "A procedure is a pattern for the local evolution of a computational process; the process is the global sequence of states, time, and space that evolves."
+        }
+      },
+      "node_count": 1,
+      "key_nodes": [
+        {
+          "id": "insight:procedure-local-process-global",
+          "title": "Procedures Describe Local Evolution; Processes Are Global",
+          "type": "AuthorInsight",
+          "summary": "Knowing syntax is like knowing chess piece moves; becoming a programmer requires visualizing the global shape and resource consumption of the process a procedure generates.",
+          "anchor_uri": "book://sicp/ch1/sec1.2/b2",
+          "verbatim_quote": "A procedure is a pattern for the local evolution of a computational process. It specifies how each stage of the process is built upon the previous stage."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.2.1",
+      "section": "1.2.1",
+      "title": "1.2.1 Linear Recursion and Iteration",
+      "cluster": "1.2 Procedures & Processes",
+      "status": "distilled",
+      "est_read_min": 12,
+      "est_practice_min": 20,
+      "pedagogy": {
+        "cognitive_gate_question": "Both factorial implementations compute n! with n multiplications. What differs in their runtime state if you pause them halfway?",
+        "cognitive_gate_hint": "Ask whether the program variables alone suffice to resume.",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Trace (factorial 4) for the recursive version vs (fact-iter 1 1 4).",
+            "check_question": "Which one builds deferred multiplications, and which one keeps a fixed state tuple?",
+            "expected_answer": "Recursive factorial expands (* 4 (* 3 (* 2 1))), storing hidden stack frames. fact-iter updates (product counter max-count) in place with constant space.",
+            "hint": "Look for whether anything surrounds the recursive call.",
+            "anchor_uri": "book://sicp/ch1/sec1.2.1/b13"
+          },
+          {
+            "step_index": 2,
+            "prompt": "Check the syntactic vs runtime distinction.",
+            "check_question": "Why does Scheme not require for/while loops to execute iterative processes in O(1) space?",
+            "expected_answer": "Because Scheme is tail-recursive: when a recursive procedure call is in tail position with no deferred operations, the interpreter reuses the frame in constant space.",
+            "hint": "Re-read block b17.",
+            "anchor_uri": "book://sicp/ch1/sec1.2.1/b17"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Determine whether (define (+ a b) (if (= a 0) b (inc (+ (dec a) b)))) is recursive or iterative (Exercise 1.9).",
+          "book_exercise_uris": [
+            "book://sicp/ch1/sec1.2.1/b18",
+            "book://sicp/ch1/sec1.2.1/b21"
+          ],
+          "transfer_problem": "Rewrite a Python recursive sum into a tail-recursive form and explain why CPython still risks RecursionError while Scheme does not."
+        },
+        "review_card": {
+          "q": "Can a syntactically recursive procedure generate an iterative process?",
+          "a": "Yes. If all state lives in its arguments with no deferred operations, a tail-recursive implementation like Scheme executes it in O(1) space."
+        }
+      },
+      "node_count": 5,
+      "key_nodes": [
+        {
+          "id": "term:recursive-process",
+          "title": "Linear Recursive Process (Deferred Operations)",
+          "type": "TermDefinition",
+          "summary": "A process whose evaluation expands as it accumulates deferred operations and then contracts as those operations execute, requiring O(n) hidden interpreter state.",
+          "anchor_uri": "book://sicp/ch1/sec1.2.1/b13",
+          "verbatim_quote": "This type of process, characterized by a chain of deferred operations, is called a recursive process ."
+        },
+        {
+          "id": "term:iterative-process",
+          "title": "Linear Iterative Process (Fixed State Variables)",
+          "type": "TermDefinition",
+          "summary": "A process whose complete state lives in a fixed set of program variables, so execution can pause and resume with zero hidden stack information.",
+          "anchor_uri": "book://sicp/ch1/sec1.2.1/b14",
+          "verbatim_quote": "In general, an iterative process is one whose state can be summarized by a fixed number of state variables , together with a fixed rule that describes how the state variables should be updated as the process moves from state to state and an (optional) end test that specifies conditions under which the process should terminate."
+        },
+        {
+          "id": "antipattern:recursive-procedure-vs-process",
+          "title": "Confusing Recursive Procedure (Syntax) with Recursive Process (Runtime)",
+          "type": "AntiPattern",
+          "summary": "A procedure that calls itself syntactically (like fact-iter) is a recursive procedure, yet it can generate an iterative process if all state is passed forward without deferred operations.",
+          "anchor_uri": "book://sicp/ch1/sec1.2.1/b16",
+          "verbatim_quote": "In contrasting iteration and recursion, we must be careful not to confuse the notion of a recursive process with the notion of a recursive procedure ."
+        },
+        {
+          "id": "mechanism:tail-recursion",
+          "title": "Tail-Recursive Implementation",
+          "type": "Mechanism",
+          "summary": "Because Scheme guarantees tail-call optimization, iterative processes need no special for/while loop syntax \u2014 ordinary procedure calls execute in constant space.",
+          "anchor_uri": "book://sicp/ch1/sec1.2.1/b17",
+          "verbatim_quote": "It will execute an iterative process in constant space, even if the iterative process is described by a recursive procedure. An implementation with this property is called tail-recursive ."
+        },
+        {
+          "id": "exercise:1.10-ackermann",
+          "title": "Exercise 1.10: Ackermann's Function Growth",
+          "type": "Exercise",
+          "summary": "Tiny doubly-recursive Scheme definitions can express explosive hyper-operations: (A 0 n)=2n, (A 1 n)=2^n, and (A 2 n)=tetration (power tower of 2s).",
+          "anchor_uri": "book://sicp/ch1/sec1.2.1/b21",
+          "verbatim_quote": "The following procedure computes a mathematical function called Ackermann's function."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.2.2",
+      "section": "1.2.2",
+      "title": "1.2.2 Tree Recursion",
+      "cluster": "1.2 Procedures & Processes",
+      "status": "distilled",
+      "est_read_min": 12,
+      "est_practice_min": 25,
+      "pedagogy": {
+        "cognitive_gate_question": "For naive tree-recursive (fib n), why is space only linear even though time is exponential?",
+        "cognitive_gate_hint": "At any instant, what path in the call tree must the interpreter remember?",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Count how many times (fib 2) is evaluated inside (fib 5).",
+            "check_question": "How do steps and space scale for a general tree-recursive process?",
+            "expected_answer": "Steps scale with the total number of nodes in the tree (exponential here, \u2248 phi^n); space scales only with the maximum depth of the tree (linear, O(n)).",
+            "hint": "Follow one branch down to the base case before exploring its sibling.",
+            "anchor_uri": "book://sicp/ch1/sec1.2.2/b9"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Write iterative Fibonacci using simultaneous updates a <- a + b, b <- a.",
+          "book_exercise_uris": [
+            "book://sicp/ch1/sec1.2.2/b30",
+            "book://sicp/ch1/sec1.2.2/b31",
+            "book://sicp/ch1/sec1.2.2/b34"
+          ],
+          "transfer_problem": "Explain how memoization keeps count-change's crystal-clear recursive specification while eliminating redundant subproblem work."
+        },
+        "review_card": {
+          "q": "In a tree-recursive process, what determines time vs. space?",
+          "a": "Steps \u2248 number of nodes in the tree; space \u2248 maximum depth of the tree."
+        }
+      },
+      "node_count": 3,
+      "key_nodes": [
+        {
+          "id": "mechanism:tree-recursion",
+          "title": "Tree Recursion",
+          "type": "Mechanism",
+          "summary": "When a procedure invokes itself multiple times per step, its trace branches into a tree: steps scale with total nodes (often exponential), while space scales only with maximum depth (often linear).",
+          "anchor_uri": "book://sicp/ch1/sec1.2.2/b9",
+          "verbatim_quote": "In general, the number of steps required by a tree-recursive process will be proportional to the number of nodes in the tree, while the space required will be proportional to the maximum depth of the tree."
+        },
+        {
+          "id": "proposition:fibonacci-golden-ratio",
+          "title": "Golden Ratio Bound on Fibonacci Tree Recursion",
+          "type": "Proposition",
+          "summary": "Naive tree-recursive (fib n) performs Fib(n+1) leaf calls, growing exponentially like phi^n where phi = (1 + sqrt(5))/2 \u2248 1.6180, whereas iterative fib-iter runs in linear steps.",
+          "anchor_uri": "book://sicp/ch1/sec1.2.2/b7",
+          "verbatim_quote": "is the golden ratio , which satisfies the equation"
+        },
+        {
+          "id": "insight:count-change-clarity-vs-efficiency",
+          "title": "Tree Recursion: Clear Specification vs. Redundant Work",
+          "type": "AuthorInsight",
+          "summary": "count-change cleanly partitions all ways to make change into 'without first coin' plus 'using first coin', yielding 292 ways for $1.00 \u2014 illustrating why tree recursion excels for design and hierarchical data despite redundant calls.",
+          "anchor_uri": "book://sicp/ch1/sec1.2.2/b29",
+          "verbatim_quote": "The observation that a tree-recursive process may be highly inefficient but often easy to specify and understand has led people to propose that one could get the best of both worlds by designing a \u201csmart compiler\u201d that could transform tree-recursive procedures into more efficient"
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.2.3",
+      "section": "1.2.3",
+      "title": "1.2.3 Orders of Growth",
+      "cluster": "1.2 Procedures & Processes",
+      "status": "distilled",
+      "est_read_min": 8,
+      "est_practice_min": 15,
+      "pedagogy": {
+        "cognitive_gate_question": "If two processes take 1000n^2 and 3n^2 + 10n + 17 steps, why do both have order of growth Theta(n^2)?",
+        "cognitive_gate_hint": "Check the definition k1*f(n) <= R(n) <= k2*f(n).",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Classify linear recursive factorial, iterative factorial, and tree-recursive fib in Theta notation.",
+            "check_question": "Which resource flips from Theta(n) to Theta(1) when moving from recursive to iterative factorial?",
+            "expected_answer": "Space drops from Theta(n) to Theta(1), while steps remain Theta(n). Naive fib uses Theta(phi^n) steps and Theta(n) space.",
+            "hint": "Separate steps from space.",
+            "anchor_uri": "book://sicp/ch1/sec1.2.3/b4"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "How many times is p applied when evaluating (sine 12.15) in Exercise 1.15?",
+          "book_exercise_uris": [
+            "book://sicp/ch1/sec1.2.3/b6",
+            "book://sicp/ch1/sec1.2.3/b7"
+          ],
+          "transfer_problem": "Compare doubling input size n under Theta(log n), Theta(n), Theta(n^2), and Theta(2^n)."
+        },
+        "review_card": {
+          "q": "When does R(n) = Theta(f(n))?",
+          "a": "When there exist positive constants k1 and k2 independent of n such that k1*f(n) <= R(n) <= k2*f(n) for large n."
+        }
+      },
+      "node_count": 2,
+      "key_nodes": [
+        {
+          "id": "term:order-of-growth-theta",
+          "title": "Order of Growth (Theta Notation)",
+          "type": "TermDefinition",
+          "summary": "A coarse asymptotic bound (k1*f(n) <= R(n) <= k2*f(n)) capturing how time or space scales with problem size n, ignoring constant factors.",
+          "anchor_uri": "book://sicp/ch1/sec1.2.3/b2",
+          "verbatim_quote": "We say that R ( n ) has order of growth \u03b8( f ( n )), written R ( n ) = \u03b8( f ( n )) (pronounced \u201ctheta of f ( n )\u201d), if there are positive constants k 1 and k 2 independent of n such that"
+        },
+        {
+          "id": "exercise:1.15-sine-growth",
+          "title": "Exercise 1.15: Logarithmic Growth via Angle Tripling",
+          "type": "Exercise",
+          "summary": "Because each recursive call divides the angle by 3 until |angle| <= 0.1, (sine 12.15) applies p 5 times and both space and steps grow as Theta(log a).",
+          "anchor_uri": "book://sicp/ch1/sec1.2.3/b11",
+          "verbatim_quote": "What is the order of growth in space and number of steps (as a function of a ) used by the process generated by the sine procedure when (sine a) is evaluated?"
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.2.4",
+      "section": "1.2.4",
+      "title": "1.2.4 Exponentiation",
+      "cluster": "1.2 Procedures & Processes",
+      "status": "distilled",
+      "est_read_min": 10,
+      "est_practice_min": 25,
+      "pedagogy": {
+        "cognitive_gate_question": "How does successive squaring compute b^1000 in only 14 multiplications instead of 1000?",
+        "cognitive_gate_hint": "What happens to the exponent on each even step?",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Apply b^n = (b^(n/2))^2 repeatedly starting from n = 8.",
+            "check_question": "Why does doubling the exponent add only 1 multiplication?",
+            "expected_answer": "Because computing b^(2n) from b^n requires only one square operation, so the number of multiplications scales as Theta(log n).",
+            "hint": "Compare log2(1000) \u2248 10 with 14 total steps.",
+            "anchor_uri": "book://sicp/ch1/sec1.2.4/b15"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Identify the invariant quantity a * b^n for iterative fast-expt (Exercise 1.16) when n is even vs odd.",
+          "book_exercise_uris": [
+            "book://sicp/ch1/sec1.2.4/b17",
+            "book://sicp/ch1/sec1.2.4/b18",
+            "book://sicp/ch1/sec1.2.4/b22"
+          ],
+          "transfer_problem": "Show how the same invariant trick computes Fibonacci in O(log n) steps (Exercise 1.19)."
+        },
+        "review_card": {
+          "q": "What invariant drives iterative fast-expt?",
+          "a": "Keep a * b^n unchanged across every transition: if even, (a, b^2, n/2); if odd, (a*b, b, n-1)."
+        }
+      },
+      "node_count": 2,
+      "key_nodes": [
+        {
+          "id": "mechanism:successive-squaring",
+          "title": "Successive Squaring (Logarithmic Exponentiation)",
+          "type": "Mechanism",
+          "summary": "Using b^n = (b^(n/2))^2 for even n doubles the reachable exponent with each extra multiplication, cutting n=1000 from 1000 steps down to just 14 multiplications \u2014 Theta(log n).",
+          "anchor_uri": "book://sicp/ch1/sec1.2.4/b15",
+          "verbatim_quote": "The process evolved by fast-expt grows logarithmically with n in both space and number of steps."
+        },
+        {
+          "id": "insight:invariant-quantity-iteration",
+          "title": "State Invariants for Iterative Algorithms",
+          "type": "AuthorInsight",
+          "summary": "Defining an invariant quantity that stays constant across state transitions (e.g., a*b^n in Exercise 1.16) is a powerful general technique for deriving correct iterative algorithms.",
+          "anchor_uri": "book://sicp/ch1/sec1.2.4/b17",
+          "verbatim_quote": "keep, along with the exponent n and the base b , an additional state variable a , and define the state transformation in such a way that the product a b n is unchanged from state to state."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.2.5",
+      "section": "1.2.5",
+      "title": "1.2.5 Greatest Common Divisors",
+      "cluster": "1.2 Procedures & Processes",
+      "status": "distilled",
+      "est_read_min": 8,
+      "est_practice_min": 15,
+      "pedagogy": {
+        "cognitive_gate_question": "Why is the worst-case number of steps in Euclid's Algorithm bounded by O(log n)?",
+        "cognitive_gate_hint": "Recall Lam\u00e9's Theorem and Fibonacci numbers.",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Trace (gcd 206 40) under applicative order.",
+            "check_question": "How many remainder calls occur under applicative order vs normal order (Exercise 1.20)?",
+            "expected_answer": "Applicative order computes remainder 4 times: 6, 4, 2, 0. Normal order delays and duplicates remainder expressions, executing it 18 times.",
+            "hint": "Remember that if evaluates its predicate strictly.",
+            "anchor_uri": "book://sicp/ch1/sec1.2.5/b11"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Trace GCD(48, 18) step by step.",
+          "book_exercise_uris": [
+            "book://sicp/ch1/sec1.2.5/b11"
+          ],
+          "transfer_problem": "Why do consecutive Fibonacci pairs (Fib(k+1), Fib(k)) trigger Euclid's worst-case behavior?"
+        },
+        "review_card": {
+          "q": "State Lam\u00e9's Theorem in one sentence.",
+          "a": "If Euclid's Algorithm takes k steps, the smaller input is at least Fib(k), implying Theta(log n) worst-case growth."
+        }
+      },
+      "node_count": 3,
+      "key_nodes": [
+        {
+          "id": "mechanism:euclid-gcd",
+          "title": "Euclid's Algorithm for GCD",
+          "type": "Mechanism",
+          "summary": "Repeatedly applying GCD(a, b) = GCD(b, remainder(a, b)) yields an iterative process that converges in Theta(log n) steps.",
+          "anchor_uri": "book://sicp/ch1/sec1.2.5/b1",
+          "verbatim_quote": "The idea of the algorithm is based on the observation that, if r is the remainder when a is divided by b , then the common divisors of a and b are precisely the same as the common divisors of b and r ."
+        },
+        {
+          "id": "proposition:lames-theorem",
+          "title": "Lam\u00e9's Theorem (GCD\u2013Fibonacci Link)",
+          "type": "Proposition",
+          "summary": "Because Fibonacci numbers grow like phi^k / sqrt(5), Lam\u00e9's Theorem proves Euclid's Algorithm runs in Theta(log n) steps in the worst case.",
+          "anchor_uri": "book://sicp/ch1/sec1.2.5/b9",
+          "verbatim_quote": "Lam\u00e9's Theorem: If Euclid's Algorithm requires k steps to compute the GCD of some pair, then the smaller number in the pair must be greater than or equal to the k th Fibonacci number."
+        },
+        {
+          "id": "exercise:1.20-normal-order-gcd",
+          "title": "Exercise 1.20: Normal-Order Blowup in (gcd 206 40)",
+          "type": "Exercise",
+          "summary": "The process a procedure generates depends on the interpreter's evaluation order: applicative order executes remainder 4 times on (gcd 206 40), whereas normal order defers and duplicates expressions, performing 18 remainder operations.",
+          "anchor_uri": "book://sicp/ch1/sec1.2.5/b11",
+          "verbatim_quote": "Using the substitution method (for normal order), illustrate the process generated in evaluating (gcd 206 40) and indicate the remainder operations that are actually performed."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.2.6",
+      "section": "1.2.6",
+      "title": "1.2.6 Example: Testing for Primality",
+      "cluster": "1.2 Procedures & Processes",
+      "status": "distilled",
+      "est_read_min": 15,
+      "est_practice_min": 30,
+      "pedagogy": {
+        "cognitive_gate_question": "If a number n passes 20 random Fermat tests, is it guaranteed to be prime?",
+        "cognitive_gate_hint": "Think about composite exceptions.",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Compare smallest-divisor (Theta(sqrt n)) with Fermat's test (Theta(log n)).",
+            "check_question": "Why does Louis Reasoner's (* (expmod ...) (expmod ...)) destroy the Theta(log n) bound?",
+            "expected_answer": "Under applicative order, both recursive calls execute separately, doubling work at every even step and collapsing Theta(log n) into Theta(n).",
+            "hint": "Compare calling square on one value vs evaluating the expression twice.",
+            "anchor_uri": "book://sicp/ch1/sec1.2.6/b31"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Explain why Alyssa's (remainder (fast-expt base exp) m) fails in practice for huge exponents (Exercise 1.25).",
+          "book_exercise_uris": [
+            "book://sicp/ch1/sec1.2.6/b26",
+            "book://sicp/ch1/sec1.2.6/b29",
+            "book://sicp/ch1/sec1.2.6/b32",
+            "book://sicp/ch1/sec1.2.6/b33"
+          ],
+          "transfer_problem": "How does Miller-Rabin detect nontrivial square roots of 1 mod n to eliminate Carmichael false positives?"
+        },
+        "review_card": {
+          "q": "What are Carmichael numbers?",
+          "a": "Rare composite numbers (e.g. 561, 1105, 1729) where a^n \u2261 a (mod n) for all a < n, fooling the Fermat test."
+        }
+      },
+      "node_count": 4,
+      "key_nodes": [
+        {
+          "id": "mechanism:smallest-divisor-sqrt",
+          "title": "Deterministic Primality Test via sqrt(n) Divisor Search",
+          "type": "Mechanism",
+          "summary": "Testing consecutive divisors only up to sqrt(n) checks primality with 100% certainty in Theta(sqrt(n)) steps.",
+          "anchor_uri": "book://sicp/ch1/sec1.2.6/b5",
+          "verbatim_quote": "The end test for find-divisor is based on the fact that if n is not prime it must have a divisor less than or equal to \u221a n ."
+        },
+        {
+          "id": "proposition:fermats-little-theorem",
+          "title": "Fermat's Little Theorem & Probabilistic Testing",
+          "type": "Proposition",
+          "summary": "Enables the Theta(log n) Fermat primality test using expmod: failing guarantees n is composite, while passing gives high probabilistic confidence (except rare Carmichael numbers).",
+          "anchor_uri": "book://sicp/ch1/sec1.2.6/b7",
+          "verbatim_quote": "Fermat's Little Theorem: If n is a prime number and a is any positive integer less than n , then a raised to the n th power is congruent to a modulo n ."
+        },
+        {
+          "id": "antipattern:carmichael-numbers",
+          "title": "Carmichael Numbers Fooling the Fermat Test",
+          "type": "AntiPattern",
+          "summary": "Composite numbers like 561, 1105, 1729, 2465, 2821, and 6601 pass the Fermat test for every coprime base; stronger variants such as Miller-Rabin (Exercise 1.28) close this loophole.",
+          "anchor_uri": "book://sicp/ch1/sec1.2.6/b18",
+          "verbatim_quote": "There do exist numbers that fool the Fermat test: numbers n that are not prime and yet have the property that a n is congruent to a modulo n for all integers a < n ."
+        },
+        {
+          "id": "antipattern:louis-expmod-tree-trap",
+          "title": "Exercise 1.26 Trap: Explicit Multiplication Breaks O(log n) expmod",
+          "type": "AntiPattern",
+          "summary": "Under applicative-order evaluation, replacing (square (expmod ...)) with (* (expmod ...) (expmod ...)) evaluates the recursive call twice at every even step, turning linear-depth recursion into a full binary tree of Theta(n) calls.",
+          "anchor_uri": "book://sicp/ch1/sec1.2.6/b31",
+          "verbatim_quote": "By writing the procedure like that, you have transformed the \u03b8( log n ) process into a \u03b8( n ) process."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.3",
+      "section": "1.3",
+      "title": "1.3 Formulating Abstractions with Higher-Order Procedures",
+      "cluster": "1.3 Higher-Order Procedures",
+      "status": "distilled",
+      "est_read_min": 5,
+      "est_practice_min": 5,
+      "pedagogy": {
+        "cognitive_gate_question": "Why are languages that restrict procedure parameters to numbers severely limited in abstraction power?",
+        "cognitive_gate_hint": "Think about repeated control patterns across functions.",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Define higher-order procedures in your own words.",
+            "check_question": "What two capabilities define a higher-order procedure?",
+            "expected_answer": "Accepting procedures as arguments, or returning procedures as values.",
+            "hint": "Check block b5.",
+            "anchor_uri": "book://sicp/ch1/sec1.3/b5"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Identify two loops you wrote recently that differ only in a single inner operation.",
+          "book_exercise_uris": [],
+          "transfer_problem": "Compare higher-order functions in Scheme with map/filter/reduce in modern JavaScript or Python."
+        },
+        "review_card": {
+          "q": "What is a higher-order procedure?",
+          "a": "A procedure that takes procedures as arguments or returns a procedure as its value."
+        }
+      },
+      "node_count": 1,
+      "key_nodes": [
+        {
+          "id": "term:higher-order-procedure",
+          "title": "Higher-Order Procedures",
+          "type": "TermDefinition",
+          "summary": "Procedures that accept procedures as arguments or return procedures as values, allowing programmers to name and reuse general computational patterns rather than only numeric operations.",
+          "anchor_uri": "book://sicp/ch1/sec1.3/b5",
+          "verbatim_quote": "Procedures that manipulate procedures are called higher-order procedures ."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.3.1",
+      "section": "1.3.1",
+      "title": "1.3.1 Procedures as Arguments",
+      "cluster": "1.3 Higher-Order Procedures",
+      "status": "distilled",
+      "est_read_min": 10,
+      "est_practice_min": 25,
+      "pedagogy": {
+        "cognitive_gate_question": "What two slots turn sum-integers, sum-cubes, and pi-sum into one single sum procedure?",
+        "cognitive_gate_hint": "What changes from one summation to the next?",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Abstract sum-integers, sum-cubes, and pi-sum into (sum term a next b).",
+            "check_question": "How does sum unlock numerical integration?",
+            "expected_answer": "By passing f, start (+ a (/ dx 2.0)), (lambda (x) (+ x dx)), and b to sum, then multiplying by dx.",
+            "hint": "Notice that integral itself accepts a procedure f.",
+            "anchor_uri": "book://sicp/ch1/sec1.3.1/b27"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Write iterative sum (Exercise 1.30) using an inner (iter a result).",
+          "book_exercise_uris": [
+            "book://sicp/ch1/sec1.3.1/b31",
+            "book://sicp/ch1/sec1.3.1/b33",
+            "book://sicp/ch1/sec1.3.1/b35",
+            "book://sicp/ch1/sec1.3.1/b39"
+          ],
+          "transfer_problem": "Show how Python's functools.reduce or JS Array.prototype.reduce corresponds to SICP's accumulate."
+        },
+        "review_card": {
+          "q": "What arguments generalize sum and product into accumulate?",
+          "a": "(accumulate combiner null-value term a next b)."
+        }
+      },
+      "node_count": 2,
+      "key_nodes": [
+        {
+          "id": "mechanism:sum-abstraction",
+          "title": "Procedural Parameterization (Sigma / sum Pattern)",
+          "type": "Mechanism",
+          "summary": "Replacing hard-coded slots in a repeated template with formal procedure parameters (term, next) captures summation directly and powers sum-integers, sum-cubes, pi-sum, and numerical integration.",
+          "anchor_uri": "book://sicp/ch1/sec1.3.1/b11",
+          "verbatim_quote": "Similarly, as program designers, we would like our language to be powerful enough so that we can write a procedure that expresses the concept of summation itself rather than only procedures that compute particular sums."
+        },
+        {
+          "id": "exercise:1.32-accumulate",
+          "title": "Exercises 1.31\u20131.33: Accumulate & Filtered-Accumulate",
+          "type": "Exercise",
+          "summary": "Abstracting the combiner and null-value unifies sum and product into accumulate (fold/reduce); adding a predicate yields filtered-accumulate for primes or totient products.",
+          "anchor_uri": "book://sicp/ch1/sec1.3.1/b35",
+          "verbatim_quote": "Show that sum and product (exercise 1.31 ) are both special cases of a still more general notion called accumulate that combines a collection of terms, using some general accumulation function:"
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.3.2",
+      "section": "1.3.2",
+      "title": "1.3.2 Constructing Procedures Using Lambda",
+      "cluster": "1.3 Higher-Order Procedures",
+      "status": "distilled",
+      "est_read_min": 10,
+      "est_practice_min": 15,
+      "pedagogy": {
+        "cognitive_gate_question": "If x is 2 outside, what does (let ((x 3) (y (+ x 2))) (* x y)) evaluate to?",
+        "cognitive_gate_hint": "Where are the let value expressions evaluated?",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Desugar let into an immediate lambda application.",
+            "check_question": "Why does y bind to 4 instead of 5 in the example above?",
+            "expected_answer": "Because let is syntactic sugar for ((lambda (x y) (* x y)) 3 (+ x 2)). The arguments 3 and (+ x 2) are evaluated in the outer scope where x = 2.",
+            "hint": "Always expand let to lambda before checking scope.",
+            "anchor_uri": "book://sicp/ch1/sec1.3.2/b37"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Evaluate (f f) where (define (f g) (g 2)) (Exercise 1.34).",
+          "book_exercise_uris": [
+            "book://sicp/ch1/sec1.3.2/b41"
+          ],
+          "transfer_problem": "Compare Scheme's let with Python/JS lexical scoping in closures and IIFEs."
+        },
+        "review_card": {
+          "q": "Why does let require no new mechanism in the interpreter?",
+          "a": "let is strictly syntactic sugar for an immediate lambda application: ((lambda (var1 ... varn) body) exp1 ... expn)."
+        }
+      },
+      "node_count": 3,
+      "key_nodes": [
+        {
+          "id": "term:lambda-expression",
+          "title": "Lambda (Anonymous Procedure Special Form)",
+          "type": "TermDefinition",
+          "summary": "Creates a procedure value directly without binding it to a name in the environment; (define (plus4 x) (+ x 4)) is strictly equivalent to (define plus4 (lambda (x) (+ x 4))).",
+          "anchor_uri": "book://sicp/ch1/sec1.3.2/b8",
+          "verbatim_quote": "In general, lambda is used to create procedures in the same way as define , except that no name is specified for the procedure:"
+        },
+        {
+          "id": "mechanism:let-syntactic-sugar",
+          "title": "let as Syntactic Sugar for Lambda Application",
+          "type": "Mechanism",
+          "summary": "let binds local variables by wrapping the body in an immediate lambda application. Crucially, the initializer expressions are evaluated outside the let's scope, not inside it.",
+          "anchor_uri": "book://sicp/ch1/sec1.3.2/b34",
+          "verbatim_quote": "No new mechanism is required in the interpreter in order to provide local variables. A let expression is simply syntactic sugar for the underlying lambda application."
+        },
+        {
+          "id": "exercise:1.34-self-application",
+          "title": "Exercise 1.34: Self-Application Trap (f f)",
+          "type": "Exercise",
+          "summary": "With (define (f g) (g 2)), (f f) reduces to (f 2), which reduces to (2 2) \u2014 crashing because 2 is a number, not an applicable procedure.",
+          "anchor_uri": "book://sicp/ch1/sec1.3.2/b45",
+          "verbatim_quote": "What happens if we (perversely) ask the interpreter to evaluate the combination (f f) ? Explain."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.3.3",
+      "section": "1.3.3",
+      "title": "1.3.3 Procedures as General Methods",
+      "cluster": "1.3 Higher-Order Procedures",
+      "status": "distilled",
+      "est_read_min": 12,
+      "est_practice_min": 25,
+      "pedagogy": {
+        "cognitive_gate_question": "Why does naively calling (fixed-point (lambda (y) (/ x y)) 1.0) loop forever?",
+        "cognitive_gate_hint": "Compute y2 and y3.",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Trace y1 -> x/y1 -> x/(x/y1).",
+            "check_question": "How does average damping fix the oscillation?",
+            "expected_answer": "Replacing y -> x/y with y -> (y + x/y)/2 keeps the same fixed point while preventing guesses from overshooting across the root.",
+            "hint": "Add y to both sides of y = x/y and divide by 2.",
+            "anchor_uri": "book://sicp/ch1/sec1.3.3/b26"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Show that golden ratio phi is a fixed point of x -> 1 + 1/x (Exercise 1.35).",
+          "book_exercise_uris": [
+            "book://sicp/ch1/sec1.3.3/b27",
+            "book://sicp/ch1/sec1.3.3/b28",
+            "book://sicp/ch1/sec1.3.3/b29"
+          ],
+          "transfer_problem": "Compare bisection's guaranteed convergence with fixed-point iteration's sensitivity to oscillation."
+        },
+        "review_card": {
+          "q": "What is average damping?",
+          "a": "Transforming f(y) into the average of y and f(y) so successive fixed-point guesses stop oscillating and converge."
+        }
+      },
+      "node_count": 2,
+      "key_nodes": [
+        {
+          "id": "mechanism:half-interval-method",
+          "title": "Half-Interval Root Finding (Bisection)",
+          "type": "Mechanism",
+          "summary": "Given endpoints where f(a) and f(b) have opposite signs, bisection halves the interval in O(log(L/tolerance)) steps to approximate roots such as pi (sin x = 0 between 2 and 4).",
+          "anchor_uri": "book://sicp/ch1/sec1.3.3/b1",
+          "verbatim_quote": "The half-interval method is a simple but powerful technique for finding roots of an equation f ( x ) = 0, where f is a continuous function."
+        },
+        {
+          "id": "mechanism:fixed-point-and-damping",
+          "title": "Fixed-Point Search & Average Damping",
+          "type": "Mechanism",
+          "summary": "Repeatedly applying f converges to f(x)=x for many functions, but y -> x/y oscillates endlessly between y1 and x/y1; averaging y and x/y damps the oscillation and reproduces Newton's sqrt.",
+          "anchor_uri": "book://sicp/ch1/sec1.3.3/b26",
+          "verbatim_quote": "This approach of averaging successive approximations to a solution, a technique we that we call average damping , often aids the convergence of fixed-point searches."
+        }
+      ]
+    },
+    {
+      "section_id": "ch1/sec1.3.4",
+      "section": "1.3.4",
+      "title": "1.3.4 Procedures as Returned Values",
+      "cluster": "1.3 Higher-Order Procedures",
+      "status": "distilled",
+      "est_read_min": 12,
+      "est_practice_min": 30,
+      "pedagogy": {
+        "cognitive_gate_question": "What four rights and privileges grant a programming-language element first-class status?",
+        "cognitive_gate_hint": "Variables, arguments, return values, and data structures.",
+        "guided_steps": [
+          {
+            "step_index": 1,
+            "prompt": "Compare average-damped sqrt and Newton's-method sqrt using fixed-point-of-transform.",
+            "check_question": "What unifies both square-root algorithms?",
+            "expected_answer": "Both find a fixed point of a transformed function: (fixed-point-of-transform g transform guess) accepts average-damp on y -> x/y or newton-transform on y -> y^2 - x.",
+            "hint": "Look at block b24.",
+            "anchor_uri": "book://sicp/ch1/sec1.3.4/b24"
+          }
+        ],
+        "practice_ladder": {
+          "micro_problem": "Evaluate (((double (double double)) inc) 5) (Exercise 1.41).",
+          "book_exercise_uris": [
+            "book://sicp/ch1/sec1.3.4/b38",
+            "book://sicp/ch1/sec1.3.4/b41",
+            "book://sicp/ch1/sec1.3.4/b43",
+            "book://sicp/ch1/sec1.3.4/b50"
+          ],
+          "transfer_problem": "Implement iterative-improve (Exercise 1.46) and express both sqrt and fixed-point with it."
+        },
+        "review_card": {
+          "q": "What are the 4 first-class privileges in SICP?",
+          "a": "1) Named by variables, 2) passed as arguments, 3) returned as results, 4) included in data structures."
+        }
+      },
+      "node_count": 2,
+      "key_nodes": [
+        {
+          "id": "mechanism:procedure-transformers",
+          "title": "Procedure Transformers (average-damp, deriv, newton-transform)",
+          "type": "Mechanism",
+          "summary": "Returning lambdas lets us build composable operators on functions \u2014 unifying both average-damped sqrt and Newton's method as instances of (fixed-point-of-transform g transform guess).",
+          "anchor_uri": "book://sicp/ch1/sec1.3.4/b23",
+          "verbatim_quote": "We can express this general idea itself as a procedure:"
+        },
+        {
+          "id": "foundation:first-class-status",
+          "title": "First-Class Status in Programming Languages",
+          "type": "Foundation",
+          "summary": "First-class elements may be named by variables, passed as arguments, returned as results, and stored in data structures. Granting procedures full first-class status gives Lisp enormous expressive power.",
+          "anchor_uri": "book://sicp/ch1/sec1.3.4/b32",
+          "verbatim_quote": "Elements with the fewest restrictions are said to have first-class status."
+        }
+      ]
+    }
+  ]
+}
