@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Architecture Map — sicp-intel</title>
+<style>
+  :root {
+    --bg: #0c111d;
+    --surface: #121826;
+    --surface-2: #171f31;
+    --text: #edf1f7;
+    --muted: #98a4bc;
+    --line: #232d42;
+    --accent: #74b0ff;
+    --accent-bg: rgba(116, 176, 255, 0.12);
+    --green: #38d39f;
+    --green-bg: rgba(56, 211, 159, 0.11);
+    --amber: #f5b951;
+    --amber-bg: rgba(245, 185, 81, 0.11);
+    --rose: #fb7185;
+    --rose-bg: rgba(251, 113, 133, 0.11);
+    --code-bg: #080c15;
+  }
+  body.light {
+    --bg: #f7f8fb;
+    --surface: #ffffff;
+    --surface-2: #f1f4f9;
+    --text: #151b26;
+    --muted: #525f75;
+    --line: #dde3ee;
+    --accent: #1d5fd1;
+    --accent-bg: rgba(29, 95, 209, 0.08);
+    --green: #0f766e;
+    --green-bg: rgba(15, 118, 110, 0.08);
+    --amber: #b45309;
+    --amber-bg: rgba(180, 83, 9, 0.08);
+    --rose: #be123c;
+    --rose-bg: rgba(190, 18, 60, 0.08);
+    --code-bg: #eef2f8;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  main {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 18px 64px;
+    background: var(--surface);
+    min-height: 100vh;
+    border-inline: 1px solid var(--line);
+  }
+  @media (max-width: 760px) {
+    main { border-inline: none; padding: 16px 14px 56px; }
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+  }
+  .brand {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .theme-btn {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .subnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.86rem;
+    margin-bottom: 18px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  h1 {
+    font-size: clamp(1.45rem, 4vw, 1.9rem);
+    line-height: 1.25;
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 26px 0 10px;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 1rem;
+    margin: 14px 0 6px;
+  }
+  p { margin: 0 0 12px; max-width: 72ch; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  .pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--muted);
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .pill.green { color: var(--green); background: var(--green-bg); border-color: rgba(56,211,159,0.28); }
+  .pill.accent { color: var(--accent); background: var(--accent-bg); border-color: rgba(116,176,255,0.28); }
+  .pill.amber { color: var(--amber); background: var(--amber-bg); border-color: rgba(245,185,81,0.28); }
+  .pill.rose { color: var(--rose); background: var(--rose-bg); border-color: rgba(251,113,133,0.28); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    overflow-x: auto;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    max-width: 100%;
+  }
+  pre code { border: none; padding: 0; background: transparent; }
+  .card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .progress-wrap {
+    margin: 14px 0 6px;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--accent));
+    width: 17.1%;
+  }
+  .metrics-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .metric {
+    flex: 1 1 120px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .metric .val { font-size: 1.25rem; font-weight: 700; color: var(--text); }
+  .metric .lbl { font-size: 0.76rem; color: var(--muted); }
+  .journey-card {
+    display: block;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
+    color: var(--text);
+    transition: border-color 0.15s ease;
+  }
+  .journey-card:hover { border-color: var(--accent); text-decoration: none; }
+  .journey-card .step { font-size: 0.74rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+  .journey-card .title { font-size: 1.05rem; font-weight: 700; margin: 2px 0 4px; }
+  .journey-card .meta { font-size: 0.84rem; color: var(--muted); }
+  .quote {
+    margin: 8px 0;
+    padding: 9px 12px;
+    border-left: 3px solid var(--accent);
+    background: var(--code-bg);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.88rem;
+    color: var(--text);
+    font-style: italic;
+  }
+  .btn {
+    display: inline-block;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    margin: 0 6px 6px 0;
+  }
+  .btn.active, .btn:hover { border-color: var(--accent); color: var(--accent); }
+  input[type="search"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--code-bg);
+    color: var(--text);
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 34px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .scroll-box {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--code-bg);
+  }
+  details {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin: 8px 0;
+    background: var(--surface);
+  }
+  summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <span class="brand">sicp-intel &middot; book-distiller pilot</span>
+    <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()">Light mode</button>
+  </header>
+  <nav class="subnav" aria-label="Study step navigation"><a href="../index.html">&larr; Back to Hub</a><span class="muted">Step 1 of 5</span><a href="../study-tour/index.html">Study Tour &rarr;</a></nav>
+  
+  <h1>SICP Macro Architecture Map</h1>
+  <p class="muted">Five-chapter progression of <em>Structure and Interpretation of Computer Programs</em>. Chapter 1 (22/22 sections) is deeply distilled; Chapters 2–5 are mapped at chapter level and transparently marked pending.</p>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <strong>Bounded Interactive Diagram</strong>
+      <div>
+        <button class="btn" type="button" onclick="zoomSvg(1.2)">Zoom +</button>
+        <button class="btn" type="button" onclick="zoomSvg(0.83)">Zoom &minus;</button>
+        <button class="btn" type="button" onclick="resetSvg()">Reset</button>
+      </div>
+    </div>
+    <div class="scroll-box" id="svg-wrap" style="padding:10px;">
+      <svg id="arch-svg" viewBox="0 0 720 420" width="100%" style="max-width:720px;display:block;transform-origin:top left;">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#74b0ff"/>
+          </marker>
+        </defs>
+        <!-- Chapter 1 expanded box -->
+        <rect x="16" y="16" width="688" height="148" rx="12" fill="rgba(56,211,159,0.08)" stroke="#38d39f" stroke-width="1.5"/>
+        <text x="32" y="40" fill="#38d39f" font-size="13" font-weight="700">CHAPTER 1 — Building Abstractions with Procedures (22 / 22 sections · 100% Distilled)</text>
+
+        <rect x="32" y="56" width="204" height="90" rx="8" fill="#171f31" stroke="#38d39f"/>
+        <text x="44" y="78" fill="#edf1f7" font-size="12" font-weight="700">1.1 Elements of Programming</text>
+        <text x="44" y="96" fill="#98a4bc" font-size="11">10 committed sections · 27 nodes</text>
+        <text x="44" y="114" fill="#98a4bc" font-size="10.5">eval/apply · substitution model</text>
+        <text x="44" y="130" fill="#98a4bc" font-size="10.5">special forms · black-box scope</text>
+
+        <line x1="236" y1="101" x2="256" y2="101" stroke="#74b0ff" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="258" y="56" width="204" height="90" rx="8" fill="#171f31" stroke="#74b0ff"/>
+        <text x="270" y="78" fill="#edf1f7" font-size="12" font-weight="700">1.2 Procedures &amp; Processes</text>
+        <text x="270" y="96" fill="#98a4bc" font-size="11">7 newly distilled · 20 nodes</text>
+        <text x="270" y="114" fill="#98a4bc" font-size="10.5">recursion vs iteration · tail calls</text>
+        <text x="270" y="130" fill="#98a4bc" font-size="10.5">Theta growth · Euclid · Fermat</text>
+
+        <line x1="462" y1="101" x2="482" y2="101" stroke="#74b0ff" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="484" y="56" width="204" height="90" rx="8" fill="#171f31" stroke="#74b0ff"/>
+        <text x="496" y="78" fill="#edf1f7" font-size="12" font-weight="700">1.3 Higher-Order Procedures</text>
+        <text x="496" y="96" fill="#98a4bc" font-size="11">5 newly distilled · 10 nodes</text>
+        <text x="496" y="114" fill="#98a4bc" font-size="10.5">sum · lambda/let · fixed-point</text>
+        <text x="496" y="130" fill="#98a4bc" font-size="10.5">Newton · first-class status</text>
+
+        <!-- Downward flow into Ch 2-5 -->
+        <line x1="360" y1="164" x2="360" y2="196" stroke="#74b0ff" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="370" y="185" fill="#98a4bc" font-size="10.5">First-class procedures unlock data, state, evaluators &amp; machines</text>
+
+        <!-- Chapters 2-5 -->
+        <rect x="16" y="200" width="160" height="100" rx="10" fill="#171f31" stroke="#f5b951" stroke-dasharray="5 3"/>
+        <text x="28" y="224" fill="#f5b951" font-size="11" font-weight="700">CH 2 · PENDING</text>
+        <text x="28" y="244" fill="#edf1f7" font-size="12" font-weight="700">Data Abstraction</text>
+        <text x="28" y="264" fill="#98a4bc" font-size="10.5">0 / 24 sections</text>
+        <text x="28" y="282" fill="#98a4bc" font-size="10">pairs, closure, generic ops</text>
+
+        <line x1="176" y1="250" x2="190" y2="250" stroke="#74b0ff" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="192" y="200" width="160" height="100" rx="10" fill="#171f31" stroke="#f5b951" stroke-dasharray="5 3"/>
+        <text x="204" y="224" fill="#f5b951" font-size="11" font-weight="700">CH 3 · PENDING</text>
+        <text x="204" y="244" fill="#edf1f7" font-size="12" font-weight="700">Objects &amp; State</text>
+        <text x="204" y="264" fill="#98a4bc" font-size="10.5">0 / 25 sections</text>
+        <text x="204" y="282" fill="#98a4bc" font-size="10">env model, streams</text>
+
+        <line x1="352" y1="250" x2="366" y2="250" stroke="#74b0ff" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="368" y="200" width="160" height="100" rx="10" fill="#171f31" stroke="#f5b951" stroke-dasharray="5 3"/>
+        <text x="380" y="224" fill="#f5b951" font-size="11" font-weight="700">CH 4 · PENDING</text>
+        <text x="380" y="244" fill="#edf1f7" font-size="12" font-weight="700">Metalinguistic</text>
+        <text x="380" y="264" fill="#98a4bc" font-size="10.5">0 / 30 sections</text>
+        <text x="380" y="282" fill="#98a4bc" font-size="10">eval/apply, lazy, logic</text>
+
+        <line x1="528" y1="250" x2="542" y2="250" stroke="#74b0ff" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="544" y="200" width="160" height="100" rx="10" fill="#171f31" stroke="#f5b951" stroke-dasharray="5 3"/>
+        <text x="556" y="224" fill="#f5b951" font-size="11" font-weight="700">CH 5 · PENDING</text>
+        <text x="556" y="244" fill="#edf1f7" font-size="12" font-weight="700">Register Machines</text>
+        <text x="556" y="264" fill="#98a4bc" font-size="10.5">0 / 28 sections</text>
+        <text x="556" y="282" fill="#98a4bc" font-size="10">GC, explicit-control, compile</text>
+
+        <!-- Bottom note -->
+        <rect x="16" y="326" width="688" height="72" rx="10" fill="rgba(116,176,255,0.08)" stroke="#232d42"/>
+        <text x="32" y="352" fill="#74b0ff" font-size="12" font-weight="700">Core Architectural Spine</text>
+        <text x="32" y="374" fill="#98a4bc" font-size="11">Data JSON: sicp.architecture.json · All 57 Chapter 1 nodes trace directly to book://sicp/... block URIs in data/sicp_book.db.</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2>Mental-Model Shifts in Chapter 1</h2>
+  <div class="card"><span class="pill accent">Section 1.1</span><div><strong>From:</strong> Arithmetic calculator</div><div><strong>To:</strong> Symbolic evaluator (eval + special forms)</div></div><div class="card"><span class="pill accent">Section 1.2</span><div><strong>From:</strong> Recursive syntax = slow stack</div><div><strong>To:</strong> Local procedure vs. global process shape</div></div><div class="card"><span class="pill accent">Section 1.3</span><div><strong>From:</strong> Procedures operate on numbers</div><div><strong>To:</strong> First-class procedures transform procedures</div></div>
+
+  <h2>Chapter-by-Chapter Breakdown</h2>
+  <div class="card"><span class="pill green">100% Distilled (22/22)</span><h3 style="margin-top:4px;">Chapter 1: Building Abstractions with Procedures</h3><p class="muted" style="margin-bottom:4px;">From issuing step-by-step instructions to shaping abstractions over processes and higher-order patterns.</p><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>1.1 The Elements of Programming</strong> <span class="muted">(1, 1.1–1.1.8 (10 committed))</span><div class="muted" style="font-size:0.84rem;">Combinations, environments, substitution model, special forms, black-box abstraction</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>1.2 Procedures &amp; Processes</strong> <span class="muted">(1.2–1.2.6 (7 distilled))</span><div class="muted" style="font-size:0.84rem;">Linear recursion vs iteration, tail calls, tree recursion, Theta growth, fast-expt, Euclid, Fermat</div></div><div style="margin-top:8px;padding:8px 10px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;"><strong>1.3 Higher-Order Procedures</strong> <span class="muted">(1.3–1.3.4 (5 distilled))</span><div class="muted" style="font-size:0.84rem;">sum/accumulate, lambda &amp; let, bisection, fixed points, Newton&#x27;s method, first-class procedures</div></div></div><div class="card"><span class="pill amber">Pending (0/24)</span><h3 style="margin-top:4px;">Chapter 2: Building Abstractions with Data</h3><p class="muted" style="margin-bottom:4px;">From procedural abstraction alone to data abstraction, closure, symbolic data, and generic operations.</p></div><div class="card"><span class="pill amber">Pending (0/25)</span><h3 style="margin-top:4px;">Chapter 3: Modularity, Objects, and State</h3><p class="muted" style="margin-bottom:4px;">Breaking the substitution model: assignment, local state, the Environment Model, concurrency, and streams.</p></div><div class="card"><span class="pill amber">Pending (0/30)</span><h3 style="margin-top:4px;">Chapter 4: Metalinguistic Abstraction</h3><p class="muted" style="margin-bottom:4px;">Designing new languages: metacircular evaluator, lazy evaluation, nondeterministic computing, logic programming.</p></div><div class="card"><span class="pill amber">Pending (0/28)</span><h3 style="margin-top:4px;">Chapter 5: Computing with Register Machines</h3><p class="muted" style="margin-bottom:4px;">Grounding abstraction in hardware: register machines, GC, explicit-control evaluator, and compilation.</p></div>
+
+  <script>
+    var svgScale = 1;
+    function zoomSvg(factor) {
+      svgScale = Math.max(0.8, Math.min(2.4, svgScale * factor));
+      document.getElementById('arch-svg').style.width = (svgScale * 100) + '%';
+      document.getElementById('arch-svg').style.maxWidth = 'none';
+    }
+    function resetSvg() {
+      svgScale = 1;
+      var s = document.getElementById('arch-svg');
+      s.style.width = '100%';
+      s.style.maxWidth = '720px';
+    }
+  </script>
+
+  <footer>
+    Built from read-only inspection of <code>data/sicp_book.db</code> in
+    <a href="https://github.com/F1uxionF1uent/sicp-book-vault">F1uxionF1uent/sicp-book-vault</a>.
+    English-first v1 pilot &middot; Zero heuristic extraction &middot; 57/57 verbatim quotes verified.
+  </footer>
+</main>
+
+<script>
+  (function() {
+    if (localStorage.getItem('sicp_intel_theme') === 'light') {
+      document.body.classList.add('light');
+    }
+    window.toggleTheme = function() {
+      document.body.classList.toggle('light');
+      localStorage.setItem('sicp_intel_theme', document.body.classList.contains('light') ? 'light' : 'dark');
+      var b = document.getElementById('theme-toggle');
+      if (b) b.textContent = document.body.classList.contains('light') ? 'Dark mode' : 'Light mode';
+    };
+    window.addEventListener('DOMContentLoaded', function() {
+      var b = document.getElementById('theme-toggle');
+      if (b) b.textContent = document.body.classList.contains('light') ? 'Dark mode' : 'Light mode';
+    });
+  })();
+</script>
+
+</body>
+</html>
